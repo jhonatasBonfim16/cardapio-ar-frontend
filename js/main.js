@@ -1,11 +1,12 @@
 // Array em memória para salvar os itens e dados da sacola de compras
 let iconLixeira = document.getElementById("iconLixeira")
-let carrinho = [];
+//let carrinho = [];
 let categoriaAtual = '';
 
-const API_PRODUCAO = "https://cardapio-ar-backend.onrender.com";
+//const API_PRODUCAO = "https://cardapio-ar-backend.onrender.com";
 
 // Função Reativa que gerencia a adição e soma de itens
+/*
 function adicionarAoPedido(id, nomePrato, precoOriginal) {
     // Verifica se o item já está no carrinho
     const itemExistente = carrinho.find(item => item.id === id);
@@ -230,7 +231,7 @@ async function enviarPedidoFinal() {
         alert("Erro de comunicação com o servidor. O carrinho não foi esvaziado.");
     }
 }
-
+*/
 
 // ================== ESTADO ==================
 // ================== ESTADO ==================
@@ -547,21 +548,3 @@ function alternarCategoria(elemento, categoria) {
 }
 
 carregarCardapio();
-/*
-async function diagnosticoAR() {
-    const info = [];
-    info.push('secureContext: ' + window.isSecureContext);
-    info.push('navigator.xr: ' + !!navigator.xr);
-    if (navigator.xr) {
-        try {
-            info.push('immersive-ar: ' + await navigator.xr.isSessionSupported('immersive-ar'));
-        } catch (e) { info.push('erro: ' + e.message); }
-    }
-    info.push('UA: ' + navigator.userAgent);
-    const el = document.createElement('pre');
-    el.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#000;color:#0f0;font-size:11px;z-index:9999;margin:0;padding:6px;white-space:pre-wrap';
-    el.textContent = info.join('\n');
-    document.body.appendChild(el);
-}
-diagnosticoAR();
-*/

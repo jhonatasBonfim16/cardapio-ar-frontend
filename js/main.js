@@ -388,6 +388,7 @@ document.addEventListener('ar-status', (e) => {
 // ================== CARREGAR CARDÁPIO ==================
 async function carregarCardapio() {
     const meu = ++reqId;
+    renderizarSkeletons(6)
     try {
         const chave = categoriaAtual || '';
         let pratos = cachePratos[chave];

@@ -11,20 +11,23 @@
     <header class="topo">
         <div class="container">
             <a class="marca" href="./">Cardápio <span>AR</span></a>
-            <nav>
-                <a class="btn btn-contorno" href="/paginas/entrar.html">Entrar</a>
-                <a class="btn btn-primario" href="/paginas/cadastro-restaurante.html">Começar teste</a>
+            <nav class="nav-acoes">
+                <a class="btn btn-contorno btn-sm" href="/paginas/entrar.html">Entrar</a>
+                <a class="btn btn-primario btn-sm" href="/paginas/cadastro-restaurante.html">Começar teste</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="secao" style="text-align:center">
+        <section class="secao hero">
             <div class="container">
-                <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Seu cardápio ganha vida: <span style="color:var(--cor-primaria)">pratos em 3D</span> na mesa do cliente</h1>
-                <p class="sub" style="font-size:1.15rem">O cliente escaneia o QR da mesa, vê cada prato em 3D ou na própria mesa, e pede pelo celular. A cozinha recebe na hora, e o caixa fecha a conta.</p>
-                <a class="btn btn-primario" href="/paginas/cadastro-restaurante.html">Criar o meu restaurante</a>
-                <a class="btn btn-contorno" href="/paginas/cardapio.html?r=meu-restaurante">Ver o cardápio de demonstração</a>
+                <span class="badge-hero">✨ Sem baixar aplicativo • Direto no navegador</span>
+                <h1>Seu cardápio ganha vida: <span>pratos em 3D</span> na mesa do cliente</h1>
+                <p class="sub">O cliente escaneia o QR da mesa, vê cada prato em 3D ou na própria mesa, e pede pelo celular. A cozinha recebe na hora, e o caixa fecha a conta.</p>
+                <div class="grupo-botoes">
+                    <a class="btn btn-primario" href="/paginas/cadastro-restaurante.html">Criar o meu restaurante</a>
+                    <a class="btn btn-contorno" href="/paginas/cardapio.html?r=meu-restaurante">Ver cardápio de demonstração</a>
+                </div>
             </div>
         </section>
 
@@ -32,40 +35,80 @@
             <div class="container">
                 <h2>Como funciona</h2>
                 <p class="sub">Em três passos o cliente vai da mesa à cozinha, sem baixar nenhum aplicativo.</p>
-                <div class="grade">
-                    <article class="cartao"><span class="numero">1</span><h3>Escaneia o QR da mesa</h3><p>Cada mesa tem o seu QR code. O cardápio abre no navegador, já ligado à mesa.</p></article>
-                    <article class="cartao"><span class="numero">2</span><h3>Escolhe e vê em 3D</h3><p>Os pratos giram em 3D e podem ser colocados sobre a mesa em realidade aumentada.</p></article>
-                    <article class="cartao"><span class="numero">3</span><h3>Pede e acompanha</h3><p>O garçom confirma o primeiro pedido, a cozinha prepara, e o cliente acompanha o status até a conta.</p></article>
+                <div class="grade grade-passos">
+                    <article class="cartao cartao-passo">
+                        <span class="numero">1</span>
+                        <h3>Escaneia o QR da mesa</h3>
+                        <p>Cada mesa tem o seu QR code. O cardápio abre no navegador, já ligado à mesa.</p>
+                    </article>
+                    <article class="cartao cartao-passo">
+                        <span class="numero">2</span>
+                        <h3>Escolhe e vê em 3D</h3>
+                        <p>Os pratos giram em 3D e podem ser colocados sobre a mesa em realidade aumentada.</p>
+                    </article>
+                    <article class="cartao cartao-passo">
+                        <span class="numero">3</span>
+                        <h3>Pede e acompanha</h3>
+                        <p>O garçom confirma o primeiro pedido, a cozinha prepara, e o cliente acompanha o status até a conta.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="secao">
+        <section class="secao secao-alternada">
             <div class="container">
                 <h2>Tudo que o restaurante precisa</h2>
                 <p class="sub">Cada função tem a sua tela, e cada pessoa da equipe vê só o que é do trabalho dela.</p>
                 <div class="grade">
-                    <article class="cartao"><h3>Painel da cozinha</h3><p>Fila de pedidos com aviso sonoro e mudança de status.</p></article>
-                    <article class="cartao"><h3>Painel do garçom</h3><p>Confirma pedidos, anota pela mesa e atende chamados.</p></article>
-                    <article class="cartao"><h3>Caixa</h3><p>Busca a conta pelo número da mesa e registra o pagamento.</p></article>
-                    <article class="cartao"><h3>Delivery</h3><p>Pedidos com login do cliente e cupom para o entregador.</p></article>
-                    <article class="cartao"><h3>Sua identidade visual</h3><p>Logo, nome e cores do seu restaurante no cardápio.</p></article>
-                    <article class="cartao"><h3>Controle e segurança</h3><p>Contas da equipe por função e bloqueio de pedidos falsos.</p></article>
+                    <article class="cartao">
+                        <div class="icone-recurso">🍳</div>
+                        <h3>Painel da cozinha</h3>
+                        <p>Fila de pedidos com aviso sonoro e mudança de status.</p>
+                    </article>
+                    <article class="cartao">
+                        <div class="icone-recurso">🤵</div>
+                        <h3>Painel do garçom</h3>
+                        <p>Confirma pedidos, anota pela mesa e atende chamados.</p>
+                    </article>
+                    <article class="cartao">
+                        <div class="icone-recurso">💳</div>
+                        <h3>Caixa</h3>
+                        <p>Busca a conta pelo número da mesa e registra o pagamento.</p>
+                    </article>
+                    <article class="cartao">
+                        <div class="icone-recurso">🛵</div>
+                        <h3>Delivery</h3>
+                        <p>Pedidos com login do cliente e cupom para o entregador.</p>
+                    </article>
+                    <article class="cartao">
+                        <div class="icone-recurso">🎨</div>
+                        <h3>Sua identidade visual</h3>
+                        <p>Logo, nome e cores do seu restaurante no cardápio.</p>
+                    </article>
+                    <article class="cartao">
+                        <div class="icone-recurso">🔒</div>
+                        <h3>Controle e segurança</h3>
+                        <p>Contas da equipe por função e bloqueio de pedidos falsos.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="secao" id="assinar" style="text-align:center">
+        <section class="secao" id="assinar">
             <div class="container">
-                <h2>Pronto para testar?</h2>
-                <p class="sub">Crie a conta do restaurante, cadastre os pratos e imprima os QR codes das mesas.</p>
-                <a class="btn btn-primario" href="/paginas/cadastro-restaurante.html">Começar teste</a>
+                <div class="banner-cta">
+                    <h2>Pronto para testar?</h2>
+                    <p class="sub">Crie a conta do restaurante, cadastre os pratos e imprima os QR codes das mesas.</p>
+                    <a class="btn btn-branco" href="/paginas/cadastro-restaurante.html">Começar teste grátis</a>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="container">© Cardápio AR. Este sistema não emite nota fiscal.</div>
+        <div class="container">
+            <p>© Cardápio AR. Este sistema não emite nota fiscal.</p>
+        </div>
     </footer>
 </body>
 </html>

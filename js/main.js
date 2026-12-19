@@ -600,6 +600,7 @@ function criarCard(prato, indice) {
 
 async function carregarCardapio() {
     const meu = ++reqId;
+    renderizarSkeletons(6)
     try {
         const chave = categoriaAtual || '';
         let pratos = cachePratos[chave];

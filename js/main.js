@@ -1,4 +1,4 @@
-// Array em memória para salvar os itens e dados da sacola de compras
+/*// Array em memória para salvar os itens e dados da sacola de compras
 let iconLixeira = document.getElementById("iconLixeira")
 //let carrinho = [];
 let categoriaAtual = '';
@@ -231,7 +231,7 @@ async function enviarPedidoFinal() {
         alert("Erro de comunicação com o servidor. O carrinho não foi esvaziado.");
     }
 }
-*/
+
 
 // ================== ESTADO ==================
 // ================== ESTADO ==================
@@ -541,6 +541,112 @@ async function carregarCardapio() {
 // ================== ALTERNAR CATEGORIA ==================
 function alternarCategoria(elemento, categoria) {
     // Altera a classe visual ativa no menu horizontal
+    document.querySelectorAll('.categoria-item').forEach(aba => aba.classList.remove('ativo'));
+    elemento.classList.add('ativo');
+
+    categoriaAtual = categoria;
+    carregarCardapio(); // usa o cache e só vai à API na 1ª vez de cada categoria
+}
+
+carregarCardapio();
+*/
+
+// main.js — cardápio: busca os pratos na API e desenha os cards na tela
+//
+// Responsabilidade: só a renderização dos pratos e a troca de categoria.
+// Depende de: config.js (API_PRODUCAO), ar3d.js (3D e AR), carrinho.js (adicionarAoPedido)
+
+let categoriaAtual = '';   // categoria selecionada ('' = Tudo)
+const cachePratos = {};    // resposta da API por categoria (chave '' = todas)
+let reqId = 0;             // descarta respostas antigas se trocar de categoria rápido
+
+// Monta o card de um prato. Todo texto vindo da API entra por textContent.
+function criarCard(prato, indice) {
+    const id = prato.id ?? indice;
+    const nome = prato.nome || 'Prato sem nome';
+    const precoNum = parseFloat(prato.preco);
+    const precoTexto = !isNaN(precoNum) ? precoNum.toFixed(2).replace('.', ',') : '0,00';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+        <div class="viewport-ar">
+          <img class="foto" loading="lazy" alt="">
+        </div>
+        <div class="card-detalhes">
+          <div class="card-header">
+            <div><h2></h2><p></p></div>
+            <span class="preco"></span>
+          </div>
+          <button class="btn-adicionar">Adicionar ao Pedido</button>
+        </div>`;
+
+    const foto = card.querySelector('.foto');
+    const urlFoto = prato.imagem_url || prato.foto;
+    if (urlFoto) foto.src = urlFoto;
+    foto.alt = nome;
+
+    // O <model-viewer> (3D e AR) vem do ar3d.js e entra depois da foto
+    card.querySelector('.viewport-ar').appendChild(criarViewerAR(nome));
+
+    card.querySelector('h2').textContent = nome;
+    card.querySelector('p').textContent = prato.descricao || 'Sem descrição cadastrada.';
+    card.querySelector('.preco').textContent = `R$ ${precoTexto}`;
+    card.querySelector('.btn-adicionar')
+        .addEventListener('click', () => adicionarAoPedido(id, nome, precoNum));
+
+    return card;
+}
+
+async function carregarCardapio() {
+    const meu = ++reqId;
+    try {
+        const chave = categoriaAtual || '';
+        let pratos = cachePratos[chave];
+
+        // só vai à API na primeira vez que a categoria é aberta
+        if (!pratos) {
+            const url = categoriaAtual
+                ? `${API_PRODUCAO}/api/cardapio?categoria=${encodeURIComponent(categoriaAtual)}`
+                : `${API_PRODUCAO}/api/cardapio`;
+
+            const resposta = await (await fetch(url, { headers: CABECALHOS_API })).json();
+            if (meu !== reqId) return; // o usuário já trocou de categoria
+            if (!Array.isArray(resposta)) return console.error('Resposta inválida da API');
+
+            cachePratos[chave] = resposta;
+            pratos = resposta;
+        }
+
+        // Prepara o 3D/AR para esta lista e limpa o que havia antes
+        iniciarListaAR(pratos);
+        reiniciarAR3D();
+
+        const container = document.getElementById('lista-cardapio');
+        container.replaceChildren();
+
+        if (pratos.length === 0) {
+            const vazio = document.createElement('p');
+            vazio.className = 'cardapio-vazio';
+            vazio.textContent = 'Nenhum prato nesta categoria por enquanto.';
+            container.appendChild(vazio);
+            return;
+        }
+
+        pratos.forEach((prato, i) => {
+            const card = criarCard(prato, i);
+            container.appendChild(card);
+            registrarCardAR(card, prato); // depois de estar na página
+        });
+
+        preaquecerPrimeiros();
+    } catch (e) {
+        console.error('Erro na conexão com o servidor:', e);
+    }
+}
+
+// Chamada pelas abas de categoria no HTML
+function alternarCategoria(elemento, categoria) {
     document.querySelectorAll('.categoria-item').forEach(aba => aba.classList.remove('ativo'));
     elemento.classList.add('ativo');
 

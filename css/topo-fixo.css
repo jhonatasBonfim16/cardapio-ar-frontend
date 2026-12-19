@@ -1,0 +1,207 @@
+/* ========== TOPO FIXO AREJADO E CENTRALIZADO ========== */
+.topo-fixo {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(255, 250, 246, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1.5px solid #ffebe0;
+    box-shadow: 0 6px 24px rgba(44, 26, 17, 0.04);
+}
+
+header {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 24px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+header h1 {
+    font-size: clamp(21px, 4.5vw, 25px);
+    font-weight: 800;
+    color: var(--laranja);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+header h1 span {
+    color: #ffb300;
+}
+
+header p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cor-texto-secundario);
+    margin-top: 3px;
+}
+
+/* Grupo de botões com mais respiro */
+header > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 12px !important; /* Sobrescreve o gap: 10px inline do HTML para dar mais espaço */
+}
+
+/* ========== CATEGORIAS CENTRALIZADAS E ESPAÇADAS ========== */
+.menu-categorias {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 24px 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.menu-categorias::-webkit-scrollbar {
+    display: none;
+}
+
+/* No celular pequeno, alinha ao início para não cortar a primeira categoria no scroll */
+@media (max-width: 560px) {
+    .menu-categorias {
+        justify-content: flex-start;
+    }
+}
+
+.categoria-item {
+    background-color: #ffffff;
+    color: #6d4c41;
+    border: 1.5px solid #ffebe0;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(44, 26, 17, 0.03);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.categoria-item:hover {
+    background-color: #fff3eb;
+    border-color: var(--laranja);
+    color: var(--laranja);
+}
+.categoria-item.ativo {
+    background-color: var(--laranja);
+    color: #ffffff;
+    border-color: var(--laranja);
+    box-shadow: 0 6px 14px rgba(255, 87, 34, 0.26);
+}
+
+/* ========== BOTÕES DO TOPO (TEMA, PERFIL E CARRINHO) ========== */
+.carrinho-topo,
+#btn-tema {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Botões Tema e Perfil: branco puro com borda pêssego e ícone laranja */
+.carrinho-topo {
+    background-color: #ffffff;
+    border: 1.5px solid #ffebe0;
+    box-shadow: 0 4px 12px rgba(44, 26, 17, 0.06);
+}
+.carrinho-topo:hover {
+    background-color: #fff3eb;
+    border-color: var(--laranja);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.14);
+}
+.carrinho-topo:active {
+    transform: scale(0.93);
+}
+
+.icone-sacola {
+    width: 21px;
+    height: 21px;
+    stroke: var(--laranja);
+    transition: stroke 0.2s ease;
+}
+
+/* Botão Carrinho (último botão): destaque principal em laranja vibrante */
+header > div:last-child .carrinho-topo:last-child {
+    background-color: var(--laranja);
+    border-color: var(--laranja);
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.3);
+}
+header > div:last-child .carrinho-topo:last-child:hover {
+    background-color: #e64a19;
+    border-color: #e64a19;
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.38);
+}
+header > div:last-child .carrinho-topo:last-child .icone-sacola {
+    stroke: #ffffff;
+}
+
+/* Ícones do botão de Tema */
+#btn-tema {
+    overflow: hidden;
+}
+#btn-tema svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 21px !important;
+    height: 21px !important;
+    stroke: var(--laranja);
+}
+
+.icone-tema {
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+#btn-tema #icone-lua {
+    animation: cairIcone 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+#btn-tema #icone-sol {
+    animation: girarBrilho 0.4s ease-out forwards;
+}
+
+@keyframes cairIcone {
+    0%   { transform: translate(-50%, -150%) scale(0.5); opacity: 0; }
+    70%  { transform: translate(-50%, -40%) scale(1.05); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes girarBrilho {
+    0%   { transform: translate(-50%, -50%) rotate(-90deg) scale(0.2); opacity: 0; }
+    100% { transform: translate(-50%, -50%) rotate(0) scale(1); opacity: 1; }
+}
+
+/* Badge contador da sacola */
+#contador-carrinho {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffb300;
+    color: #2c1a11;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 999px;
+    border: 2px solid #fffaf6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s;
+}
+#contador-carrinho.visivel { opacity: 1; transform: scale(1); }
+#contador-carrinho.pulso   { transform: scale(1.35); }

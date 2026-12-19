@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/topo-fixo.css">
     <link rel="stylesheet" href="../css/carrinho.css">
     <link rel="stylesheet" href="../css/uiControlls.css">
     <link rel="stylesheet" href="../css/popupEstilo.css">
@@ -202,38 +203,6 @@
     </div>
 
 
-    <!-- Modal para exibir o Pix após finalizar o pedido -->
-    <div id="modal-pagamento" class="modal-overlay">
-        <div class="modal-container" style="text-align: center;">
-            <div class="modal-header">
-                <h2>Pagamento via PIX</h2>
-                <button class="btn-fechar" onclick="fecharModalPagamento()">✕</button>
-            </div>
-            <div class="modal-corpo" style="max-height: none; padding: 20px 0;">
-                <p style="color: #6d4c41; margin-bottom: 15px; font-weight: 500;">Escaneie o QR Code abaixo ou copie o
-                    código para pagar:</p>
-
-                <!-- Imagem do QR Code gerado pela API -->
-                <img id="qrcode-pix" src="" alt="QR Code Pix"
-                    style="width: 200px; height: 200px; margin: 0 auto 20px; display: block; border: 2px solid #ffebe0; padding: 10px; border-radius: 18px;">
-
-                <div class="campo-input-container">
-                    <input type="text" id="input-copia-cola" readonly
-                        style="text-align: center; font-size: 12px; background-color: #f5f5f5;">
-                </div>
-
-                <button class="btn-finalizar" onclick="copiarPixCopiaCola()"
-                    style="background-color: #00bfa5; box-shadow: 0 6px 20px rgba(0, 191, 165, 0.3);">
-                    📋 Copiar Código Pix
-                </button>
-            </div>
-        </div>
-    </div>
-    <!-- CONTAINER DA LISTA DINÂMICA -->
-    <main>
-        <div id="lista-cardapio"><!-- Os pratos vão aparecer aqui dinamicamente --></div>
-    </main>
-
     <!-- ======== RODAPÉ DARK PREMIUM ELEVADO ======== -->
     <footer class="rodape-premium">
         <div class="rodape-container">
@@ -275,15 +244,11 @@
                     <span>Ambiente Seguro • Conexão Criptografada</span>
                 </div>
             </div>
-
         </div>
-
         <div class="rodape-linha-final-dark">
             <p>© 2026 Restaurante do João. Tecnologia de Ponta em Alimentação.</p>
         </div>
     </footer>
-
-
 
     <!-- Vinculação do Script JavaScript Externo -->
 <script src="../js/config.js"></script>
@@ -298,14 +263,5 @@
 <script src="../js/skeleton.js"></script>
 <script src="../js/main.js"></script>
 
-    <script>
-        if (location.search.includes('debug=1')) {
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/eruda@3.4.1';
-            s.onload = () => eruda.init();
-            document.body.appendChild(s);
-        }
-    </script>
 </body>
-
 </html>

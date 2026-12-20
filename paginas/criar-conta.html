@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta — Cardápio AR</title>
+    <link rel="stylesheet" href="/css/plataforma.css">
+    <link rel="stylesheet" href="/css/telas.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="container">
+            <a class="marca" href="/">Cardápio <span>AR</span></a>
+            <nav><a class="btn btn-contorno" href="/paginas/planos.html">Planos</a></nav>
+        </div>
+    </header>
+    <p class="aviso-mock">Tela de demonstração: o botão ainda não grava.</p>
+    <main class="container secao">
+        <section class="cartao" style="max-width:480px;margin:auto">
+            <h1>Criar conta do dono</h1>
+            <p class="nota">Você completa os dados do restaurante, os pratos, a equipe e o pagamento dentro da área do
+                dono.</p>
+            <form>
+                <div class="campo"><label for="n">Seu nome</label><input id="n" required></div>
+                <div class="campo"><label for="e">E-mail</label><input id="e" type="email" required></div>
+                <div class="campo"><label for="p">Senha (mínimo 8 caracteres)</label><input id="p" type="password"
+                        minlength="8" required></div>
+                <div class="campo"><label for="r">Nome do restaurante</label><input id="r" required></div>
+                <div class="opcoes"><label><input type="radio" name="plano" checked> Plano básico</label><label><input
+                            type="radio" name="plano"> Plano completo</label></div>
+                <label class="nota"><input type="checkbox" required> Li e aceito os termos de uso e a política de
+                    privacidade.</label>
+                <p></p>
+                <button class="btn btn-primario" type="button">Criar conta</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

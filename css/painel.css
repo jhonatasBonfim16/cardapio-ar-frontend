@@ -12,3 +12,6 @@
 #anotar summary { cursor: pointer; font-weight: 700; }
 dialog { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); color: var(--cor-texto); max-width: 90vw; }
 dialog select { width: 100%; padding: .6rem; margin: .75rem 0; }
+
+/* o atributo hidden precisa sempre esconder, mesmo quando o elemento tem display próprio */
+[hidden] { display: none !important; }

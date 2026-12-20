@@ -24,7 +24,9 @@ const reais = (v) => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
 // monta elementos sem innerHTML: texto vindo da API nunca é lido como HTML
 function el(tag, props = {}, ...filhos) {
-    const e = Object.assign(document.createElement(tag), props);
+    const { dataset, ...resto } = props; // dataset não pode ser atribuído direto
+    const e = Object.assign(document.createElement(tag), resto);
+    if (dataset) Object.assign(e.dataset, dataset);
     e.append(...filhos);
     return e;
 }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel da equipe — Cardápio AR</title>
+    <link rel="stylesheet" href="/css/plataforma.css">
+    <link rel="stylesheet" href="/css/painel.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="container">
+            <span class="marca">Cardápio <span>AR</span> · <span id="funcao">Equipe</span></span>
+            <div id="acoes-topo" hidden>
+                <button class="btn btn-contorno" id="btn-som" type="button">Ativar som</button>
+                <button class="btn btn-contorno" id="btn-sair" type="button">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container secao">
+        <section id="tela-login" class="cartao login">
+            <h2>Entrar</h2>
+            <form id="form-login">
+                <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+                <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+                <p id="erro-login" class="erro" role="alert"></p>
+                <button class="btn btn-primario" type="submit">Entrar</button>
+            </form>
+        </section>
+
+        <section id="tela-painel" hidden>
+            <details id="anotar" class="cartao" hidden>
+                <summary>Anotar pedido para uma mesa</summary>
+                <form id="form-anotar">
+                    <div class="campo"><label for="mesa">Número da mesa</label><input id="mesa" type="number" min="1" max="999" required></div>
+                    <div id="pratos"></div>
+                    <div class="campo"><label for="obs">Observação</label><input id="obs" maxlength="300"></div>
+                    <p id="erro-anotar" class="erro" role="alert"></p>
+                    <button class="btn btn-primario" type="submit">Enviar para a cozinha</button>
+                </form>
+            </details>
+            <p id="aviso" class="erro" role="alert"></p>
+            <div id="fila" class="grade"></div>
+        </section>
+    </main>
+
+    <dialog id="dlg-cancelar">
+        <form method="dialog">
+            <h3>Motivo do cancelamento</h3>
+            <select id="motivo"></select>
+            <div class="botoes">
+                <button class="btn btn-contorno" value="nao">Voltar</button>
+                <button class="btn btn-primario" value="sim">Cancelar pedido</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/painel.js"></script>
+</body>
+</html>

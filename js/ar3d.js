@@ -31,7 +31,6 @@ const MARCACAO_VIEWER = `
             ar-modes="webxr scene-viewer quick-look"
             ar-placement="floor"
             camera-controls
-            interaction-prompt="none"
             ar-scale="fixed"
             touch-action="pan-y"
             shadow-intensity="1"

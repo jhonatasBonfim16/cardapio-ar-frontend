@@ -1,0 +1,19 @@
+/* telas.css — abas, tabelas e detalhes das telas do dono, do admin, dos planos e do cadastro */
+.abas > input { position: absolute; opacity: 0; }
+.abas > label { display: inline-block; padding: .6rem 1rem; cursor: pointer; font-weight: 700; border-bottom: 3px solid transparent; }
+.abas > .p { display: none; margin-top: 1.5rem; }
+#a1:checked ~ .p1, #a2:checked ~ .p2, #a3:checked ~ .p3, #a4:checked ~ .p4 { display: block; }
+#a1:checked ~ label[for=a1], #a2:checked ~ label[for=a2], #a3:checked ~ label[for=a3], #a4:checked ~ label[for=a4] { border-color: var(--cor-primaria); color: var(--cor-primaria); }
+.abas > input:focus-visible + label { outline: 3px solid var(--cor-primaria); }
+table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--cor-borda); }
+.cores { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.cores input[type=color] { width: 4rem; height: 2.5rem; padding: 0; border: 1px solid var(--cor-borda); border-radius: 8px; }
+.opcoes { display: flex; gap: 1rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+.previa { padding: 1.5rem; border-radius: var(--raio); background: var(--cor-fundo); border: 1px dashed var(--cor-borda); }
+.nota { color: var(--cor-texto-suave); font-size: .9rem; }
+.preco-plano { font-size: 1.6rem; font-weight: 800; color: var(--cor-primaria); }
+.lista-recursos { padding-left: 1.1rem; margin: 1rem 0; }
+.lista-recursos li { margin: .3rem 0; }
+.destaque { border: 2px solid var(--cor-primaria); }
+.aviso-mock { background: var(--cor-borda); padding: .6rem 1rem; text-align: center; font-size: .9rem; }

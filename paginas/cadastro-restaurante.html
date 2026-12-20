@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Criar restaurante — Cardápio AR</title><link rel="stylesheet" href="/css/plataforma.css"><link rel="stylesheet" href="/css/telas.css"></head><body>
+<header class="topo"><div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a><nav><a class="btn btn-contorno" href="/paginas/painel.html">Painel da equipe</a></nav></div></header><p class="aviso-mock">Tela de demonstração: os dados são de exemplo e os botões ainda não gravam.</p>
+<main class="container secao"><section class="cartao" style="max-width:520px;margin:auto"><h1>Criar o meu restaurante</h1>
+<form><h3>Dados do restaurante</h3>
+<div class="campo"><label for="r">Nome do restaurante</label><input id="r" required></div>
+<div class="campo"><label for="s">Endereço curto</label><input id="s" placeholder="meu-restaurante" pattern="[a-z0-9-]{3,40}" required><span class="nota">Aparece no endereço do cardápio e dos QR codes.</span></div>
+<h3>Dados do dono (responsável pelo pagamento)</h3>
+<div class="campo"><label for="n">Seu nome</label><input id="n" required></div>
+<div class="campo"><label for="e">E-mail</label><input id="e" type="email" required></div>
+<div class="campo"><label for="p">Senha (mínimo 8 caracteres)</label><input id="p" type="password" minlength="8" required></div>
+<h3>Plano</h3><div class="opcoes"><label><input type="radio" name="plano" checked> Básico</label><label><input type="radio" name="plano"> Completo (3D e AR)</label></div>
+<label class="nota"><input type="checkbox" required> Li e aceito os termos de uso e a política de privacidade.</label><p></p>
+<button class="btn btn-primario" type="button">Criar restaurante</button></form></section></main></body></html>

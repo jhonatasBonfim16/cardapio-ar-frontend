@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Área do dono — Cardápio AR</title><link rel="stylesheet" href="/css/plataforma.css"><link rel="stylesheet" href="/css/telas.css"></head><body>
+<header class="topo"><div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a><nav><a class="btn btn-contorno" href="/paginas/painel.html">Painel da equipe</a></nav></div></header><p class="aviso-mock">Tela de demonstração: os dados são de exemplo e os botões ainda não gravam.</p>
+<main class="container secao"><h1>Meu restaurante</h1>
+<div class="abas">
+<input type="radio" name="aba" id="a1" checked><label for="a1">Visual</label>
+<input type="radio" name="aba" id="a2"><label for="a2">Pratos</label>
+<input type="radio" name="aba" id="a3"><label for="a3">Equipe</label>
+<input type="radio" name="aba" id="a4"><label for="a4">Plano e cobrança</label>
+
+<section class="p p1 cartao"><h2>Visual do cardápio</h2>
+<label><input type="checkbox"> Usar o visual padrão do sistema</label>
+<div class="campo"><label for="nm">Nome do restaurante</label><input id="nm" value="Meu Restaurante"></div>
+<div class="campo"><label for="lg">Logo</label><input id="lg" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="cores"><div class="campo"><label for="c1">Cor principal</label><input id="c1" type="color" value="#ff5722"></div><div class="campo"><label for="c2">Cor do texto</label><input id="c2" type="color" value="#2c1a11"></div></div>
+<h3>Modelo dos cards</h3><div class="opcoes"><label><input type="radio" name="m" checked> Padrão</label><label><input type="radio" name="m"> Lista</label><label><input type="radio" name="m"> Fotos grandes</label></div>
+<p class="nota"><span class="etiqueta">Plano completo</span> Layout e CSS personalizados (enviados para revisão antes de valer).</p>
+<div class="previa"><strong>Pré-visualização</strong><p>O cardápio usará o nome, o logo e as cores escolhidos.</p></div><p></p>
+<button class="btn btn-primario" type="button">Salvar visual</button></section>
+
+<section class="p p2 cartao"><h2>Pratos</h2><table><tr><th>Prato</th><th>Categoria</th><th>Preço</th><th>3D</th><th>Ativo</th></tr>
+<tr><td>Pizza de pepperoni</td><td>pizzas</td><td>R$ 49,90</td><td>sim</td><td>sim</td></tr><tr><td>Coca-Cola</td><td>bebidas</td><td>R$ 8,50</td><td>sim</td><td>sim</td></tr><tr><td>Momo</td><td>sobremesas</td><td>R$ 22,00</td><td>não</td><td>não</td></tr></table>
+<p class="nota">Foto, modelo 3D e USDZ são enviados com cache de 1 ano. 3D e AR são do plano completo.</p><button class="btn btn-primario" type="button">Novo prato</button></section>
+
+<section class="p p3 cartao"><h2>Equipe</h2><table><tr><th>Nome</th><th>E-mail</th><th>Função</th></tr>
+<tr><td>Ana</td><td>ana@exemplo.com</td><td>Garçom</td></tr><tr><td>Beto</td><td>beto@exemplo.com</td><td>Cozinha</td></tr><tr><td>Carla</td><td>carla@exemplo.com</td><td>Caixa</td></tr></table>
+<h3>Nova conta</h3><div class="campo"><label for="en">Nome</label><input id="en"></div><div class="campo"><label for="ee">E-mail</label><input id="ee" type="email"></div>
+<div class="campo"><label for="ef">Função</label><select id="ef"><option>Garçom</option><option>Cozinha</option><option>Caixa</option><option>Administrador</option></select></div>
+<button class="btn btn-primario" type="button">Criar conta</button></section>
+
+<section class="p p4 cartao"><h2>Plano e cobrança</h2><p>Plano atual: <strong>Básico</strong> <span class="etiqueta">teste</span></p>
+<p class="nota">Responsável pelo pagamento: o dono. Próxima cobrança: —</p>
+<button class="btn btn-primario" type="button">Mudar para o completo</button> <button class="btn btn-contorno" type="button">Forma de pagamento</button></section>
+</div></main></body></html>

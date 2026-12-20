@@ -1,0 +1,14 @@
+/* painel.css — só o que o painel da equipe precisa além do plataforma.css */
+.login { max-width: 380px; margin: 2rem auto; }
+.erro { color: #c62828; min-height: 1.2em; margin: .25rem 0; }
+#acoes-topo { display: flex; gap: .5rem; }
+#acoes-topo .btn { padding: .5rem 1rem; font-size: .9rem; }
+.cartao ul { margin: .5rem 0; padding-left: 1.2rem; }
+.cartao strong { display: block; margin-top: .5rem; }
+.botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.botoes .btn { padding: .6rem 1rem; font-size: .95rem; }
+.sub { color: var(--cor-texto-suave); }
+#anotar { margin-bottom: 1rem; }
+#anotar summary { cursor: pointer; font-weight: 700; }
+dialog { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); color: var(--cor-texto); max-width: 90vw; }
+dialog select { width: 100%; padding: .6rem; margin: .75rem 0; }

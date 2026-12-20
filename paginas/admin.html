@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administração — Cardápio AR</title><link rel="stylesheet" href="/css/plataforma.css"><link rel="stylesheet" href="/css/telas.css"></head><body>
+<header class="topo"><div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a><nav><a class="btn btn-contorno" href="/paginas/painel.html">Painel da equipe</a></nav></div></header><p class="aviso-mock">Tela de demonstração: os dados são de exemplo e os botões ainda não gravam.</p>
+<main class="container secao"><h1>Administração</h1>
+<div class="abas">
+<input type="radio" name="aba" id="a1" checked><label for="a1">Mesas e QR</label>
+<input type="radio" name="aba" id="a2"><label for="a2">Pedidos suspeitos</label>
+<input type="radio" name="aba" id="a3"><label for="a3">Bloqueios</label>
+
+<section class="p p1 cartao"><h2>Mesas e QR codes</h2><table><tr><th>Mesa</th><th>Situação</th><th></th></tr>
+<tr><td>7</td><td>ativa</td><td><button class="btn btn-contorno" type="button">Gerar novo QR</button></td></tr><tr><td>8</td><td>ativa</td><td><button class="btn btn-contorno" type="button">Gerar novo QR</button></td></tr></table>
+<button class="btn btn-primario" type="button">Imprimir todos os QR</button> <button class="btn btn-contorno" type="button">Adicionar mesa</button>
+<p class="nota">Trocar o QR de uma mesa invalida o código antigo na hora.</p></section>
+
+<section class="p p2 cartao"><h2>Pedidos cancelados como suspeitos</h2><table><tr><th>Aparelho</th><th>IP</th><th>Cancelamentos</th><th></th></tr>
+<tr><td>a1b2…c9</td><td>203.0.113.5</td><td>3</td><td><button class="btn btn-primario" type="button">Bloquear aparelho</button> <button class="btn btn-contorno" type="button">Bloquear IP</button></td></tr></table>
+<p class="nota">O garçom só cancela. Quem decide o bloqueio é o administrador.</p></section>
+
+<section class="p p3 cartao"><h2>Bloqueios ativos</h2><table><tr><th>Tipo</th><th>Valor</th><th>Motivo</th><th>Expira</th><th></th></tr>
+<tr><td>aparelho</td><td>a1b2…c9</td><td>pedidos falsos</td><td>nunca</td><td><button class="btn btn-contorno" type="button">Remover</button></td></tr></table>
+<h3>Novo bloqueio</h3><div class="campo"><label for="bt">Tipo</label><select id="bt"><option>Conta</option><option>Telefone</option><option>IP</option><option>Aparelho</option></select></div>
+<div class="campo"><label for="bv">Valor</label><input id="bv"></div><div class="campo"><label for="bm">Motivo</label><input id="bm"></div>
+<button class="btn btn-primario" type="button">Bloquear</button></section>
+</div></main></body></html>

@@ -12,6 +12,7 @@
         <div class="container">
             <span class="marca">Cardápio <span>AR</span> · <span id="funcao">Equipe</span></span>
             <div id="acoes-topo" hidden>
+                <a class="btn btn-contorno" href="/paginas/cardapio.html">Ver o cardápio</a>
                 <button class="btn btn-contorno" id="btn-som" type="button">Ativar som</button>
                 <button class="btn btn-contorno" id="btn-sair" type="button">Sair</button>
             </div>
@@ -34,7 +35,11 @@
                 <summary>Anotar pedido para uma mesa</summary>
                 <form id="form-anotar">
                     <div class="campo"><label for="mesa">Número da mesa</label><input id="mesa" type="number" min="1" max="999" required></div>
+                    <div class="campo"><label for="busca">Buscar prato</label><input id="busca" type="search" placeholder="Digite o nome do prato" autocomplete="off"></div>
                     <div id="pratos"></div>
+                    <h3>Pedido da mesa</h3>
+                    <ul id="resumo" class="resumo"></ul>
+                    <p id="total-anotar" class="sub">Nenhum item ainda.</p>
                     <div class="campo"><label for="obs">Observação</label><input id="obs" maxlength="300"></div>
                     <p id="erro-anotar" class="erro" role="alert"></p>
                     <button class="btn btn-primario" type="submit">Enviar para a cozinha</button>

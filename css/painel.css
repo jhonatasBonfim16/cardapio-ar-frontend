@@ -15,3 +15,10 @@ dialog select { width: 100%; padding: .6rem; margin: .75rem 0; }
 
 /* o atributo hidden precisa sempre esconder, mesmo quando o elemento tem display próprio */
 [hidden] { display: none !important; }
+
+/* anotar pedido: busca e botões + e − */
+#pratos { max-height: 45vh; overflow: auto; margin-bottom: 1rem; }
+.linha-prato { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid var(--cor-borda); }
+.contador { display: flex; align-items: center; gap: .6rem; }
+.contador .btn { min-width: 2.8rem; padding: .4rem .8rem; font-size: 1.2rem; line-height: 1; }
+.resumo { margin: .5rem 0; padding-left: 1.2rem; }

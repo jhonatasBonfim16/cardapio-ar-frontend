@@ -1,10 +1,4 @@
 // entrar.js — login único: depois de entrar, cada pessoa vai direto para a sua tela.
-
-// "Sair" dos menus leva para cá com ?sair=1: apaga a sessão da equipe e o login do cliente
-if (new URLSearchParams(location.search).get('sair')) {
-    sessionStorage.removeItem('painel_sessao');
-    document.cookie = 'token_cardapio=; path=/; max-age=0; SameSite=Lax; Secure';
-}
 const DESTINO = {
     dono: '/paginas/dono.html',
     admin: '/paginas/admin.html',

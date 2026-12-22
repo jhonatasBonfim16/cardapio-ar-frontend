@@ -149,24 +149,65 @@ async function mudar(id, status) {
 }
 
 // ---------- garçom: anotar pedido para uma mesa ----------
+// A "sacola" do garçom: id do prato -> quantidade. Ao enviar, o pedido já nasce confirmado
+// e vai direto para a cozinha (a API faz isso para quem é garçom).
+let catalogo = [];
+const sacola = new Map();
+const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const paraNumero = (preco) => parseFloat(String(preco).replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
+
 async function carregarPratos() {
     const r = await api('GET', '/api/cardapio');
-    $('pratos').replaceChildren(...(r.ok ? r.dados : []).map(p => el('div', { className: 'campo' },
-        el('label', { textContent: `${p.nome} (${reais(String(p.preco).replace(/[^\d.,]/g, '').replace(',', '.'))})` }),
-        el('input', { type: 'number', min: 0, max: 20, value: 0, dataset: { id: p.id } }))));
+    catalogo = r.ok ? r.dados.map(p => ({ id: p.id, nome: p.nome, preco: paraNumero(p.preco) })) : [];
+    desenharPratos();
 }
+
+function mudarQuantidade(id, delta) {
+    const nova = Math.min(20, Math.max(0, (sacola.get(id) || 0) + delta));
+    if (nova === 0) sacola.delete(id); else sacola.set(id, nova);
+    desenharPratos();
+    desenharResumo();
+}
+
+function desenharPratos() {
+    const termo = semAcento($('busca').value.trim());
+    const lista = catalogo.filter(p => semAcento(p.nome).includes(termo));
+    $('pratos').replaceChildren(...lista.map(p => el('div', { className: 'linha-prato' },
+        el('span', { textContent: `${p.nome} · ${reais(p.preco)}` }),
+        el('div', { className: 'contador' },
+            el('button', { type: 'button', className: 'btn btn-contorno', textContent: '−', title: `Tirar ${p.nome}`, onclick: () => mudarQuantidade(p.id, -1) }),
+            el('span', { textContent: String(sacola.get(p.id) || 0) }),
+            el('button', { type: 'button', className: 'btn btn-primario', textContent: '+', title: `Adicionar ${p.nome}`, onclick: () => mudarQuantidade(p.id, 1) })))));
+    if (lista.length === 0) $('pratos').append(el('p', { className: 'sub', textContent: 'Nenhum prato encontrado.' }));
+}
+
+function desenharResumo() {
+    let total = 0;
+    const linhas = [];
+    for (const [id, quantidade] of sacola) {
+        const prato = catalogo.find(p => p.id === id);
+        if (!prato) continue;
+        total += prato.preco * quantidade;
+        linhas.push(el('li', { textContent: `${quantidade}× ${prato.nome}` }));
+    }
+    $('resumo').replaceChildren(...linhas);
+    $('total-anotar').textContent = linhas.length ? `Total (prévia): ${reais(total)}` : 'Nenhum item ainda.';
+}
+
+$('busca').addEventListener('input', desenharPratos);
 
 $('form-anotar').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('erro-anotar').textContent = '';
-    const itens = [...$('pratos').querySelectorAll('input')]
-        .map(i => ({ id: Number(i.dataset.id), quantidade: Number(i.value) })).filter(i => i.quantidade > 0);
-    if (itens.length === 0) { $('erro-anotar').textContent = 'Escolha ao menos um prato.'; return; }
+    const itens = [...sacola].map(([id, quantidade]) => ({ id, quantidade }));
+    if (itens.length === 0) { $('erro-anotar').textContent = 'Adicione ao menos um prato.'; return; }
     const r = await api('POST', '/api/painel/pedidos/mesa', { mesa: Number($('mesa').value), itens, observacao: $('obs').value });
     if (!r.ok) { $('erro-anotar').textContent = r.dados.message || 'Não foi possível anotar.'; return; }
+    sacola.clear();
     $('form-anotar').reset();
     $('anotar').open = false;
-    carregarPratos();
+    desenharPratos();
+    desenharResumo();
     carregar();
 });
 

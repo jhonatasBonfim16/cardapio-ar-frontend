@@ -19,7 +19,7 @@ const ACOES = {
     aguardando_pagamento: [['pago', 'Marcar como pago'], ['cancelado', 'Cancelar']],
 };
 const MOTIVOS = [['suspeito', 'Suspeito (ninguém na mesa)'], ['cliente_desistiu', 'Cliente desistiu'],
-    ['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
+['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
 const reais = (v) => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
 // monta elementos sem innerHTML: texto vindo da API nunca é lido como HTML

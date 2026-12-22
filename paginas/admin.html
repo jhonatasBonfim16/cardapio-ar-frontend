@@ -7,14 +7,22 @@
     <title>Administração — Cardápio AR</title>
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/telas.css">
+    <script src="/js/config.js"></script>
+    <script src="/js/guarda.js" data-papeis="admin"></script>
 </head>
 
 <body>
     <header class="topo">
         <div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a>
-            <nav><a class="btn btn-contorno" href="/paginas/painel.html">Painel da equipe</a></nav>
+            <details class="menu">
+                <summary aria-label="Menu">☰</summary>
+                <nav><a href="/paginas/admin.html">Administração</a><a href="/paginas/painel.html">Painel da
+                        equipe</a><a href="/paginas/cardapio.html">Ver o cardápio</a><a
+                        href="/paginas/entrar.html?sair=1">Sair</a></nav>
+            </details>
         </div>
     </header>
+    <p class="aviso-mock">Tela de demonstração: os dados são de exemplo e os botões ainda não gravam.</p>
     <main class="container secao">
         <h1>Administração</h1>
         <div class="abas">

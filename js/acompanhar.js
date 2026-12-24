@@ -65,30 +65,6 @@
 
     function iniciar() { if (!cronometro) cronometro = setInterval(atualizar, 5000); }
 
-    // Busca na API se já existe algum pedido ativo para esta mesa (caso o cliente tenha fechado o navegador)
-    async function sincronizarPedidosDaMesa() {
-        // Pega o número da mesa da URL (?mesa=5) ou da variável global, ajuste conforme seu config.js
-        const mesaAtual = new URLSearchParams(window.location.search).get('mesa') || window.MESA;
-        if (!mesaAtual || typeof API_URL === 'undefined') return;
-
-        try {
-            const resp = await fetch(`${API_URL}/pedidos/mesa/${mesaAtual}?restaurante=${RESTAURANTE}`);
-            if (!resp.ok) return;
-            const dados = await resp.json();
-            const listaApi = Array.isArray(dados) ? dados : (dados.pedidos || []);
-
-            let adicionou = false;
-            for (const p of listaApi) {
-                if (!FINAIS.includes(p.status) && !salvos.some(s => s.id === p.id && s.restaurante === RESTAURANTE)) {
-                    salvos.push({ id: p.id, tipo: p.tipo || 'mesa', restaurante: RESTAURANTE, em: Date.now() });
-                    cupons[p.id] = p;
-                    adicionou = true;
-                }
-            }
-            if (adicionou) gravar();
-        } catch (e) { /* falha silenciosa se offline */ }
-    }
-
     // Chamada pelo carrinho depois de enviar um pedido
     window.acompanharPedido = (id, tipo) => {
         if (!salvos.some(p => p.id === id && p.restaurante === RESTAURANTE)) {
@@ -101,14 +77,6 @@
     };
     window.atualizarAcompanhamento = atualizar;
 
-    // Inicialização ao abrir/recarregar a página
-    (async () => {
-        desenhar();
-        await sincronizarPedidosDaMesa();
-        desenhar();
-        if (meus().length) {
-            iniciar();
-            atualizar();
-        }
-    })();
+    desenhar();
+    if (meus().length) { iniciar(); atualizar(); }
 })();

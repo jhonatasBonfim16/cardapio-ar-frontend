@@ -35,6 +35,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
         }
         location.href = DESTINO[dados.usuario.papel] || '/';
     } catch (err) {
+        console.log(err)
         erro.textContent = 'Erro de conexão com o servidor.';
     }
 });

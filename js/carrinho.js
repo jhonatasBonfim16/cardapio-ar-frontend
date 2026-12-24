@@ -26,7 +26,7 @@ function adicionarAoPedido(id, nomePrato, precoOriginal) {
 
     if (itemExistente) {
         if (itemExistente.quantidade >= MAX_QUANTIDADE_POR_PRATO) {
-            alert(`Quantidade máxima por prato: ${MAX_QUANTIDADE_POR_PRATO}.`);
+            window.avisar(`Quantidade máxima por prato: ${MAX_QUANTIDADE_POR_PRATO}.`);
             return;
         }
         itemExistente.quantidade++;
@@ -184,7 +184,7 @@ prepararModoMesa();
 // Chamada pelo botão "Finalizar Pedido" do HTML
 async function enviarPedidoFinal() {
     if (carrinho.length === 0) {
-        alert('Sua sacola está vazia!');
+        window.avisar('Sua sacola está vazia!');
         return;
     }
     const itens = carrinho.map(({ id, quantidade }) => ({ id, quantidade }));
@@ -211,20 +211,20 @@ async function enviarPedidoFinal() {
 
         if (resultado.motivo === 'ocupado') return; // já há um envio em andamento
         if (resultado.motivo === 'sem-login') {
-            alert(resultado.mensagem);
+            window.avisar(resultado.mensagem);
             fecharCarrinho();
             abrirAuth();
             return; // a sacola é mantida
         }
         if (!resultado.ok) {
-            alert(resultado.mensagem); // a sacola é mantida para tentar de novo
+            window.avisar(resultado.mensagem); // a sacola é mantida para tentar de novo
             return;
         }
 
         const { pedido, repetido } = resultado.dados;
         acompanharPedido(pedido.numero, pedido.tipo); // abre o acompanhamento com o cupom
         const numero = `#${pedido.numero}`;
-        alert(repetido ? `Seu pedido ${numero} já tinha sido enviado.`
+        window.avisar(repetido ? `Seu pedido ${numero} já tinha sido enviado.`
             : pedido.status === 'aguardando_confirmacao' ? `✅ Pedido ${numero} enviado! O garçom vai até a sua mesa para confirmar.`
             : `✅ Pedido ${numero} enviado para a cozinha!`);
 
@@ -232,7 +232,7 @@ async function enviarPedidoFinal() {
         fecharCarrinho();
     } catch (erro) {
         console.error('Erro inesperado ao finalizar o pedido:', erro);
-        alert('Não foi possível enviar o pedido. Tente novamente.');
+        window.toast('Não foi possível enviar o pedido. Tente novamente.');
     } finally {
         if (botao) botao.disabled = false;
     }

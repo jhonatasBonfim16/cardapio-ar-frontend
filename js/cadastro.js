@@ -71,7 +71,7 @@ async function enviarAutenticacao(event) {
     const password = document.getElementById('auth-senha').value;
 
     if (modoAuthAtual === 'cadastro' && password.length < 8) {
-        alert('A senha deve ter pelo menos 8 caracteres.');
+        window.avisar('A senha deve ter pelo menos 8 caracteres.');
         return;
     }
 
@@ -82,7 +82,7 @@ async function enviarAutenticacao(event) {
         if (modoAuthAtual === 'cadastro') {
             const cadastro = await chamarApi('/api/usuario', { nome, email, password });
             if (!cadastro.ok) {
-                alert(cadastro.dados.message || 'Não foi possível criar a conta.');
+                window.avisar(cadastro.dados.message || 'Não foi possível criar a conta.');
                 return;
             }
         }
@@ -90,17 +90,17 @@ async function enviarAutenticacao(event) {
         // 2. Login (também executado logo após o cadastro, para o cliente já entrar conectado)
         const login = await chamarApi('/api/usuario/login', { email, password });
         if (!login.ok || !login.dados.token) {
-            alert(login.dados.message || 'E-mail ou senha inválidos.');
+            window.avisar(login.dados.message || 'E-mail ou senha inválidos.');
             return;
         }
 
         salvarToken(login.dados.token);
         document.getElementById('auth-senha').value = '';
-        alert(modoAuthAtual === 'cadastro' ? 'Conta criada! Você já está conectado.' : 'Bem-vindo de volta!');
+        window.avisar(modoAuthAtual === 'cadastro' ? 'Conta criada! Você já está conectado.' : 'Bem-vindo de volta!');
         fecharAuth();
     } catch (erro) {
         console.error(erro);
-        alert('Erro de conexão com o servidor de autenticação.');
+        window.avisar('Erro de conexão com o servidor de autenticação.');
     } finally {
         botao.disabled = false;
     }

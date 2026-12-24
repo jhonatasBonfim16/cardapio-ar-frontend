@@ -73,11 +73,37 @@ $('btn-som').addEventListener('click', () => {
 });
 function apitar() {
     if (!somLigado || !audio) return;
-    const osc = audio.createOscillator(), ganho = audio.createGain();
-    osc.frequency.value = 880; ganho.gain.value = 0.2;
-    osc.connect(ganho); ganho.connect(audio.destination);
-    osc.start(); osc.stop(audio.currentTime + 0.35);
+    if (audio.state === 'suspended') audio.resume();
+
+    const agora = audio.currentTime;
+    // Acorde agradável (Dó5 -> Mi5 -> Sol5 -> Dó6) estilo sino de recepção/balcão
+    const notas = [
+        { freq: 523.25, inicio: 0.00, duracao: 0.9 },
+        { freq: 659.25, inicio: 0.18, duracao: 1.0 },
+        { freq: 783.99, inicio: 0.36, duracao: 1.2 },
+        { freq: 1046.50, inicio: 0.54, duracao: 1.5 }
+    ];
+
+    notas.forEach(({ freq, inicio, duracao }) => {
+        const osc = audio.createOscillator();
+        const ganho = audio.createGain();
+
+        osc.type = 'sine'; // Onda senoidal pura (suave, sem chiado)
+        osc.frequency.setValueAtTime(freq, agora + inicio);
+
+        // Ataque rápido e suavização longa (evita o estalo irritante)
+        ganho.gain.setValueAtTime(0.001, agora + inicio);
+        ganho.gain.linearRampToValueAtTime(0.18, agora + inicio + 0.03);
+        ganho.gain.exponentialRampToValueAtTime(0.0001, agora + inicio + duracao);
+
+        osc.connect(ganho);
+        ganho.connect(audio.destination);
+
+        osc.start(agora + inicio);
+        osc.stop(agora + inicio + duracao);
+    });
 }
+
 
 // ---------- fila ----------
 function abrirPainel() {

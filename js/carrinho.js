@@ -35,7 +35,7 @@ function adicionarAoPedido(id, nomePrato, precoOriginal) {
     }
 
     atualizarBadgeCarrinho();
-    window.avisar(`🛒 ${nomePrato} adicionado à sua sacola!`); // trocar depois por uma tela de sucesso
+    alert(`🛒 ${nomePrato} adicionado à sua sacola!`); // trocar depois por uma tela de sucesso
 }
 
 function removerItem(index) {

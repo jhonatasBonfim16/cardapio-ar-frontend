@@ -1,4 +1,4 @@
-// — a sacola: itens, tela e escolhas do cliente
+// carrinho.js — a sacola: itens, tela e escolhas do cliente
 //
 // Responsabilidade: tudo que é do carrinho. Guarda os itens, desenha a sacola, lê as
 // escolhas do cliente (mesa ou entrega, forma de pagamento) e, ao finalizar, entrega
@@ -166,58 +166,73 @@ function lerOpcoesDoPedido() {
 }
 
 // ================== FINALIZAR ==================
+// Na mesa (QR): o pedido espera o garçom confirmar, e o cliente acompanha em "Meus pedidos".
+// Delivery: login obrigatório, e o pedido vai direto para a cozinha.
+function prepararModoMesa() {
+    if (!MODO_MESA) return;
+    const esconder = (el) => { if (el) el.style.display = 'none'; };
+    esconder(document.querySelector('input[name="tipo-pedido"]')?.closest('.opcoes-entrega'));
+    esconder(document.getElementById('campo-dinamico-pedido'));
+    const pagamento = document.querySelector('input[name="metodo-pagamento"]')?.closest('.opcoes-entrega');
+    esconder(pagamento);
+    if (pagamento?.parentElement && !pagamento.parentElement.classList.contains('modal-footer')) esconder(pagamento.parentElement);
+    const botao = document.getElementById('btn-enviar-pedido');
+    if (botao) botao.textContent = 'Enviar pedido';
+}
+prepararModoMesa();
+
 // Chamada pelo botão "Finalizar Pedido" do HTML
 async function enviarPedidoFinal() {
     if (carrinho.length === 0) {
         alert('Sua sacola está vazia!');
         return;
     }
+    const itens = carrinho.map(({ id, quantidade }) => ({ id, quantidade }));
 
-    const opcoes = lerOpcoesDoPedido();
-    if (opcoes.erro) {
-        alert(opcoes.erro);
-        return;
+    let delivery = null;
+    if (!MODO_MESA) {
+        const opcoes = lerOpcoesDoPedido();
+        if (opcoes.erro) { alert(opcoes.erro); return; }
+        if (opcoes.tipoPedido === 'mesa') { alert('Para pedir na mesa, escaneie o QR code da sua mesa.'); return; }
+        delivery = { endereco: opcoes.identificador, formaPagamento: opcoes.formaPagamento };
     }
 
     const botao = document.getElementById('btn-enviar-pedido');
     if (botao) botao.disabled = true; // evita clique duplo
 
     try {
-        // O carrinho informa a forma de pagamento e os itens ao pedido.js
-        const resultado = await enviarPedido({
-            tipoPedido: opcoes.tipoPedido,
-            identificador: opcoes.identificador,
-            formaPagamento: opcoes.formaPagamento,
-            itens: carrinho.map(({ id, quantidade }) => ({ id, quantidade })),
-        });
+        let resultado = await enviarPedido(MODO_MESA ? { modo: 'mesa', itens } : { modo: 'delivery', itens, ...delivery });
+
+        // Outro aparelho já está pedindo para esta mesa: o cliente decide se pede separado
+        if (resultado.motivo === 'mesa-em-uso') {
+            if (!confirm(`${resultado.mensagem}\n\nO garçom vai confirmar o pedido separado.`)) return;
+            resultado = await enviarPedido({ modo: 'mesa', itens, separado: true });
+        }
 
         if (resultado.motivo === 'ocupado') return; // já há um envio em andamento
-
         if (resultado.motivo === 'sem-login') {
             alert(resultado.mensagem);
             fecharCarrinho();
-            abrirAuth();                                                                   //   ??????????????????????????????????????
+            abrirAuth();
             return; // a sacola é mantida
         }
-
         if (!resultado.ok) {
             alert(resultado.mensagem); // a sacola é mantida para tentar de novo
             return;
         }
 
-        const { dados } = resultado;
-        const total = Number.isFinite(dados.total) ? ` Total: ${formatarReais(dados.total)}.` : '';
-        const quando = dados.statusPagamento === 'pago'
-            ? 'Pagamento confirmado.'
-            : 'O pagamento é feito no local.';
-        alert(
-            dados.repetido
-                ? `Seu pedido #${dados.pedidoId} já tinha sido enviado.${total}`
-                : `✅ Pedido #${dados.pedidoId} enviado para a cozinha!${total} ${quando}`
-        );
+        const { pedido, repetido } = resultado.dados;
+        acompanharPedido(pedido.numero, pedido.tipo); // abre o acompanhamento com o cupom
+        const numero = `#${pedido.numero}`;
+        alert(repetido ? `Seu pedido ${numero} já tinha sido enviado.`
+            : pedido.status === 'aguardando_confirmacao' ? `✅ Pedido ${numero} enviado! O garçom vai até a sua mesa para confirmar.`
+            : `✅ Pedido ${numero} enviado para a cozinha!`);
 
         limparCarrinho();
         fecharCarrinho();
+    } catch (erro) {
+        console.error('Erro inesperado ao finalizar o pedido:', erro);
+        alert('Não foi possível enviar o pedido. Tente novamente.');
     } finally {
         if (botao) botao.disabled = false;
     }

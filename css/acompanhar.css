@@ -1,0 +1,70 @@
+/* acompanhar.css — botão "Meus pedidos" e a janela com o cupom */
+[hidden] {
+    display: none !important;
+}
+
+.btn-meus-pedidos {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    padding: .8rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #ff5722;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    cursor: pointer;
+}
+
+.janela-pedidos {
+    width: min(480px, 92vw);
+    max-height: 85vh;
+    border: 1px solid #ffebe0;
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.janela-pedidos h2 {
+    margin-top: 0;
+}
+
+.cupom {
+    border: 1px dashed #aaa;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: .75rem 0;
+}
+
+.cupom ul {
+    padding-left: 1.1rem;
+}
+
+.cupom .status {
+    font-weight: 700;
+}
+
+.status-aguardando_pagamento {
+    color: #e65100;
+}
+
+.status-cancelado {
+    color: #c62828;
+}
+
+.cupom-total {
+    font-weight: 800;
+}
+
+.btn-fechar-janela {
+    margin-top: .5rem;
+    padding: .6rem 1.2rem;
+    border-radius: 999px;
+    border: 2px solid #ff5722;
+    background: transparent;
+    color: #ff5722;
+    font-weight: 700;
+    cursor: pointer;
+}

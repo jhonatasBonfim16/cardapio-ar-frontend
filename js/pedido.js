@@ -1,15 +1,11 @@
-// pedido.js — comunicação com a API de pedidos
+// pedido.js — comunicação com a API de pedidos (sem mexer na tela)
+// Depende de: config.js (API_PRODUCAO, CABECALHOS_API, MESA, CHAVE_MESA, DISPOSITIVO_ID)
 //
-// Responsabilidade: enviar o pedido ao servidor e devolver o resultado.
-// Não mexe na tela (sem alert, sem DOM): quem chama decide o que mostrar.
-// Depende de: config.js (API_PRODUCAO)
-//
-// Expõe:
-//   enviarPedido({ tipoPedido, identificador, formaPagamento, itens })
-//     itens: [{ id, quantidade }]  (nome e preço são calculados pelo servidor)
-//     Devolve { ok: true, dados }
-//          ou { ok: false, motivo, mensagem }
-//     motivo: 'ocupado' | 'sem-login' | 'recusado' | 'rede'
+// enviarPedido({ modo: 'mesa' | 'delivery', itens, separado?, endereco?, formaPagamento? })
+//   itens: [{ id, quantidade }]  (nome e preço são calculados pelo servidor)
+//   Devolve { ok: true, dados } ou { ok: false, motivo, mensagem }
+//   motivo: 'ocupado' | 'sem-login' | 'mesa-em-uso' | 'recusado' | 'rede'
+// consultarPedido(id, tipo) -> { ok, status, pedido }   (status do pedido e cupom)
 
 let envioEmAndamento = false;
 let tentativa = { assinatura: null, chave: null };
@@ -20,81 +16,77 @@ function obterCookie(nome) {
 }
 
 function gerarChave() {
-    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-        return window.crypto.randomUUID();
-    }
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
     return `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`; // aparelhos mais antigos
 }
 
-// A chave de idempotência acompanha o CONTEÚDO do pedido: repetir o mesmo envio
-// (clique duplo, rede instável) reaproveita a chave, e a API devolve o pedido que
-// já criou em vez de criar outro. Mudou o conteúdo, muda a chave.
+// A chave de idempotência acompanha o CONTEÚDO do pedido: repetir o mesmo envio reaproveita a chave,
+// e a API devolve o pedido que já criou em vez de criar outro.
 function chaveDaTentativa(corpo) {
     const assinatura = JSON.stringify(corpo);
-    if (tentativa.assinatura !== assinatura) {
-        tentativa = { assinatura, chave: gerarChave() };
-    }
+    if (tentativa.assinatura !== assinatura) tentativa = { assinatura, chave: gerarChave() };
     return tentativa.chave;
 }
 
-async function enviarPedido({ tipoPedido, identificador, formaPagamento, itens }) {
+async function enviarPedido({ modo, itens, separado, endereco, formaPagamento }) {
     if (envioEmAndamento) return { ok: false, motivo: 'ocupado' };
 
+    const mesa = modo === 'mesa';
     const token = obterCookie('token_cardapio');
-    if (!token) {
-        return {
-            ok: false,
-            motivo: 'sem-login',
-            mensagem: 'Para finalizar o seu pedido, você precisa estar conectado à sua conta.',
-        };
+    if (!mesa && !token) {
+        return { ok: false, motivo: 'sem-login', mensagem: 'Para pedir entrega, você precisa estar conectado à sua conta.' };
     }
 
-    const corpo = { tipoPedido, identificador, formaPagamento, itens };
+    const corpo = mesa
+        ? { mesa: MESA, k: CHAVE_MESA, dispositivoId: DISPOSITIVO_ID, itens, ...(separado ? { separado: true } : {}) }
+        : { endereco, formaPagamento, itens, dispositivoId: DISPOSITIVO_ID };
     const chave = chaveDaTentativa(corpo);
 
     envioEmAndamento = true;
     try {
-        const resposta = await fetch(`${API_PRODUCAO}/api/pedidos`, {
+        const resposta = await fetch(`${API_PRODUCAO}/api/pedidos/${mesa ? 'mesa' : 'delivery'}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
+                ...CABECALHOS_API,
                 'Idempotency-Key': chave,
+                ...(!mesa && token ? { Authorization: `Bearer ${token}` } : {}),
             },
             body: JSON.stringify(corpo),
         });
 
         if (resposta.status === 401) {
-            return {
-                ok: false,
-                motivo: 'sem-login',
-                mensagem: 'Sua sessão expirou. Entre na sua conta para finalizar o pedido.',
-            };
+            return { ok: false, motivo: 'sem-login', mensagem: 'Sua sessão expirou. Entre na sua conta para pedir.' };
         }
-
         let dados = {};
-        try {
-            dados = await resposta.json();
-        } catch (e) { /* resposta sem corpo JSON */ }
+        try { dados = await resposta.json(); } catch (e) { /* sem corpo JSON */ }
 
-        if (!resposta.ok) {
-            return {
-                ok: false,
-                motivo: 'recusado',
-                mensagem: dados.message || 'Erro ao processar o pedido.',
-            };
+        if (resposta.status === 409 && dados.codigo === 'MESA_EM_USO') {
+            return { ok: false, motivo: 'mesa-em-uso', mensagem: dados.message };
         }
-
+        if (!resposta.ok) {
+            return { ok: false, motivo: 'recusado', mensagem: dados.message || 'Erro ao processar o pedido.' };
+        }
         tentativa = { assinatura: null, chave: null }; // o próximo pedido começa do zero
         return { ok: true, dados };
     } catch (erro) {
         console.error('Erro ao enviar o pedido:', erro);
-        return {
-            ok: false,
-            motivo: 'rede',
-            mensagem: 'Erro de comunicação com o servidor. Sua sacola foi mantida, tente novamente.',
-        };
+        return { ok: false, motivo: 'rede', mensagem: 'Erro de comunicação com o servidor. Sua sacola foi mantida, tente novamente.' };
     } finally {
         envioEmAndamento = false;
+    }
+}
+
+// Status e cupom de um pedido. Mesa: só o aparelho que pediu vê. Delivery: só o dono da conta.
+async function consultarPedido(id, tipo) {
+    try {
+        const token = obterCookie('token_cardapio');
+        const resposta = tipo === 'mesa'
+            ? await fetch(`${API_PRODUCAO}/api/pedidos/mesa/${id}?d=${encodeURIComponent(DISPOSITIVO_ID)}`, { headers: CABECALHOS_API })
+            : await fetch(`${API_PRODUCAO}/api/pedidos/${id}/status`, { headers: { ...CABECALHOS_API, ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
+        const dados = await resposta.json().catch(() => ({}));
+        return { ok: resposta.ok, status: resposta.status, pedido: dados.pedido };
+    } catch (e) {
+        return { ok: false, status: 0 };
     }
 }

@@ -122,10 +122,6 @@ dialog select {
     animation: pulsar-alerta 1.8s infinite;
 }
 
-#btn-som::before {
-    content: "🔇";
-    font-size: 1.05em;
-}
 
 /* Botão de som: estado ATIVADO (discreto e tranquilo) */
 #btn-som.som-ativo {

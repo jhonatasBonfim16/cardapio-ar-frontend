@@ -1,55 +1,111 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cardápio AR — cardápio em 3D e pedidos pela mesa</title>
-    <meta name="description" content="Cardápio com pratos em 3D e realidade aumentada, pedidos pelo QR code da mesa, cozinha e caixa integrados. Conheça os planos.">
+    <meta name="description"
+        content="Cardápio com pratos em 3D e realidade aumentada, pedidos pelo QR code da mesa, cozinha e caixa integrados. Conheça os planos.">
     <link rel="stylesheet" href="/css/plataforma.css">
 </head>
+
 <body>
     <header class="topo">
         <div class="container">
             <a class="marca" href="./">Cardápio <span>AR</span></a>
             <nav class="nav-acoes">
+                <a class="link-nav" href="#como-funciona">Como funciona</a>
                 <a class="btn btn-contorno btn-sm" href="/paginas/entrar.html">Entrar</a>
-                <a class="btn btn-primario btn-sm" href="/paginas/planos.html">Planos</a>
+                <a class="btn btn-primario btn-sm" href="/paginas/planos.html">Criar conta</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="secao hero">
-            <div class="container">
-                <span class="badge-hero">✨ Sem baixar aplicativo • Direto no navegador</span>
-                <h1>Seu cardápio ganha vida: <span>pratos em 3D</span> na mesa do cliente</h1>
-                <p class="sub">O cliente vê cada prato em 3D ou na própria mesa, e pede pelo celular. A cozinha recebe na hora, e o caixa fecha a conta.</p>
-                <div class="grupo-botoes">
-                    <a class="btn btn-primario" href="/paginas/planos.html">Ver planos</a>
-                    <a class="btn btn-contorno" href="/paginas/cardapio.html?r=meu-restaurante">Ver cardápio de demonstração</a>
+        <section class="secao hero-split">
+            <div class="container hero-grid">
+                <div class="hero-conteudo">
+                    <span class="tag-editorial">Direto no navegador · Sem app</span>
+                    <h1>Seu cardápio ganha vida: <span>pratos em 3D</span> na mesa do cliente.</h1>
+                    <p class="hero-desc">O cliente aponta a câmera para o QR Code, gira o prato em 3D ou projeta na mesa
+                        em realidade aumentada e faz o pedido. A cozinha recebe na hora e o caixa fecha a conta.</p>
+                    <div class="grupo-botoes-hero">
+                        <a class="btn btn-primario" href="/paginas/planos.html">Ver planos e preços</a>
+                        <a class="btn btn-contorno" href="/paginas/cardapio.html?r=meu-restaurante">Testar cardápio demo
+                            →</a>
+                    </div>
+                    <div class="hero-provas">
+                        <span><strong>0 MB</strong> instalados</span>
+                        <span class="separador">•</span>
+                        <span><strong>Mesa + Delivery</strong> integrados</span>
+                        <span class="separador">•</span>
+                        <span><strong>Painel</strong> cozinha e garçom</span>
+                    </div>
+                </div>
+
+                <!-- Mockup visual do produto (criado puramente com CSS) -->
+                <div class="hero-palco" aria-hidden="true">
+                    <div class="mockup-celular">
+                        <div class="mockup-topo">
+                            <span class="mockup-mesa">Mesa 07</span>
+                            <span class="mockup-ar-badge">AR 3D</span>
+                        </div>
+                        <div class="mockup-prato-area">
+                            <div class="mockup-prato-circulo">
+                                <div class="mockup-anel-3d"></div>
+                                <span class="mockup-emoji-prato">🍔</span>
+                            </div>
+                            <span class="mockup-dica-3d">↻ Arraste para girar 360°</span>
+                        </div>
+                        <div class="mockup-info">
+                            <div>
+                                <strong>Smash Artesanal Duplo</strong>
+                                <small>Brioche, cheddar inglês e bacon</small>
+                            </div>
+                            <span class="mockup-preco">R$ 36,90</span>
+                        </div>
+                        <div class="mockup-botao-fake">Adicionar à mesa</div>
+                    </div>
+
+                    <div class="mockup-notificacao">
+                        <span class="ponto-verde"></span>
+                        <div>
+                            <strong>Cozinha recebeu · Mesa 07</strong>
+                            <small>Preparando agora • ~12 min</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="secao" id="como-funciona">
             <div class="container">
-                <h2>Como funciona</h2>
-                <p class="sub">Em três passos o cliente vai da mesa à cozinha, sem baixar nenhum aplicativo.</p>
-                <div class="grade grade-passos">
-                    <article class="cartao cartao-passo">
-                        <span class="numero">1</span>
+                <div class="cabecalho-secao">
+                    <span class="etiqueta-secao">Fluxo do salão</span>
+                    <h2>Da mesa à cozinha em três passos</h2>
+                    <p class="sub">Sem fila no balcão, sem esperar o garçom trazer o cardápio físico e sem instalar
+                        nada.</p>
+                </div>
+
+                <div class="trilha-passos">
+                    <article class="passo-item">
+                        <span class="passo-num">01</span>
                         <h3>Escaneia o QR da mesa</h3>
-                        <p>Cada mesa tem o seu QR code. O cardápio abre no navegador, já ligado à mesa.</p>
+                        <p>Cada mesa tem um código exclusivo. O cardápio abre instantaneamente no celular já vinculado
+                            ao número da mesa.</p>
                     </article>
-                    <article class="cartao cartao-passo">
-                        <span class="numero">2</span>
-                        <h3>Escolhe e vê em 3D</h3>
-                        <p>Os pratos giram em 3D e podem ser colocados sobre a mesa em realidade aumentada.</p>
+                    <article class="passo-item">
+                        <span class="passo-num">02</span>
+                        <h3>Explora o prato em 3D</h3>
+                        <p>O cliente gira o prato em 360° ou ativa a câmera para ver o tamanho real sobre a mesa antes
+                            de decidir.</p>
                     </article>
-                    <article class="cartao cartao-passo">
-                        <span class="numero">3</span>
-                        <h3>Pede e acompanha</h3>
-                        <p>O garçom confirma o primeiro pedido, a cozinha prepara, e o cliente acompanha o status até a conta.</p>
+                    <article class="passo-item">
+                        <span class="passo-num">03</span>
+                        <h3>Pede e acompanha ao vivo</h3>
+                        <p>O garçom valida, a cozinha recebe o alerta sonoro e o cliente acompanha o status até o
+                            fechamento no caixa.</p>
                     </article>
                 </div>
             </div>
@@ -57,38 +113,91 @@
 
         <section class="secao secao-alternada">
             <div class="container">
-                <h2>Tudo que o restaurante precisa</h2>
-                <p class="sub">Cada função tem a sua tela, e cada pessoa da equipe vê só o que é do trabalho dela.</p>
-                <div class="grade">
-                    <article class="cartao">
-                        <div class="icone-recurso">🍳</div>
+                <div class="cabecalho-secao">
+                    <span class="etiqueta-secao">Operação completa</span>
+                    <h2>Uma tela sob medida para cada função</h2>
+                    <p class="sub">Cada membro da equipe acessa apenas o que precisa para trabalhar rápido no horário de
+                        pico.</p>
+                </div>
+
+                <div class="grade-recursos">
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" />
+                                <line x1="6" y1="17" x2="18" y2="17" />
+                            </svg>
+                        </div>
                         <h3>Painel da cozinha</h3>
-                        <p>Fila de pedidos com aviso sonoro e mudança de status.</p>
+                        <p>Fila organizada por ordem de chegada, aviso sonoro contínuo e troca rápida de status.</p>
                     </article>
-                    <article class="cartao">
-                        <div class="icone-recurso">🤵</div>
+
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
                         <h3>Painel do garçom</h3>
-                        <p>Confirma pedidos, anota pela mesa e atende chamados.</p>
+                        <p>Confirma pedidos da mesa, lança pedidos manualmente e recebe chamados dos clientes.</p>
                     </article>
-                    <article class="cartao">
-                        <div class="icone-recurso">💳</div>
-                        <h3>Caixa</h3>
-                        <p>Busca a conta pelo número da mesa e registra o pagamento.</p>
+
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                                <line x1="2" y1="10" x2="22" y2="10" />
+                            </svg>
+                        </div>
+                        <h3>Frente de caixa</h3>
+                        <p>Consulta todos os consumos em aberto pelo número da mesa e encerra a conta em segundos.</p>
                     </article>
-                    <article class="cartao">
-                        <div class="icone-recurso">🛵</div>
-                        <h3>Delivery</h3>
-                        <p>Pedidos com login do cliente e cupom para o entregador.</p>
+
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <h3>Delivery integrado</h3>
+                        <p>Pedidos para entrega com endereço, login do cliente e geração de cupom para o motoboy.</p>
                     </article>
-                    <article class="cartao">
-                        <div class="icone-recurso">🎨</div>
+
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="13.5" cy="6.5" r=".5" />
+                                <circle cx="17.5" cy="10.5" r=".5" />
+                                <circle cx="8.5" cy="7.5" r=".5" />
+                                <circle cx="6.5" cy="12.5" r=".5" />
+                                <path
+                                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                            </svg>
+                        </div>
                         <h3>Sua identidade visual</h3>
-                        <p>Logo, nome e cores do seu restaurante no cardápio.</p>
+                        <p>Personalize logotipo, nome, cores e estilo de bordas para combinar com a marca da casa.</p>
                     </article>
-                    <article class="cartao">
-                        <div class="icone-recurso">🔒</div>
+
+                    <article class="cartao-recurso">
+                        <div class="icone-svg">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </div>
                         <h3>Controle e segurança</h3>
-                        <p>Contas da equipe por função e bloqueio de pedidos falsos.</p>
+                        <p>Permissões individuais por cargo e proteção contra pedidos duplicados ou trotes na mesa.</p>
                     </article>
                 </div>
             </div>
@@ -96,19 +205,26 @@
 
         <section class="secao" id="assinar">
             <div class="container">
-                <div class="banner-cta">
-                    <h2>Pronto para começar?</h2>
-                    <p class="sub">Escolha um plano, crie a conta e cadastre o seu restaurante.</p>
-                    <a class="btn btn-branco" href="/paginas/planos.html">Ver planos</a>
+                <div class="banner-cta-moderno">
+                    <div class="banner-texto">
+                        <h2>Coloque seu cardápio no ar hoje mesmo</h2>
+                        <p>Escolha o plano ideal para o tamanho do seu salão e cadastre seus primeiros pratos em
+                            minutos.</p>
+                    </div>
+                    <div class="banner-acao">
+                        <a class="btn btn-branco" href="/paginas/planos.html">Começar agora →</a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="container">
-            <p>© Cardápio AR. Este sistema não emite nota fiscal.</p>
+        <div class="container rodape-flex">
+            <a class="marca" href="./">Cardápio <span>AR</span></a>
+            <p>© Cardápio AR · Sistema de gestão de cardápio digital. Este sistema não emite nota fiscal.</p>
         </div>
     </footer>
 </body>
+
 </html>

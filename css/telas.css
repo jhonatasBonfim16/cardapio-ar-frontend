@@ -1,122 +1,6 @@
-/* telas.css — abas, tabelas e detalhes das telas do dono, do admin, dos planos e do cadastro */
-.abas>input {
-    position: absolute;
-    opacity: 0;
-}
+/* telas.css — estilos das telas internas (área do dono, administração e abas) */
 
-.abas>label {
-    display: inline-block;
-    padding: .6rem 1rem;
-    cursor: pointer;
-    font-weight: 700;
-    border-bottom: 3px solid transparent;
-}
-
-.abas>.p {
-    display: none;
-    margin-top: 1.5rem;
-}
-
-#a1:checked~.p1,
-#a2:checked~.p2,
-#a3:checked~.p3,
-#a4:checked~.p4 {
-    display: block;
-}
-
-#a1:checked~label[for=a1],
-#a2:checked~label[for=a2],
-#a3:checked~label[for=a3],
-#a4:checked~label[for=a4] {
-    border-color: var(--cor-primaria);
-    color: var(--cor-primaria);
-}
-
-.abas>input:focus-visible+label {
-    outline: 3px solid var(--cor-primaria);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: .75rem 0;
-}
-
-th,
-td {
-    text-align: left;
-    padding: .6rem .5rem;
-    border-bottom: 1px solid var(--cor-borda);
-}
-
-.cores {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.cores input[type=color] {
-    width: 4rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 1px solid var(--cor-borda);
-    border-radius: 8px;
-}
-
-.opcoes {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin: .5rem 0 1rem;
-}
-
-.previa {
-    padding: 1.5rem;
-    border-radius: var(--raio);
-    background: var(--cor-fundo);
-    border: 1px dashed var(--cor-borda);
-}
-
-.nota {
-    color: var(--cor-texto-suave);
-    font-size: .9rem;
-}
-
-.preco-plano {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--cor-primaria);
-}
-
-.lista-recursos {
-    padding-left: 1.1rem;
-    margin: 1rem 0;
-}
-
-.lista-recursos li {
-    margin: .3rem 0;
-}
-
-.destaque {
-    border: 2px solid var(--cor-primaria);
-}
-
-.aviso-mock {
-    background: var(--cor-borda);
-    padding: .6rem 1rem;
-    text-align: center;
-    font-size: .9rem;
-}
-
-#a5:checked~.p5 {
-    display: block;
-}
-
-#a5:checked~label[for=a5] {
-    border-color: var(--cor-primaria);
-    color: var(--cor-primaria);
-}
-
+/* Menu dropdown do topo */
 .menu {
     position: relative;
 }
@@ -124,35 +8,476 @@ td {
 .menu summary {
     list-style: none;
     cursor: pointer;
-    font-size: 1.6rem;
-    padding: 0 .5rem;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: border-color .15s ease, background .15s ease;
 }
 
 .menu summary::-webkit-details-marker {
     display: none;
 }
 
+.menu summary:hover {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
 .menu nav {
     position: absolute;
     right: 0;
-    top: 2.4rem;
-    display: grid;
-    min-width: 14rem;
+    top: calc(100% + .5rem);
+    min-width: 220px;
     background: var(--cor-superficie);
     border: 1px solid var(--cor-borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-    padding: .5rem;
-    z-index: 20;
+    border-radius: 14px;
+    padding: .45rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .16);
+    display: grid;
+    gap: .2rem;
+    z-index: 50;
 }
 
-.menu a {
-    padding: .6rem .8rem;
+.menu nav a {
     text-decoration: none;
     color: var(--cor-texto);
-    border-radius: 8px;
+    padding: .6rem .85rem;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: .92rem;
+    transition: background .15s ease, color .15s ease;
 }
 
-.menu a:hover {
+.menu nav a:hover,
+.menu nav a[aria-current="page"] {
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+}
+
+/* Faixa discreta de aviso de demonstração */
+.aviso-mock {
+    margin: 0;
+    padding: .55rem 1rem;
+    background: var(--cor-fundo-alt);
+    border-bottom: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Cabeçalho interno do painel */
+.painel-dono {
+    padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.cabecalho-painel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.cabecalho-painel h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+}
+
+/* Sistema de Abas puramente em CSS (mantém compatibilidade com inputs #a1..#a5) */
+.abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.abas > input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.abas > label {
+    padding: .65rem 1.15rem;
+    border-radius: 10px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    font-weight: 700;
+    font-size: .92rem;
+    cursor: pointer;
+    transition: all .18s ease;
+    user-select: none;
+}
+
+.abas > label:hover {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.abas > input[type="radio"]:checked + label {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.25);
+}
+
+/* Painéis das abas */
+.abas > .p {
+    display: none;
+    width: 100%;
+    margin-top: 1rem;
+    padding: clamp(1.35rem, 3vw, 2.15rem);
+}
+
+#a1:checked ~ .p1,
+#a2:checked ~ .p2,
+#a3:checked ~ .p3,
+#a4:checked ~ .p4,
+#a5:checked ~ .p5 {
+    display: block;
+    animation: surgir-painel .22s ease-out;
+}
+
+@keyframes surgir-painel {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estrutura interna dos cartões */
+.cartao-topo {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.cartao-topo h2 {
+    font-size: 1.3rem;
+    margin: 0 0 .25rem;
+}
+
+.sub-painel {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: .92rem;
+}
+
+.cartao-topo-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Grades de formulário */
+.grade-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.25rem;
+}
+
+.grade-form-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.campo input:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    background: var(--cor-fundo-alt);
+}
+
+.nota {
+    display: block;
+    font-size: .82rem;
+    color: var(--cor-texto-suave);
+    margin-top: .2rem;
+}
+
+.rodape-cartao {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cor-borda);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Aba Visual: checkbox, cores, modelos de card e prévia */
+.check-card {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .75rem 1rem;
+    border-radius: 10px;
+    background: var(--cor-fundo-alt);
+    border: 1px solid var(--cor-borda);
+    font-weight: 600;
+    font-size: .92rem;
+    cursor: pointer;
+    margin-bottom: 1.35rem;
+}
+
+.check-card input {
+    accent-color: var(--cor-primaria);
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.cores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: .5rem 0 1.25rem;
+}
+
+.seletor-cor {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .8rem;
+    border-radius: 10px;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+}
+
+.seletor-cor input[type="color"] {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.seletor-cor span {
+    font-size: .86rem;
+    color: var(--cor-texto-suave);
+}
+
+.p2 h3 {
+    font-size: 1.05rem;
+    margin: 1rem 0 .65rem;
+}
+
+.opcoes-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: .85rem;
+    margin-bottom: 1.25rem;
+}
+
+.opcao-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-superficie);
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.opcao-radio:hover {
+    border-color: var(--cor-primaria);
+}
+
+.opcao-radio input {
+    margin-top: .25rem;
+    accent-color: var(--cor-primaria);
+}
+
+.opcao-radio strong {
+    display: block;
+    font-size: .95rem;
+}
+
+.opcao-radio small {
+    display: block;
+    color: var(--cor-texto-suave);
+    font-size: .82rem;
+    line-height: 1.35;
+}
+
+.nota-destaque {
+    padding: .75rem 1rem;
+    border-radius: 10px;
+    background: var(--cor-fundo-alt);
+    border: 1px dashed var(--cor-borda);
+    margin-bottom: 1.25rem;
+}
+
+.previa {
+    padding: 1.25rem;
+    border-radius: 14px;
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid var(--cor-primaria);
+    background: var(--cor-fundo-alt);
+}
+
+.previa-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--cor-primaria);
+    margin-bottom: .3rem;
+}
+
+.previa strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: .2rem;
+}
+
+.previa p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: .9rem;
+}
+
+/* Tabelas modernas e responsivas */
+.tabela-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .94rem;
+}
+
+th {
+    background: var(--cor-fundo-alt);
+    color: var(--cor-texto-suave);
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+td {
+    padding: .9rem 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--cor-fundo-alt);
+}
+
+.badge-tabela {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    background: var(--cor-fundo-alt);
+    color: var(--cor-texto);
+}
+
+.badge-sim,
+.badge-ativo {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge-nao,
+.badge-inativo {
     background: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+/* Subformulário da aba Equipe */
+.bloco-subform {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.bloco-subform h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* Aba Plano e cobrança */
+.card-plano-atual {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background: var(--cor-fundo-alt);
+    border: 1px solid var(--cor-borda);
+}
+
+.plano-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--cor-texto-suave);
+    margin-bottom: .3rem;
+}
+
+.plano-titulo {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-bottom: .35rem;
+}
+
+.plano-titulo strong {
+    font-size: 1.45rem;
+}
+
+.etiqueta-alerta {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.plano-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+/* Responsivo */
+@media (max-width: 720px) {
+    .grade-form,
+    .grade-form-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape-cartao .btn,
+    .plano-acoes .btn {
+        width: 100%;
+    }
 }

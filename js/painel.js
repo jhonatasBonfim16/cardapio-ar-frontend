@@ -65,14 +65,36 @@ function sair() {
 $('btn-sair').addEventListener('click', sair);
 
 // ---------- som (o navegador só libera depois de um toque) ----------
+// ---------- som (o navegador só libera depois de um toque) ----------
+function atualizarVisualBotaoSom() {
+    const btn = $('btn-som');
+    if (!btn) return;
+    if (somLigado) {
+        btn.textContent = '🔔 Som ligado';
+        btn.style.backgroundColor = '#2e7d32'; // Verde
+        btn.style.borderColor = '#2e7d32';
+        btn.style.color = '#ffffff';
+        btn.style.animation = 'none';
+    } else {
+        btn.textContent = '🔇 Ativar som';
+        btn.style.backgroundColor = '#ff5722'; // Laranja alerta
+        btn.style.borderColor = '#ff5722';
+        btn.style.color = '#ffffff';
+        btn.style.animation = 'pulsar-alerta 1.8s infinite';
+    }
+}
+
+// Aplica o visual inicial assim que a página abre
+atualizarVisualBotaoSom();
+
 $('btn-som').addEventListener('click', () => {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     somLigado = !somLigado;
-    const btn = $('btn-som');
-    btn.textContent = somLigado ? 'Som ligado' : 'Ativar som';
-    btn.dataset.ativo = somLigado ? 'true' : 'false';
+    atualizarVisualBotaoSom();
     if (somLigado) apitar();
 });
+
+
 
 function apitar() {
     if (!somLigado || !audio) return;

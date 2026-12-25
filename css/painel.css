@@ -1,84 +1,184 @@
-/* painel.css — só o que o painel da equipe precisa além do plataforma.css */
-.login {
-    max-width: 380px;
-    margin: 2rem auto;
+/* painel.css — identidade operacional para garçom, cozinha, caixa e gerente */
+
+/* Topo com crachá de função */
+.marca-grupo {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex-wrap: wrap;
 }
 
-.erro {
-    color: #c62828;
-    min-height: 1.2em;
-    margin: .25rem 0;
+.badge-funcao {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+    font-size: .82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border: 1px solid var(--cor-borda);
 }
 
 #acoes-topo {
     display: flex;
-    gap: .5rem;
+    align-items: center;
+    gap: .6rem;
 }
 
 #acoes-topo .btn {
-    padding: .5rem 1rem;
+    padding: .55rem 1.05rem;
+    font-size: .88rem;
+    border-radius: 10px;
+}
+
+/* Botão de som com alerta pulsante quando desligado */
+@keyframes pulsar-alerta {
+    0% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.65); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 87, 34, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 87, 34, 0); }
+}
+
+/* Tela de login interno */
+.login {
+    max-width: 420px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+.login-topo {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.login-topo h2 {
+    margin: .25rem 0 .35rem;
+}
+
+.login-topo .sub {
+    margin: 0;
+    font-size: .92rem;
+}
+
+.btn-bloco {
+    width: 100%;
+}
+
+.erro {
+    color: #c62828;
+    font-weight: 600;
     font-size: .9rem;
-}
-
-.cartao ul {
-    margin: .5rem 0;
-    padding-left: 1.2rem;
-}
-
-.cartao strong {
-    display: block;
-    margin-top: .5rem;
-}
-
-.botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: .75rem;
-}
-
-.botoes .btn {
-    padding: .6rem 1rem;
-    font-size: .95rem;
+    min-height: 1.2em;
+    margin: .35rem 0;
 }
 
 .sub {
     color: var(--cor-texto-suave);
 }
 
-#anotar {
-    margin-bottom: 1rem;
+/* Área operacional */
+.painel-operacao {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-#anotar summary {
-    cursor: pointer;
-    font-weight: 700;
-}
-
-dialog {
+/* Acordeão "Anotar pedido para uma mesa" */
+.card-anotar {
+    margin-bottom: 2rem;
+    padding: 0;
+    overflow: hidden;
     border: 1px solid var(--cor-borda);
-    border-radius: var(--raio);
+}
+
+.card-anotar[open] {
+    border-color: var(--cor-primaria);
+}
+
+.anotar-cabecalho {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.15rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     background: var(--cor-superficie);
+    transition: background-color .18s ease;
+    user-select: none;
+}
+
+.anotar-cabecalho::-webkit-details-marker {
+    display: none;
+}
+
+.anotar-cabecalho:hover {
+    background: var(--cor-fundo-alt);
+}
+
+.anotar-titulo {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+}
+
+.icone-anotar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: var(--cor-primaria);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+}
+
+.anotar-titulo strong {
+    display: block;
+    font-size: 1.05rem;
     color: var(--cor-texto);
-    max-width: 90vw;
 }
 
-dialog select {
-    width: 100%;
-    padding: .6rem;
-    margin: .75rem 0;
+.anotar-titulo small {
+    display: block;
+    font-size: .84rem;
+    color: var(--cor-texto-suave);
 }
 
-/* o atributo hidden precisa sempre esconder, mesmo quando o elemento tem display próprio */
-[hidden] {
-    display: none !important;
+.seta-accordion {
+    font-size: 1.25rem;
+    color: var(--cor-texto-suave);
+    transition: transform .2s ease;
 }
 
-/* anotar pedido: busca e botões + e − */
+.card-anotar[open] .seta-accordion {
+    transform: rotate(180deg);
+    color: var(--cor-primaria);
+}
+
+.form-anotar-corpo {
+    padding: 1.5rem;
+    border-top: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+}
+
+.anotar-grid-topo {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1rem;
+}
+
+/* Lista de pratos para adicionar (+ e −) */
 #pratos {
-    max-height: 45vh;
-    overflow: auto;
-    margin-bottom: 1rem;
+    max-height: 42vh;
+    overflow-y: auto;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: .25rem 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .linha-prato {
@@ -86,63 +186,219 @@ dialog select {
     justify-content: space-between;
     align-items: center;
     gap: .75rem;
-    padding: .5rem 0;
+    padding: .75rem 0;
     border-bottom: 1px solid var(--cor-borda);
+}
+
+.linha-prato:last-child {
+    border-bottom: none;
 }
 
 .contador {
     display: flex;
     align-items: center;
-    gap: .6rem;
+    gap: .65rem;
+    flex-shrink: 0;
 }
 
 .contador .btn {
-    min-width: 2.8rem;
-    padding: .4rem .8rem;
-    font-size: 1.2rem;
+    min-width: 2.65rem;
+    height: 2.65rem;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 800;
     line-height: 1;
 }
 
-.resumo {
-    margin: .5rem 0;
-    padding-left: 1.2rem;
+/* Box de resumo antes de enviar para cozinha */
+.resumo-box {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    padding: 1.25rem;
 }
 
-
-
-/* Botão de som: estado DESATIVADO (chama atenção com pulso suave) */
-#btn-som {
-    background: #ff5722;
-    color: #ffffff;
-    border-color: #ff5722;
-    font-weight: 700;
-    display: inline-flex;
+.resumo-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: .4rem;
-    animation: pulsar-alerta 1.8s infinite;
+    gap: .5rem;
+    margin-bottom: .75rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px dashed var(--cor-borda);
 }
 
-
-/* Botão de som: estado ATIVADO (discreto e tranquilo) */
-#btn-som.som-ativo {
-    background: #e8f5e9;
-    color: #2e7d32;
-    border-color: #a5d6a7;
-    animation: none;
+.resumo-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
 }
 
-#btn-som.som-ativo::before {
-    content: "🔔";
+.total-destaque {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--cor-primaria);
 }
 
-@keyframes pulsar-alerta {
-    0% {
-        box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.65);
+.resumo {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    color: var(--cor-texto);
+}
+
+.resumo li {
+    margin: .3rem 0;
+}
+
+.campo-obs {
+    margin-bottom: 1rem;
+}
+
+/* Cabeçalho da fila ao vivo */
+.fila-barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.fila-titulo {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.fila-titulo h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.indicador-ao-vivo {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2e7d32;
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.2);
+}
+
+/* Cartões de comanda renderizados dentro de #fila pelo painel.js */
+.grade-comandas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+#fila .cartao {
+    border-top: 4px solid var(--cor-primaria);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+#fila .cartao h3 {
+    font-size: 1.2rem;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+#fila .cartao ul {
+    list-style: none;
+    margin: .5rem 0;
+    padding: .75rem 0;
+    border-top: 1px dashed var(--cor-borda);
+    border-bottom: 1px dashed var(--cor-borda);
+}
+
+#fila .cartao li {
+    padding: .25rem 0;
+    font-size: .96rem;
+    font-weight: 500;
+}
+
+#fila .cartao strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--cor-texto);
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: .75rem;
+}
+
+.botoes .btn {
+    flex: 1 1 auto;
+    padding: .65rem 1rem;
+    font-size: .92rem;
+    border-radius: 10px;
+}
+
+/* Modal de cancelamento centralizado */
+.modal-cancelar {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: min(420px, 92vw);
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+.modal-cancelar::backdrop {
+    background: rgba(20, 12, 8, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-cancelar h3 {
+    margin: 0 0 .35rem;
+}
+
+.modal-cancelar .sub {
+    margin: 0 0 1rem;
+    font-size: .9rem;
+}
+
+.modal-cancelar select {
+    width: 100%;
+    padding: .75rem .9rem;
+    border-radius: 10px;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font: inherit;
+    margin-bottom: 1rem;
+}
+
+/* O atributo hidden precisa sempre esconder */
+[hidden] {
+    display: none !important;
+}
+
+/* Responsivo para celulares da equipe */
+@media (max-width: 600px) {
+    .anotar-grid-topo {
+        grid-template-columns: 1fr;
     }
-    70% {
-        box-shadow: 0 0 0 10px rgba(255, 87, 34, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(255, 87, 34, 0);
+
+    #acoes-topo .btn {
+        padding: .5rem .85rem;
+        font-size: .84rem;
     }
 }

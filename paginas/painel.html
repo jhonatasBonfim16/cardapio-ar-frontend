@@ -5,69 +5,127 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Painel da equipe — Cardápio AR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/painel.css">
     <script src="/js/config.js"></script>
     <script src="/js/guarda.js" data-papeis="dono,admin,garcom,cozinha,caixa"></script>
-
 </head>
 
 <body>
     <header class="topo">
         <div class="container">
-            <span class="marca">Cardápio <span>AR</span> · <span id="funcao">Equipe</span></span>
+            <div class="marca-grupo">
+                <a class="marca" href="/">Cardápio <span>AR</span></a>
+                <span class="badge-funcao" id="funcao">Equipe</span>
+            </div>
             <div id="acoes-topo" hidden>
-                <button class="btn btn-contorno" id="btn-som" type="button">Ativar som</button>
+                <button class="btn btn-contorno" id="btn-som" type="button">🔇 Ativar som</button>
                 <button class="btn btn-contorno" id="btn-sair" type="button">Sair</button>
             </div>
         </div>
     </header>
 
-    <main class="container secao">
+    <main class="container secao painel-operacao">
+        <!-- Tela de login rápido caso não esteja autenticado -->
         <section id="tela-login" class="cartao login">
-            <h2>Entrar</h2>
+            <div class="login-topo">
+                <span class="etiqueta-secao">Acesso da equipe</span>
+                <h2>Entrar no painel</h2>
+                <p class="sub">Use seu e-mail e senha de colaborador para acompanhar os pedidos.</p>
+            </div>
             <form id="form-login">
-                <div class="campo"><label for="email">E-mail</label><input id="email" type="email"
-                        autocomplete="username" required></div>
-                <div class="campo"><label for="senha">Senha</label><input id="senha" type="password"
-                        autocomplete="current-password" required></div>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input id="email" type="email" autocomplete="username" placeholder="colaborador@restaurante.com" required>
+                </div>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                </div>
                 <p id="erro-login" class="erro" role="alert"></p>
-                <button class="btn btn-primario" type="submit">Entrar</button>
+                <button class="btn btn-primario btn-bloco" type="submit">Entrar →</button>
             </form>
         </section>
 
+        <!-- Área operacional (Garçom, Cozinha, Caixa) -->
         <section id="tela-painel" hidden>
-            <details id="anotar" class="cartao" hidden>
-                <summary>Anotar pedido para uma mesa</summary>
-                <form id="form-anotar">
-                    <div class="campo"><label for="mesa">Número da mesa</label><input id="mesa" type="number" min="1"
-                            max="999" required></div>
-                    <div class="campo"><label for="busca">Buscar prato</label><input id="busca" type="search"
-                            placeholder="Digite o nome do prato" autocomplete="off"></div>
+            <!-- Bloco expansível para o garçom lançar pedido manualmente -->
+            <details id="anotar" class="cartao card-anotar" hidden>
+                <summary class="anotar-cabecalho">
+                    <div class="anotar-titulo">
+                        <span class="icone-anotar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </span>
+                        <div>
+                            <strong>Anotar pedido para uma mesa</strong>
+                            <small>Toque para lançar itens manualmente pelo salão</small>
+                        </div>
+                    </div>
+                    <span class="seta-accordion" aria-hidden="true">▾</span>
+                </summary>
+
+                <form id="form-anotar" class="form-anotar-corpo">
+                    <div class="anotar-grid-topo">
+                        <div class="campo">
+                            <label for="mesa">Número da mesa</label>
+                            <input id="mesa" type="number" min="1" max="999" placeholder="Ex.: 05" required>
+                        </div>
+                        <div class="campo">
+                            <label for="busca">Buscar prato no cardápio</label>
+                            <input id="busca" type="search" placeholder="Digite o nome do prato..." autocomplete="off">
+                        </div>
+                    </div>
+
                     <div id="pratos"></div>
-                    <h3>Pedido da mesa</h3>
-                    <ul id="resumo" class="resumo"></ul>
-                    <p id="total-anotar" class="sub">Nenhum item ainda.</p>
-                    <div class="campo"><label for="obs">Observação</label><input id="obs" maxlength="300"></div>
-                    <p id="erro-anotar" class="erro" role="alert"></p>
-                    <button class="btn btn-primario" type="submit">Enviar para a cozinha</button>
+
+                    <div class="resumo-box">
+                        <div class="resumo-header">
+                            <h3>Pedido da mesa</h3>
+                            <p id="total-anotar" class="total-destaque">Nenhum item ainda.</p>
+                        </div>
+                        <ul id="resumo" class="resumo"></ul>
+
+                        <div class="campo campo-obs">
+                            <label for="obs">Observação para a cozinha</label>
+                            <input id="obs" maxlength="300" placeholder="Ex.: Sem cebola, ponto da carne, gelo e limão...">
+                        </div>
+
+                        <p id="erro-anotar" class="erro" role="alert"></p>
+                        <button class="btn btn-primario btn-bloco" type="submit">Enviar pedido para a cozinha →</button>
+                    </div>
                 </form>
             </details>
-            <p id="aviso" class="erro" role="alert"></p>
-            <div id="fila" class="grade"></div>
+
+            <!-- Barra de status da fila ao vivo -->
+            <div class="fila-barra">
+                <div class="fila-titulo">
+                    <span class="indicador-ao-vivo" aria-hidden="true"></span>
+                    <h2>Pedidos em andamento</h2>
+                </div>
+                <p id="aviso" class="erro" role="alert"></p>
+            </div>
+
+            <!-- Grade dinâmica de comandas renderizada pelo painel.js -->
+            <div id="fila" class="grade grade-comandas"></div>
         </section>
     </main>
 
-    <dialog id="dlg-cancelar">
+    <!-- Modal de cancelamento -->
+    <dialog id="dlg-cancelar" class="modal-cancelar">
         <form method="dialog">
             <h3>Motivo do cancelamento</h3>
+            <p class="sub">Selecione por que este pedido está sendo cancelado.</p>
             <select id="motivo"></select>
             <div class="botoes">
                 <button class="btn btn-contorno" value="nao">Voltar</button>
-                <button class="btn btn-primario" value="sim">Cancelar pedido</button>
+                <button class="btn btn-primario" value="sim">Confirmar cancelamento</button>
             </div>
         </form>
     </dialog>
+
     <script src="/js/painel.js"></script>
 </body>
 

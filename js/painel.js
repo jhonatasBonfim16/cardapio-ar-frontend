@@ -68,9 +68,12 @@ $('btn-sair').addEventListener('click', sair);
 $('btn-som').addEventListener('click', () => {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     somLigado = !somLigado;
-    $('btn-som').textContent = somLigado ? 'Som ligado' : 'Ativar som';
+    const btn = $('btn-som');
+    btn.textContent = somLigado ? 'Som ligado' : 'Ativar som';
+    btn.dataset.ativo = somLigado ? 'true' : 'false';
     if (somLigado) apitar();
 });
+
 function apitar() {
     if (!somLigado || !audio) return;
     if (audio.state === 'suspended') audio.resume();
@@ -103,20 +106,6 @@ function apitar() {
         osc.stop(agora + inicio + duracao);
     });
 }
-
-const btnSom = document.getElementById('btn-som');
-
-btnSom.addEventListener('click', () => {
-    somLigado = !somLigado;
-    btnSom.classList.toggle('som-ativo', somLigado);
-    btnSom.textContent = somLigado ? 'Som ativo' : 'Ativar som';
-
-    if (somLigado) {
-        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-        apitar(); // já toca o sino para confirmar ao garçom que funcionou
-    }
-});
-
 
 
 // ---------- fila ----------

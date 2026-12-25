@@ -656,3 +656,47 @@ svg {
         width: 100%;
     }
 }
+
+/* Relevo 3D acima das outras palavras + animação única que cresce e para */
+.hero-conteudo h1 span {
+    display: inline-block;
+    color: var(--cor-primaria);
+    /* Extrusão 3D sólida + sombra distante que eleva o texto acima da página */
+    text-shadow:
+        0 1px 0 #d84315,
+        0 2px 0 #bf360c,
+        0 3px 0 #a52704,
+        0 4px 0 #8a1d00,
+        0 5px 0 #6e1400,
+        0 14px 24px rgba(44, 26, 17, 0.35);
+    /* Executa 1 única vez (0.85s) e trava no estado final (forwards) */
+    animation: emergir-3d 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    opacity: 0;
+}
+
+@keyframes emergir-3d {
+    0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(8px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.10) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-4px);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .hero-conteudo h1 span {
+        text-shadow:
+            0 1px 0 #e65c28,
+            0 2px 0 #cc4a1b,
+            0 3px 0 #b33a10,
+            0 4px 0 #992c08,
+            0 5px 0 #802003,
+            0 16px 30px rgba(0, 0, 0, 0.75);
+    }
+}

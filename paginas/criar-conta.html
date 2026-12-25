@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Criar conta — Cardápio AR</title>
+    <meta name="description" content="Crie a conta do seu restaurante no Cardápio AR e configure seu cardápio digital por QR Code, mesas e pratos em 3D.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/telas.css">
 </head>
@@ -13,29 +17,114 @@
     <header class="topo">
         <div class="container">
             <a class="marca" href="/">Cardápio <span>AR</span></a>
-            <nav><a class="btn btn-contorno" href="/paginas/planos.html">Planos</a></nav>
+            <nav class="nav-acoes">
+                <a class="link-nav" href="/paginas/planos.html">Ver planos</a>
+                <a class="btn btn-contorno btn-sm" href="/paginas/entrar.html">Já tenho conta</a>
+            </nav>
         </div>
     </header>
-    <main class="container secao">
-        <section class="cartao" style="max-width:480px;margin:auto">
-            <h1>Criar conta do dono</h1>
-            <p class="nota">Você completa os dados do restaurante, os pratos, a equipe e o pagamento dentro da área do
-                dono.</p>
-            <form>
-                <div class="campo"><label for="n">Seu nome</label><input id="n" required></div>
-                <div class="campo"><label for="e">E-mail</label><input id="e" type="email" required></div>
-                <div class="campo"><label for="p">Senha (mínimo 8 caracteres)</label><input id="p" type="password"
-                        minlength="8" required></div>
-                <div class="campo"><label for="r">Nome do restaurante</label><input id="r" required></div>
-                <div class="opcoes"><label><input type="radio" name="plano" checked> Plano básico</label><label><input
-                            type="radio" name="plano"> Plano completo</label></div>
-                <label class="nota"><input type="checkbox" required> Li e aceito os termos de uso e a política de
-                    privacidade.</label>
-                <p></p>
-                <button class="btn btn-primario" type="button">Criar conta</button>
-            </form>
-        </section>
+
+    <main class="container secao auth-container">
+        <div class="auth-grade">
+            <!-- Coluna lateral de contexto e valor -->
+            <aside class="auth-lateral">
+                <span class="tag-editorial">Configuração em minutos</span>
+                <h1>Coloque seu restaurante no <span>Cardápio AR</span></h1>
+                <p class="auth-desc">Crie seu acesso de proprietário agora. Logo em seguida, você poderá gerar os QR codes das mesas, cadastrar pratos e liberar os painéis da equipe.</p>
+
+                <ul class="auth-lista">
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>QR Codes prontos para imprimir</strong> para cada mesa do salão</span>
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>Cozinha, garçom e caixa</strong> conectados em tempo real</span>
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>Troque de plano quando quiser</strong> direto na área do dono</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Cartão de Cadastro -->
+            <section class="cartao auth-card">
+                <div class="auth-card-topo">
+                    <h2>Criar conta do dono</h2>
+                    <p class="nota">Você completa os dados detalhados, pratos, equipe e pagamento dentro da área do dono.</p>
+                </div>
+
+                <form id="form-criar-conta">
+                    <div class="campo">
+                        <label for="n">Seu nome</label>
+                        <input id="n" autocomplete="name" placeholder="Ex.: João Silva" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="e">E-mail</label>
+                        <input id="e" type="email" autocomplete="email" placeholder="voce@seurestaurante.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="p">Senha (mínimo 8 caracteres)</label>
+                        <input id="p" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="r">Nome do restaurante</label>
+                        <input id="r" autocomplete="organization" placeholder="Ex.: Cantina Bella Massa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Escolha o plano inicial</label>
+                        <div class="opcoes-planos-auth">
+                            <label class="card-radio-plano">
+                                <input type="radio" name="plano" id="plano-basico" value="basico" checked>
+                                <div class="card-radio-conteudo">
+                                    <div class="card-radio-titulo">
+                                        <strong>Plano básico</strong>
+                                        <span class="badge-plano-mini">Salão + Delivery</span>
+                                    </div>
+                                    <small>Cardápio digital com fotos, QR das mesas e painéis da equipe.</small>
+                                </div>
+                            </label>
+
+                            <label class="card-radio-plano">
+                                <input type="radio" name="plano" id="plano-completo" value="completo">
+                                <div class="card-radio-conteudo">
+                                    <div class="card-radio-titulo">
+                                        <strong>Plano completo</strong>
+                                        <span class="badge-plano-mini badge-destaque">3D + AR</span>
+                                    </div>
+                                    <small>Tudo do básico + pratos em 3D na mesa e visual personalizado.</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <label class="check-termos">
+                        <input type="checkbox" required>
+                        <span>Li e aceito os termos de uso e a política de privacidade.</span>
+                    </label>
+
+                    <button class="btn btn-primario btn-bloco" type="button">Criar conta e acessar painel →</button>
+
+                    <p class="auth-rodape">Já possui cadastro? <a href="/paginas/entrar.html">Entrar na sua conta</a></p>
+                </form>
+            </section>
+        </div>
     </main>
+
+    <script>
+        // Pré-seleciona automaticamente o plano vindo da URL (?plano=completo ou ?plano=basico)
+        const planoUrl = new URLSearchParams(window.location.search).get('plano');
+        if (planoUrl === 'completo') {
+            document.getElementById('plano-completo').checked = true;
+        } else if (planoUrl === 'basico') {
+            document.getElementById('plano-basico').checked = true;
+        }
+    </script>
 </body>
 
 </html>

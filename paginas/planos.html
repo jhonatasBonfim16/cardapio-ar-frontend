@@ -5,47 +5,202 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Planos — Cardápio AR</title>
+    <meta name="description" content="Escolha o plano ideal para o seu restaurante. Cardápio digital por QR Code, painéis da equipe, pratos em 3D e realidade aumentada.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/telas.css">
 </head>
 
 <body>
     <header class="topo">
-        <div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a>
-            <nav><a class="btn btn-contorno" href="/paginas/entrar.html">Entrar</a></nav>
+        <div class="container">
+            <a class="marca" href="/">Cardápio <span>AR</span></a>
+            <nav class="nav-acoes">
+                <a class="link-nav" href="/#como-funciona">Como funciona</a>
+                <a class="link-nav" href="/paginas/cardapio.html?r=meu-restaurante">Cardápio demo</a>
+                <a class="btn btn-contorno btn-sm" href="/paginas/entrar.html">Entrar</a>
+            </nav>
         </div>
     </header>
-    <main class="container secao">
-        <h1 style="text-align:center">Escolha o plano do seu restaurante</h1>
-        <p class="sub">Comece pelo básico e passe para o completo quando quiser 3D e AR.</p>
-        <div class="grade">
-            <article class="cartao">
-                <h2>Básico</h2>
-                <p class="preco-plano">R$ — a definir</p>
-                <ul class="lista-recursos">
-                    <li>Cardápio com fotos</li>
-                    <li>Pedidos por QR da mesa e delivery</li>
-                    <li>Painéis de garçom, cozinha, caixa e admin</li>
-                    <li>Equipe com contas por função</li>
-                    <li>Logo, nome e cores do restaurante</li>
-                </ul>
-                <a class="btn btn-contorno" href="/paginas/criar-conta.html?plano=basico">Escolher o básico</a>
-            </article>
-            <article class="cartao destaque"><span class="etiqueta">Mais recursos</span>
-                <h2>Completo</h2>
-                <p class="preco-plano">R$ — a definir</p>
-                <ul class="lista-recursos">
-                    <li>Tudo do plano básico</li>
-                    <li>Pratos em 3D e modo AR</li>
-                    <li>Layout e CSS personalizados</li>
-                    <li>Mais espaço para modelos 3D</li>
-                </ul>
-                <a class="btn btn-primario" href="/paginas/criar-conta.html?plano=completo">Escolher o completo</a>
-            </article>
-        </div>
-        <p class="nota" style="text-align:center;margin-top:1.5rem">Valores e forma de cobrança serão definidos antes do
-            lançamento.</p>
+
+    <main>
+        <section class="secao planos-hero">
+            <div class="container">
+                <div class="planos-cabecalho">
+                    <span class="tag-editorial">Sem fidelidade · Cancele quando quiser</span>
+                    <h1>Escolha o plano ideal para o seu <span>restaurante</span></h1>
+                    <p class="planos-sub">Comece digitalizando as mesas e a cozinha hoje mesmo, e ative os pratos em 3D e Realidade Aumentada quando quiser encantar ainda mais os clientes.</p>
+                </div>
+
+                <div class="grade-planos">
+                    <!-- Plano Básico -->
+                    <article class="card-plano">
+                        <div class="plano-topo">
+                            <span class="plano-perfil">Para digitalizar o salão</span>
+                            <h2>Básico</h2>
+                            <p class="plano-resumo">Tudo o que você precisa para acabar com o cardápio de papel e integrar mesa, cozinha e caixa.</p>
+                        </div>
+
+                        <div class="plano-preco-box">
+                            <div class="preco-valor">
+                                <span class="moeda">R$</span>
+                                <span class="valor">Sob consulta</span>
+                            </div>
+                            <span class="preco-ciclo">Valores e cobrança definidos antes do lançamento</span>
+                        </div>
+
+                        <a class="btn btn-contorno btn-plano" href="/paginas/criar-conta.html?plano=basico">Começar com o Básico</a>
+
+                        <div class="plano-divisor"></div>
+
+                        <p class="plano-lista-titulo">O que está incluso:</p>
+                        <ul class="lista-beneficios">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Cardápio digital rápido com fotos em alta qualidade</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Pedidos pelo QR Code da mesa e módulo Delivery</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Painéis exclusivos para garçom, cozinha, caixa e admin</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Contas ilimitadas da equipe separadas por função</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Personalização com logo, nome e cores da sua marca</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Plano Completo (Destaque) -->
+                    <article class="card-plano card-plano-destaque">
+                        <div class="selo-recomendado">Mais escolhido</div>
+                        <div class="plano-topo">
+                            <span class="plano-perfil plano-perfil-destaque">Experiência completa 3D + AR</span>
+                            <h2>Completo</h2>
+                            <p class="plano-resumo">Transforme a escolha do prato em uma experiência inesquecível direto na mesa do cliente.</p>
+                        </div>
+
+                        <div class="plano-preco-box">
+                            <div class="preco-valor">
+                                <span class="moeda">R$</span>
+                                <span class="valor">Sob consulta</span>
+                            </div>
+                            <span class="preco-ciclo">Valores e cobrança definidos antes do lançamento</span>
+                        </div>
+
+                        <a class="btn btn-primario btn-plano" href="/paginas/criar-conta.html?plano=completo">Escolher o Completo →</a>
+
+                        <div class="plano-divisor"></div>
+
+                        <p class="plano-lista-titulo">Tudo do plano Básico, mais:</p>
+                        <ul class="lista-beneficios">
+                            <li class="beneficio-chave">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Pratos interativos em 3D</strong> (rotação 360° no navegador)</span>
+                            </li>
+                            <li class="beneficio-chave">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Realidade Aumentada (AR)</strong> para projetar o prato na mesa</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Layout e CSS customizados sob medida para o restaurante</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Armazenamento ampliado para modelos 3D e arquivos USDZ</span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Garantia e transparência -->
+                <div class="planos-garantias">
+                    <div class="garantia-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Mudança de plano a qualquer momento com 1 clique</span>
+                    </div>
+                    <div class="garantia-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        <span>Funciona direto no navegador, sem aplicativo</span>
+                    </div>
+                    <div class="garantia-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Configuração rápida das mesas e QR Codes</span>
+                    </div>
+                </div>
+
+                <!-- Tabela comparativa rápida -->
+                <div class="comparativo-box">
+                    <h3>Compare os recursos lado a lado</h3>
+                    <div class="tabela-wrapper">
+                        <table class="tabela-comparativa">
+                            <thead>
+                                <tr>
+                                    <th>Recurso</th>
+                                    <th>Básico</th>
+                                    <th class="col-destaque">Completo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cardápio digital por QR Code da mesa</td>
+                                    <td><span class="check-sim">✓</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Painéis de garçom, cozinha, caixa e admin</td>
+                                    <td><span class="check-sim">✓</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Módulo de pedidos Delivery</td>
+                                    <td><span class="check-sim">✓</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Logo, nome e cores personalizadas</td>
+                                    <td><span class="check-sim">✓</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Visualização de pratos em 3D (360°)</td>
+                                    <td><span class="check-nao">—</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Projeção na mesa em Realidade Aumentada (AR)</td>
+                                    <td><span class="check-nao">—</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Layout e CSS 100% personalizados</td>
+                                    <td><span class="check-nao">—</span></td>
+                                    <td class="col-destaque"><span class="check-sim">✓</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="rodape">
+        <div class="container rodape-flex">
+            <span class="marca">Cardápio <span>AR</span></span>
+            <p>© Cardápio AR · Sistema de gestão de cardápio digital. Este sistema não emite nota fiscal.</p>
+        </div>
+    </footer>
 </body>
 
 </html>

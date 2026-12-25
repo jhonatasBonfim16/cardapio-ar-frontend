@@ -104,6 +104,20 @@ function apitar() {
     });
 }
 
+const btnSom = document.getElementById('btn-som');
+
+btnSom.addEventListener('click', () => {
+    somLigado = !somLigado;
+    btnSom.classList.toggle('som-ativo', somLigado);
+    btnSom.textContent = somLigado ? 'Som ativo' : 'Ativar som';
+
+    if (somLigado) {
+        if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+        apitar(); // já toca o sino para confirmar ao garçom que funcionou
+    }
+});
+
+
 
 // ---------- fila ----------
 function abrirPainel() {

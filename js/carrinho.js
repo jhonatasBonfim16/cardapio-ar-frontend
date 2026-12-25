@@ -26,7 +26,7 @@ function adicionarAoPedido(id, nomePrato, precoOriginal) {
 
     if (itemExistente) {
         if (itemExistente.quantidade >= MAX_QUANTIDADE_POR_PRATO) {
-            window.avisar(`Quantidade máxima por prato: ${MAX_QUANTIDADE_POR_PRATO}.`);
+            toast(`Quantidade máxima por prato: ${MAX_QUANTIDADE_POR_PRATO}.`);
             return;
         }
         itemExistente.quantidade++;
@@ -35,7 +35,7 @@ function adicionarAoPedido(id, nomePrato, precoOriginal) {
     }
 
     atualizarBadgeCarrinho();
-    alert(`🛒 ${nomePrato} adicionado à sua sacola!`); // trocar depois por uma tela de sucesso
+    toast(`${nomePrato} adicionado à sacola`);
 }
 
 function removerItem(index) {
@@ -184,7 +184,7 @@ prepararModoMesa();
 // Chamada pelo botão "Finalizar Pedido" do HTML
 async function enviarPedidoFinal() {
     if (carrinho.length === 0) {
-        window.avisar('Sua sacola está vazia!');
+        await avisar('Sua sacola está vazia.', { titulo: 'Sacola vazia' });
         return;
     }
     const itens = carrinho.map(({ id, quantidade }) => ({ id, quantidade }));
@@ -192,8 +192,11 @@ async function enviarPedidoFinal() {
     let delivery = null;
     if (!MODO_MESA) {
         const opcoes = lerOpcoesDoPedido();
-        if (opcoes.erro) { alert(opcoes.erro); return; }
-        if (opcoes.tipoPedido === 'mesa') { alert('Para pedir na mesa, escaneie o QR code da sua mesa.'); return; }
+        if (opcoes.erro) { await avisar(opcoes.erro, { titulo: 'Falta uma informação', tipo: 'erro' }); return; }
+        if (opcoes.tipoPedido === 'mesa') {
+            await avisar('Para pedir na mesa, escaneie o QR code da sua mesa.', { titulo: 'Escaneie o QR da mesa', tipo: 'erro' });
+            return;
+        }
         delivery = { endereco: opcoes.identificador, formaPagamento: opcoes.formaPagamento };
     }
 
@@ -205,34 +208,32 @@ async function enviarPedidoFinal() {
 
         // Outro aparelho já está pedindo para esta mesa: o cliente decide se pede separado
         if (resultado.motivo === 'mesa-em-uso') {
-            if (!confirm(`${resultado.mensagem}\n\nO garçom vai confirmar o pedido separado.`)) return;
+            const separado = await confirmar(`${resultado.mensagem}\n\nA equipe vai confirmar o pedido separado.`,
+                { titulo: 'Mesa em uso', sim: 'Pedir separado', nao: 'Cancelar' });
+            if (!separado) return;
             resultado = await enviarPedido({ modo: 'mesa', itens, separado: true });
         }
 
         if (resultado.motivo === 'ocupado') return; // já há um envio em andamento
         if (resultado.motivo === 'sem-login') {
-            window.avisar(resultado.mensagem);
             fecharCarrinho();
+            await avisar(resultado.mensagem, { titulo: 'Entre na sua conta' });
             abrirAuth();
             return; // a sacola é mantida
         }
         if (!resultado.ok) {
-            window.avisar(resultado.mensagem); // a sacola é mantida para tentar de novo
+            await avisar(resultado.mensagem, { titulo: 'Não foi possível enviar', tipo: 'erro' }); // a sacola é mantida
             return;
         }
 
         const { pedido, repetido } = resultado.dados;
-        acompanharPedido(pedido.numero, pedido.tipo); // abre o acompanhamento com o cupom
-        const numero = `#${pedido.numero}`;
-        window.avisar(repetido ? `Seu pedido ${numero} já tinha sido enviado.`
-            : pedido.status === 'aguardando_confirmacao' ? `✅ Pedido ${numero} enviado! O garçom vai até a sua mesa para confirmar.`
-            : `✅ Pedido ${numero} enviado para a cozinha!`);
-
         limparCarrinho();
         fecharCarrinho();
+        toast(repetido ? `Pedido #${pedido.numero} já tinha sido enviado` : 'Pedido enviado');
+        acompanharPedido(pedido.numero, pedido.tipo); // abre o acompanhamento, com o cupom
     } catch (erro) {
         console.error('Erro inesperado ao finalizar o pedido:', erro);
-        window.toast('Não foi possível enviar o pedido. Tente novamente.');
+        await avisar('Não foi possível enviar o pedido. Tente novamente.', { titulo: 'Erro', tipo: 'erro' });
     } finally {
         if (botao) botao.disabled = false;
     }

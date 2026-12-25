@@ -8,7 +8,7 @@ const CABECALHOS_API = { 'X-Restaurante': RESTAURANTE };
 
 // Cliente na mesa: o QR leva ?mesa=7&k=chave. O aparelho ganha um código aleatório, guardado no navegador.
 const MESA = Number(new URLSearchParams(location.search).get('mesa')) || null;
-const CHAVE_MESA = new URLSearchParams(location.search).get('k') || '';
+const CHAVE_MESA = new URLSearchParams(location.search).get('k') || new URLSearchParams(location.search).get('chave') || '';
 const MODO_MESA = Boolean(MESA && CHAVE_MESA);
 const DISPOSITIVO_ID = (() => {
     try {

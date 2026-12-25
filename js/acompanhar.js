@@ -48,11 +48,24 @@
         try { janela.showModal(); } catch (e) { janela.setAttribute('open', ''); }
     }
 
+    // Janelas quando algo importante acontece com o pedido; as demais mudanças viram uma mensagem rápida
+    function avisarMudanca(p) {
+        if (navigator.vibrate) navigator.vibrate(200);
+        const n = `#${p.numero}`;
+        if (p.status === 'enviado') avisar(`O pedido ${n} foi aprovado e já está na cozinha.`, { titulo: 'Pedido aprovado', tipo: 'ok' });
+        else if (p.status === 'aguardando_pagamento') avisar(`O pedido ${n} está pronto! Apresente o cupom no caixa para pagar.`, { titulo: 'Pedido pronto', tipo: 'ok' });
+        else if (p.status === 'cancelado') {
+            avisar(p.motivoCancelamento === 'expirado'
+                ? `O pedido ${n} não foi confirmado a tempo. Faça o pedido de novo ou chame o garçom.`
+                : `O pedido ${n} foi cancelado. Se foi engano, chame o garçom.`, { titulo: 'Pedido cancelado', tipo: 'erro' });
+        } else toast(`Pedido ${n}: ${p.statusTexto}`);
+    }
+
     async function atualizar() {
         for (const p of meus().filter(x => !FINAIS.includes(cupons[x.id]?.status))) {
             const r = await consultarPedido(p.id, p.tipo);
             if (r.ok && r.pedido) {
-                if (cupons[p.id] && cupons[p.id].status !== r.pedido.status && navigator.vibrate) navigator.vibrate(200);
+                if (cupons[p.id] && cupons[p.id].status !== r.pedido.status) avisarMudanca(r.pedido);
                 cupons[p.id] = r.pedido;
             } else if (r.status === 404) { // o servidor não conhece mais este pedido
                 salvos = salvos.filter(x => x !== p);

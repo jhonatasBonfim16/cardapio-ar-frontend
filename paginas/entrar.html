@@ -5,29 +5,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Entrar — Cardápio AR</title>
+    <meta name="description" content="Acesse o painel do seu restaurante no Cardápio AR: área do dono, administração, cozinha, garçom ou caixa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/painel.css">
+    <link rel="stylesheet" href="/css/telas.css">
 </head>
 
 <body>
     <header class="topo">
-        <div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a>
-            <nav><a class="btn btn-contorno" href="/paginas/planos.html">Planos</a></nav>
+        <div class="container">
+            <a class="marca" href="/">Cardápio <span>AR</span></a>
+            <nav class="nav-acoes">
+                <a class="link-nav" href="/paginas/planos.html">Planos</a>
+                <a class="btn btn-primario btn-sm" href="/paginas/criar-conta.html">Criar conta</a>
+            </nav>
         </div>
     </header>
-    <main class="container secao">
-        <section class="cartao login">
-            <h1>Entrar</h1>
-            <form id="form">
-                <div class="campo"><label for="email">E-mail</label><input id="email" type="email"
-                        autocomplete="username" required></div>
-                <div class="campo"><label for="senha">Senha</label><input id="senha" type="password"
-                        autocomplete="current-password" required></div>
-                <p id="erro" class="erro" role="alert"></p><button class="btn btn-primario"
-                    type="submit">Entrar</button>
-            </form>
-        </section>
+
+    <main class="container secao auth-container">
+        <div class="auth-grade">
+            <!-- Coluna lateral de contexto -->
+            <aside class="auth-lateral">
+                <span class="tag-editorial">Acesso único da plataforma</span>
+                <h1>Bem-vindo de volta ao <span>Cardápio AR</span></h1>
+                <p class="auth-desc">Entre com seu e-mail e senha cadastrados. O sistema identifica automaticamente a sua função e abre a tela certa.</p>
+
+                <ul class="auth-lista">
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>Dono e Admin:</strong> gestão do cardápio, QR codes e equipe</span>
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>Cozinha e Garçom:</strong> fila de pedidos em tempo real</span>
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span><strong>Caixa:</strong> fechamento rápido da conta por mesa</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Cartão de Login -->
+            <section class="cartao login auth-card">
+                <div class="auth-card-topo">
+                    <h2>Entrar na conta</h2>
+                    <p class="nota">Use as credenciais de proprietário ou de colaborador da equipe.</p>
+                </div>
+
+                <form id="form">
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input id="email" type="email" autocomplete="username" placeholder="voce@restaurante.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                    </div>
+
+                    <p id="erro" class="erro" role="alert"></p>
+
+                    <button class="btn btn-primario btn-bloco" type="submit">Entrar →</button>
+
+                    <p class="auth-rodape">Ainda não tem restaurante cadastrado? <a href="/paginas/criar-conta.html">Criar conta grátis</a></p>
+                </form>
+            </section>
+        </div>
     </main>
+
     <script src="/js/config.js"></script>
     <script src="/js/entrar.js"></script>
 </body>

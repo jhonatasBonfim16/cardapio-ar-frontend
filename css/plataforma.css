@@ -691,12 +691,30 @@ svg {
 
 @media (prefers-color-scheme: dark) {
     .hero-conteudo h1 span {
-        text-shadow:
-            0 1px 0 #e65c28,
-            0 2px 0 #cc4a1b,
-            0 3px 0 #b33a10,
-            0 4px 0 #992c08,
-            0 5px 0 #802003,
-            0 16px 30px rgba(0, 0, 0, 0.75);
+        animation-name: emergir-e-pousar-dark;
+    }
+
+    @keyframes emergir-e-pousar-dark {
+        0% {
+            opacity: 0;
+            transform: scale(0.9) translateY(6px);
+            text-shadow: none;
+        }
+        45% {
+            opacity: 1;
+            transform: scale(1.08) translateY(-6px);
+            text-shadow:
+                0 1px 0 #e65c28,
+                0 2px 0 #cc4a1b,
+                0 3px 0 #b33a10,
+                0 4px 0 #992c08,
+                0 5px 0 #802003,
+                0 18px 32px rgba(0, 0, 0, 0.78);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            text-shadow: none;
+        }
     }
 }

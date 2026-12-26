@@ -11,10 +11,12 @@
     document.body.append(botao);
 
     function desenhar(status) {
-        const ativo = status in ROTULOS;
-        botao.textContent = ativo ? ROTULOS[status] : 'Chamar garçom';
-        botao.disabled = ativo;
-    }
+    const ativo = status in ROTULOS;
+    botao.textContent = ativo ? ROTULOS[status] : 'Chamar garçom';
+    botao.disabled = ativo;
+    botao.classList.toggle('is-chamado', status === 'aberto');
+    botao.classList.toggle('is-caminho', status === 'em_atendimento');
+}
     function encerrar() {
         id = null;
         sessionStorage.removeItem(CHAVE);

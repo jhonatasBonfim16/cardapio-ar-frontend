@@ -1,0 +1,75 @@
+/* chamar.js — botão flutuante acima de "Meus pedidos" */
+.btn-chamar-garcom {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(1rem + 3.9rem);
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .78rem 1.25rem;
+    border: 2px solid #ff5722;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #2c1a11;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .92rem;
+    line-height: 1.1;
+    box-shadow: 0 8px 22px rgba(44, 26, 17, .18);
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.btn-chamar-garcom::before {
+    content: "🔔";
+    font-size: 1rem;
+}
+
+.btn-chamar-garcom:hover:not(:disabled) {
+    background: #fff3e0;
+    color: #bf360c;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(255, 87, 34, .24);
+}
+
+.btn-chamar-garcom:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Estado ativo: chamado aberto ou garçom a caminho */
+.btn-chamar-garcom:disabled {
+    background: #fff8e1;
+    border-color: #f57f17;
+    color: #e65100;
+    box-shadow: 0 6px 16px rgba(245, 127, 23, .18);
+    cursor: default;
+    opacity: 1;
+}
+
+.btn-chamar-garcom:disabled::before {
+    content: "⏳";
+}
+
+.btn-chamar-garcom.is-caminho:disabled {
+    background: #e8f5e9;
+    border-color: #2e7d32;
+    color: #2e7d32;
+    box-shadow: 0 6px 16px rgba(46, 125, 50, .18);
+}
+
+.btn-chamar-garcom.is-caminho:disabled::before {
+    content: "✓";
+}
+/* Respeita área segura em celulares com barra inferior */
+@media (max-width: 600px) {
+    .btn-meus-pedidos {
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .btn-chamar-garcom {
+        bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px));
+        font-size: .88rem;
+        padding: .72rem 1.1rem;
+    }
+}

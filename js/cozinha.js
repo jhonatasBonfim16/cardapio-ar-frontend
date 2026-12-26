@@ -17,14 +17,6 @@ const MOTIVOS = [
     ['outro', 'Outro'],
 ];
 
-// Ajuste fino do som (frequências em Hz, volume pico e espaçamento)
-const SOM_CONFIG = {
-    notas: [
-        { freq: 880, atraso: 0, duracao: 0.14 },
-        { freq: 1174.66, atraso: 0.18, duracao: 0.22 },
-    ],
-    volume: 0.18,
-};
 
 let conhecidos = null;
 let somLigado = false;

@@ -47,3 +47,34 @@ body.dark #icone-sol {
 body.dark #btn-tema.girando-tema #icone-sol {
     animation: auraSolPulso 0.6s ease-out;
 }
+
+
+/* Aura lunar no modo claro (quando a lua aparece) */
+body:not(.dark) #icone-lua {
+    color: #3b4963;
+    filter:
+        drop-shadow(0 0 5px rgba(100, 149, 237, 0.45))
+        drop-shadow(0 0 12px rgba(186, 206, 255, 0.35));
+}
+
+@keyframes auraLuaPulso {
+    0% {
+        filter:
+            drop-shadow(0 0 0px rgba(100, 149, 237, 0))
+            drop-shadow(0 0 0px rgba(186, 206, 255, 0));
+    }
+    60% {
+        filter:
+            drop-shadow(0 0 9px rgba(120, 165, 255, 0.7))
+            drop-shadow(0 0 18px rgba(210, 224, 255, 0.5));
+    }
+    100% {
+        filter:
+            drop-shadow(0 0 5px rgba(100, 149, 237, 0.45))
+            drop-shadow(0 0 12px rgba(186, 206, 255, 0.35));
+    }
+}
+
+body:not(.dark) #btn-tema.girando-tema #icone-lua {
+    animation: auraLuaPulso 0.6s ease-out;
+}

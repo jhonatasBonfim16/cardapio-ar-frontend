@@ -623,6 +623,19 @@ model-viewer::part(default-ar-button) {
     height: 22px !important;
 }
 
+.categoria-item .cat-svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.22s ease;
+}
+
+.categoria-item.ativo .cat-svg {
+    transform: scale(1.06);
+}
+
 /* =========================================================================
    CONSERTO DE VETOR E ANIMAÇÃO DE ENTRADA (SOL / LUA)
    ========================================================================= */

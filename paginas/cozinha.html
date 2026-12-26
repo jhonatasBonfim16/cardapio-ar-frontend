@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +10,6 @@
     <script src="/js/config.js"></script>
     <script src="/js/guarda.js" data-papeis="cozinha,admin"></script>
 </head>
-
 <body>
     <header class="topo">
         <div class="container">
@@ -23,23 +21,13 @@
             </div>
         </div>
     </header>
-    <button id="faixa-som" class="faixa faixa-som" type="button">🔔 Toque aqui para ativar o som dos novos
-        pedidos</button>
+    <button id="faixa-som" class="faixa faixa-som" type="button">🔔 Toque aqui para ativar o som dos novos pedidos</button>
     <p id="faixa-rede" class="faixa faixa-erro" role="alert" hidden></p>
 
     <main class="quadro">
-        <section>
-            <h2>Novos <span id="n-enviado" class="etiqueta">0</span></h2>
-            <div id="col-enviado" class="coluna"></div>
-        </section>
-        <section>
-            <h2>Recebidos <span id="n-recebido" class="etiqueta">0</span></h2>
-            <div id="col-recebido" class="coluna"></div>
-        </section>
-        <section>
-            <h2>Em preparo <span id="n-em_preparo" class="etiqueta">0</span></h2>
-            <div id="col-em_preparo" class="coluna"></div>
-        </section>
+        <section><h2>Novos <span id="n-enviado" class="etiqueta">0</span></h2><div id="col-enviado" class="coluna"></div></section>
+        <section><h2>Recebidos <span id="n-recebido" class="etiqueta">0</span></h2><div id="col-recebido" class="coluna"></div></section>
+        <section><h2>Em preparo <span id="n-em_preparo" class="etiqueta">0</span></h2><div id="col-em_preparo" class="coluna"></div></section>
     </main>
 
     <dialog id="dlg-cancelar">
@@ -54,5 +42,4 @@
     </dialog>
     <script src="/js/cozinha.js"></script>
 </body>
-
 </html>

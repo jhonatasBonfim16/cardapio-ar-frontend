@@ -53,7 +53,7 @@
         if (navigator.vibrate) navigator.vibrate(200);
         const n = `#${p.numero}`;
         if (p.status === 'enviado') avisar(`O pedido ${n} foi aprovado e já está na cozinha.`, { titulo: 'Pedido aprovado', tipo: 'ok' });
-        else if (p.status === 'aguardando_pagamento') avisar(`O pedido ${n} está pronto! E já indo até voce. Depois apresente este cupom no caixa para pagar.`, { titulo: 'Pedido pronto', tipo: 'ok' });
+        else if (p.status === 'aguardando_pagamento') avisar(`Seu pedido está pronto e indo até você!<br>Apresente este cupom no caixa.`, { titulo: 'Pedido pronto', tipo: 'ok' });
         else if (p.status === 'cancelado') {
             avisar(p.motivoCancelamento === 'expirado'
                 ? `O pedido ${n} não foi confirmado a tempo. Faça o pedido de novo ou chame o garçom.`

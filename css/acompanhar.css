@@ -176,3 +176,14 @@
     background: #ff5722;
     color: #ffffff;
 }
+
+
+body.dark .btn-meus-pedidos {
+    background: #ff6d3b;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 109, 59, .32);
+}
+
+body.dark .btn-meus-pedidos:hover {
+    background: #ff5722;
+}

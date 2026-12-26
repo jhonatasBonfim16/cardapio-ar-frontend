@@ -71,13 +71,21 @@ function aplicarTema(escuro) {
 async function alternarTemaManual(evento) {
     const vaiFicarEscuro = !document.body.classList.contains('dark');
 
+    // Gira/pulsa o ícone no clique (mesmo sem View Transitions)
+    const btnTema = document.getElementById('btn-tema');
+    if (btnTema) {
+        btnTema.classList.remove('girando-tema');
+        void btnTema.offsetWidth; // reinicia se clicar rápido
+        btnTema.classList.add('girando-tema');
+        setTimeout(() => btnTema.classList.remove('girando-tema'), 600);
+    }
+
     const salvar = () => {
         try {
             localStorage.setItem('tema_preferido', vaiFicarEscuro ? 'dark' : 'light');
         } catch (e) {}
     };
 
-    // Respeita preferência de redução de movimento ou falta de suporte à API
     const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduzMovimento) {
         aplicarTema(vaiFicarEscuro);
@@ -85,8 +93,7 @@ async function alternarTemaManual(evento) {
         return;
     }
 
-    // Origem do círculo: clique/toque real ou centro do botão como fallback
-    const alvo = evento?.currentTarget;
+    const alvo = evento?.currentTarget || btnTema;
     const ret = alvo?.getBoundingClientRect?.();
     const x = evento?.clientX || (ret ? ret.left + ret.width / 2 : window.innerWidth / 2);
     const y = evento?.clientY || (ret ? ret.top + ret.height / 2 : window.innerHeight / 2);
@@ -110,20 +117,18 @@ async function alternarTemaManual(evento) {
                 ],
             },
             {
-                duration: 420,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                duration: 720,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
                 pseudoElement: '::view-transition-new(root)',
             },
         );
-    } catch (e) {
-        // Se a transição for cancelada por um clique rápido, não quebra o fluxo
-    }
+    } catch (e) {}
 }
 
 // Chamada ao abrir a página: só aplica, nunca inverte nem salva
 function inicializarTema() {
     let temaSalvo = null;
-    try { temaSalvo = localStorage.getItem('tema_preferido'); } catch (e) {}
+    try { temaSalvo = localStorage.getItem('tema_preferido'); } catch (e) { }
 
     const sistemaEscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const escuro = temaSalvo ? temaSalvo === 'dark' : sistemaEscuro;
@@ -133,8 +138,9 @@ function inicializarTema() {
 // Segue o tema do celular só se o usuário nunca escolheu manualmente
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     let temaSalvo = null;
-    try { temaSalvo = localStorage.getItem('tema_preferido'); } catch (err) {}
+    try { temaSalvo = localStorage.getItem('tema_preferido'); } catch (err) { }
     if (!temaSalvo) aplicarTema(e.matches);
 });
 
 inicializarTema();
+

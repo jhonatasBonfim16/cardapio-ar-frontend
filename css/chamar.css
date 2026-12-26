@@ -73,3 +73,27 @@
         padding: .72rem 1.1rem;
     }
 }
+
+body.dark .btn-chamar-garcom {
+    background: #16161a;
+    color: #f5f5f7;
+    border-color: #ff7a45;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+}
+
+body.dark .btn-chamar-garcom:hover:not(:disabled) {
+    background: #231a16;
+    color: #ff9a6e;
+}
+
+body.dark .btn-chamar-garcom.is-chamado:disabled {
+    background: #2b2110;
+    border-color: #ffb300;
+    color: #ffd54f;
+}
+
+body.dark .btn-chamar-garcom.is-caminho:disabled {
+    background: #132619;
+    border-color: #4caf50;
+    color: #81c784;
+}

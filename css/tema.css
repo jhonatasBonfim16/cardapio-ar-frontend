@@ -7,3 +7,11 @@
 ::view-transition-new(root) {
     z-index: 9999;
 }
+
+.icone-tema {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+#btn-tema.girando-tema .icone-tema {
+    transform: rotate(180deg) scale(0.92);
+}

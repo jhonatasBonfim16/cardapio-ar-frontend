@@ -50,19 +50,22 @@
             <!-- Grupo de botões do Topo -->
             <div style="display: flex; gap: 10px; align-items: center;">
                 <!-- NOVO: Botão Alternador de Tema (Claro / Escuro) -->
-                <button class="carrinho-topo" id="btn-tema" onclick="alternarTemaManual(event)" aria-label="Alternar tema">
-                    <!-- Ícone do Sol (Com classe de animação) -->
-                    <svg id="icone-sol" class="icone-tema" xmlns="http://www.w3.org/2000/svg" fill="none"
-                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                        style="width: 24px; height: 24px; display: none;">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 3v2.25m0 13.5V21M4.22 4.22l1.59 1.59m12.38 12.38l1.59 1.59M3 12h2.25m13.5 0H21M4.22 19.78l1.59-1.59M17.42 6.58l1.59-1.59M12 6.75a5.25 5.25 0 1 0 0 10.5 5.25 5.25 0 0 0 0-10.5Z" />
+                <button class="carrinho-topo" id="btn-tema" onclick="alternarTemaManual(event)"
+                    aria-label="Alternar tema">
+                    <!-- Sol: núcleo sólido + 8 raios equilibrados -->
+                    <svg id="icone-sol" class="icone-tema" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width: 22px; height: 22px; display: none;">
+                        <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+                        <path
+                            d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
                     </svg>
-                    <!-- Ícone da Lua (Vetor Fechado e Corrigido com classe de animação) -->
-                    <svg id="icone-lua" class="icone-tema" xmlns="http://www.w3.org/2000/svg" fill="none"
-                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 24px; height: 24px;">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.97-2.432 2.252-2.752a12 12 0 1011.25 11.752z" />
+
+                    <!-- Lua: crescente preenchida com recorte nítido -->
+                    <svg id="icone-lua" class="icone-tema" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="currentColor" style="width: 21px; height: 21px;">
+                        <path
+                            d="M21 14.5A8.5 8.5 0 0 1 9.5 3a.75.75 0 0 0-.9-.96A9.75 9.75 0 1 0 21.96 15.4a.75.75 0 0 0-.96-.9Z" />
                     </svg>
                 </button>
 
@@ -254,19 +257,20 @@
     </footer>
 
     <!-- Vinculação do Script JavaScript Externo -->
-<script src="../js/config.js"></script>
-<script src="../js/ar3d.js"></script>
-<script src="../js/pedido.js"></script>
-<script src="../js/carrinho.js"></script>
-<script src="/js/acompanhar.js"></script>
-<script src="../js/popup.js"></script>
-<script src="../js/cadastro.js"></script>
-<script src="../js/statusFuncionamento.js"></script>
-<script src="../js/tema.js"></script>
-<script src="../js/skeleton.js"></script>
-<script src="/js/avisos.js"></script>
-<script src="/js/chamar.js"></script>
-<script src="../js/main.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/ar3d.js"></script>
+    <script src="../js/pedido.js"></script>
+    <script src="../js/carrinho.js"></script>
+    <script src="/js/acompanhar.js"></script>
+    <script src="../js/popup.js"></script>
+    <script src="../js/cadastro.js"></script>
+    <script src="../js/statusFuncionamento.js"></script>
+    <script src="../js/tema.js"></script>
+    <script src="../js/skeleton.js"></script>
+    <script src="/js/avisos.js"></script>
+    <script src="/js/chamar.js"></script>
+    <script src="../js/main.js"></script>
 
 </body>
+
 </html>

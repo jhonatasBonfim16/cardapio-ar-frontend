@@ -651,3 +651,29 @@ model-viewer::part(default-ar-button) {
 .card.ativo .foto {
     opacity: 0;
 }
+
+.categoria-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    font-kerning: normal;
+}
+
+.categoria-item.ativo {
+    font-weight: 700;
+}
+
+.categoria-item .cat-svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

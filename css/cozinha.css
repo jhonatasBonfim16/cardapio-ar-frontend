@@ -1,0 +1,55 @@
+/* cozinha.css — quadro de pedidos em colunas */
+.quadro {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+}
+
+.quadro h2 {
+    margin: 0 0 .5rem;
+}
+
+.coluna {
+    display: grid;
+    gap: .75rem;
+}
+
+.acoes-cozinha {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.acoes-cozinha .btn {
+    padding: .5rem 1rem;
+    font-size: .9rem;
+}
+
+.faixa {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: .7rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    border: 0;
+}
+
+.faixa-som {
+    background: #fff3e0;
+    color: #e65100;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.faixa-erro {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.atrasado {
+    color: #c62828;
+    font-weight: 800;
+}

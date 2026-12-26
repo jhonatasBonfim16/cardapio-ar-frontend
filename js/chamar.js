@@ -45,7 +45,7 @@
                 body: JSON.stringify({ mesa: MESA, k: CHAVE_MESA, dispositivoId: DISPOSITIVO_ID }),
             });
             const dados = await r.json().catch(() => ({}));
-           // if (!r.ok) { botao.disabled = false; await avisar(dados.message || 'Não foi possível chamar o garçom.', { titulo: 'Erro', tipo: 'erro' }); return; }
+            if (!r.ok) { botao.disabled = false; await avisar(dados.message || 'Não foi possível chamar o garçom.', { titulo: 'Erro', tipo: 'erro' }); return; }
             id = dados.chamado.id;
             sessionStorage.setItem(CHAVE, String(id));
             desenhar(dados.chamado.status);

@@ -1,65 +1,49 @@
-/* cozinha.css — quadro em 3 colunas alinhado ao estilo dos painéis */
-body {
-    background: #f5f6f8;
-    color: #1f2937;
-    margin: 0;
-}
-
-header.topo .container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
+/* cozinha.css — quadro em 3 colunas alinhado aos tokens do painel.css */
 
 .acoes-cozinha {
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: .6rem;
     flex-wrap: wrap;
 }
 
 .acoes-cozinha .btn {
-    padding: .5rem .95rem;
-    font-size: .9rem;
+    padding: .55rem 1.05rem;
+    font-size: .88rem;
     border-radius: 10px;
 }
 
-/* Faixas de status / som */
+/* Faixas de aviso */
 .faixa {
     display: block;
     width: 100%;
     margin: 0;
-    padding: .72rem 1rem;
+    padding: .75rem 1rem;
     text-align: center;
     font-weight: 700;
     font-size: .95rem;
     border: 0;
+    border-bottom: 1px solid var(--cor-borda);
 }
 
 .faixa-som {
-    background: #fff3e0;
-    color: #e65100;
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
     cursor: pointer;
-    border-bottom: 1px solid #ffe0b2;
-}
-
-.faixa-som:hover {
-    filter: brightness(0.98);
+    animation: pulsar-alerta 2.2s infinite;
 }
 
 .faixa-erro {
-    background: #ffebee;
+    background: rgba(198, 40, 40, 0.12);
     color: #c62828;
-    border-bottom: 1px solid #ffcdd2;
+    border-bottom-color: rgba(198, 40, 40, 0.35);
 }
 
-/* Quadro em 3 colunas */
+/* Quadro de 3 colunas */
 main.quadro {
     display: grid;
-    gap: 1.2rem;
-    padding: 1.2rem;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
     max-width: 1440px;
     margin: 0 auto;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -67,12 +51,11 @@ main.quadro {
 }
 
 main.quadro > section {
-    background: #eef0f4;
-    border: 1px solid #e2e5ec;
+    background: var(--cor-fundo-alt);
+    border: 1px solid var(--cor-borda);
     border-radius: 16px;
-    padding: .95rem;
+    padding: 1rem;
     min-width: 0;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
 }
 
 main.quadro > section > h2 {
@@ -80,58 +63,64 @@ main.quadro > section > h2 {
     align-items: center;
     justify-content: space-between;
     gap: .5rem;
-    margin: 0 0 .85rem;
-    padding: .65rem .15rem;
-    border-bottom: 1px solid #dde1e8;
-    font-size: 1.02rem;
+    margin: 0 0 .9rem;
+    padding: .65rem .25rem;
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 1.08rem;
     font-weight: 800;
-    color: #111827;
+    color: var(--cor-texto);
 }
 
-main.quadro > section:nth-child(1) > h2 { border-top: 3px solid #f59e0b; }
-main.quadro > section:nth-child(2) > h2 { border-top: 3px solid #3b82f6; }
-main.quadro > section:nth-child(3) > h2 { border-top: 3px solid #10b981; }
+/* Cores de estágio sem sair da identidade do painel */
+main.quadro > section:nth-child(1) > h2 {
+    border-top: 3px solid var(--cor-primaria);
+}
 
-main.quadro > section > h2 .etiqueta {
-    border-radius: 999px;
-    font-weight: 800;
-    padding: .18rem .6rem;
+main.quadro > section:nth-child(2) > h2 {
+    border-top: 3px solid #2e7d32;
+}
+
+main.quadro > section:nth-child(3) > h2 {
+    border-top: 3px solid var(--cor-texto-suave);
 }
 
 main.quadro .coluna {
     display: grid;
-    gap: .8rem;
+    gap: .85rem;
 }
 
-/* Cards gerados pelo cozinha.js */
+/* Cards de pedido criados pelo cozinha.js */
 main.quadro .cartao {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-primaria);
     border-radius: 14px;
-    padding: .95rem 1rem;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
-    display: grid;
+    padding: 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
     gap: .55rem;
-    transition: transform .15s ease, box-shadow .15s ease;
 }
 
-main.quadro .cartao:hover {
-    box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+main.quadro > section:nth-child(2) .cartao {
+    border-top-color: #2e7d32;
 }
 
-main.quadro > section:nth-child(1) .cartao { border-left: 4px solid #f59e0b; }
-main.quadro > section:nth-child(2) .cartao { border-left: 4px solid #3b82f6; }
-main.quadro > section:nth-child(3) .cartao { border-left: 4px solid #10b981; }
+main.quadro > section:nth-child(3) .cartao {
+    border-top-color: var(--cor-texto-suave);
+}
 
 main.quadro .cartao h3 {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 800;
-    color: #111827;
+    font-size: 1.08rem;
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
 }
 
 main.quadro .cartao small {
-    color: #6b7280;
+    color: var(--cor-texto-suave);
     font-weight: 600;
 }
 
@@ -142,85 +131,93 @@ main.quadro .cartao small.atrasado,
 }
 
 main.quadro .cartao ul {
-    margin: 0;
-    padding-left: 1.15rem;
+    list-style: none;
+    margin: .25rem 0;
+    padding: .65rem 0;
+    border-top: 1px dashed var(--cor-borda);
+    border-bottom: 1px dashed var(--cor-borda);
     display: grid;
     gap: .25rem;
-    color: #1f2937;
-    font-size: .93rem;
+    color: var(--cor-texto);
+    font-size: .95rem;
 }
 
 main.quadro .cartao p {
     margin: 0;
-    padding: .5rem .65rem;
-    border-radius: 9px;
-    background: #f8fafc;
-    border: 1px solid #e5e7eb;
+    padding: .55rem .7rem;
+    border-radius: 10px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
     font-size: .88rem;
-    color: #374151;
 }
 
 main.quadro .cartao .botoes {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: .2rem;
+    gap: .55rem;
+    margin-top: .35rem;
 }
 
 main.quadro .cartao .botoes .btn {
-    padding: .48rem .82rem;
+    flex: 1 1 auto;
+    padding: .6rem .9rem;
     font-size: .88rem;
     border-radius: 10px;
 }
 
-/* Modal de cancelamento */
+/* Modal de cancelamento reaproveitando a estética do painel.css */
 dialog#dlg-cancelar {
-    width: min(92vw, 420px);
-    padding: 0;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .22);
-    background: #ffffff;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: min(420px, 92vw);
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    z-index: 1000;
 }
 
 dialog#dlg-cancelar::backdrop {
-    background: rgba(15, 23, 42, .45);
-    backdrop-filter: blur(2px);
-}
-
-dialog#dlg-cancelar form {
-    padding: 1.25rem;
-    display: grid;
-    gap: .8rem;
+    background: rgba(20, 12, 8, 0.6);
+    backdrop-filter: blur(4px);
 }
 
 dialog#dlg-cancelar h3 {
-    margin: 0;
-    font-size: 1.12rem;
-    color: #111827;
+    margin: 0 0 .75rem;
+    color: var(--cor-texto);
 }
 
 dialog#dlg-cancelar select#motivo {
     width: 100%;
-    padding: .65rem .75rem;
+    padding: .75rem .9rem;
     border-radius: 10px;
-    border: 1px solid #d1d5db;
-    background: #fff;
-    color: #111827;
-    font-size: .94rem;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font: inherit;
+    margin-bottom: 1rem;
 }
 
 dialog#dlg-cancelar .botoes {
     display: flex;
     justify-content: flex-end;
     gap: .6rem;
-    margin-top: .2rem;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 960px) {
     main.quadro {
         grid-template-columns: 1fr;
-        padding: .85rem;
-        gap: .9rem;
+        padding: 1rem;
+        gap: 1rem;
     }
 }

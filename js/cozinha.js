@@ -82,40 +82,74 @@ function atualizarVisualBotaoSom() {
 
     btn.setAttribute('aria-pressed', String(somLigado));
 }
+const SOM_COZINHA_META = {
+    cooldownMs: 900, // evita chuva de apitos se chegarem vários pedidos colados
+    ataqueMaxSeg: 0.02
+};
 
-function apitar() {
-    if (!somLigado || !audio) return;
-    if (audio.state === 'suspended') audio.resume().catch(() => {});
+let ultimoApitoEm = 0;
 
-    const agora = audio.currentTime;
+function agendarNotas(ctx, agora) {
+    const picoGanho = Math.max(0.001, Math.min(1, SOM_CONFIG.volume));
+
     for (const { freq, atraso, duracao } of SOM_CONFIG.notas) {
-        const osc = audio.createOscillator();
-        const ganho = audio.createGain();
-        const inicio = agora + atraso;
-        const fim = inicio + duracao;
+        const duracaoSegura = Math.max(0.05, Number(duracao) || 0.15);
+        const inicio = agora + Math.max(0, Number(atraso) || 0);
+        const fim = inicio + duracaoSegura;
+        const picoEm = Math.min(inicio + SOM_COZINHA_META.ataqueMaxSeg, inicio + duracaoSegura * 0.4);
+
+        const osc = ctx.createOscillator();
+        const ganho = ctx.createGain();
 
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, inicio);
 
         ganho.gain.setValueAtTime(0.0001, inicio);
-        ganho.gain.exponentialRampToValueAtTime(SOM_CONFIG.volume, inicio + 0.02);
+        ganho.gain.exponentialRampToValueAtTime(picoGanho, picoEm);
         ganho.gain.exponentialRampToValueAtTime(0.0001, fim);
 
         osc.connect(ganho);
-        ganho.connect(audio.destination);
+        ganho.connect(ctx.destination);
 
         osc.start(inicio);
-        osc.stop(fim + 0.02);
+        osc.stop(fim + 0.03);
     }
 }
 
-function ligarSom() {
+function apitar({ forcar = false } = {}) {
+    if (!somLigado || !audio) return;
+
+    const agoraMs = Date.now();
+    if (!forcar && agoraMs - ultimoApitoEm < SOM_COZINHA_META.cooldownMs) return;
+    ultimoApitoEm = agoraMs;
+
+    if (audio.state === 'suspended') {
+        audio.resume()
+            .then(() => agendarNotas(audio, audio.currentTime + 0.02))
+            .catch(() => {});
+        return;
+    }
+
+    agendarNotas(audio, audio.currentTime + 0.02);
+}
+
+async function ligarSom() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!audio && Ctx) audio = new Ctx();
+
     somLigado = true;
     $('faixa-som').hidden = true;
     atualizarVisualBotaoSom();
-    apitar();
+
+    if (audio && audio.state === 'suspended') {
+        try {
+            await audio.resume();
+        } catch {
+            // mantém o estado ligado; próxima chamada tenta retomar
+        }
+    }
+
+    apitar({ forcar: true });
 }
 
 function alternarSom() {
@@ -131,7 +165,6 @@ function alternarSom() {
 $('btn-som').addEventListener('click', alternarSom);
 $('faixa-som').addEventListener('click', ligarSom);
 atualizarVisualBotaoSom();
-
 // ---------- quadro ----------
 function cartao(p) {
     const minutos = Math.max(0, Math.round((Date.now() - new Date(p.criadoEm)) / 60000));

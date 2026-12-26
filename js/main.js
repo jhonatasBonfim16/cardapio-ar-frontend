@@ -555,6 +555,13 @@ carregarCardapio();
 //
 // Responsabilidade: só a renderização dos pratos e a troca de categoria.
 // Depende de: config.js (API_PRODUCAO), ar3d.js (3D e AR), carrinho.js (adicionarAoPedido)
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+            console.error('Falha ao registrar Service Worker:', err);
+        });
+    });
+}
 
 let categoriaAtual = '';   // categoria selecionada ('' = Tudo)
 const cachePratos = {};    // resposta da API por categoria (chave '' = todas)

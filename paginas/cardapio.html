@@ -92,13 +92,28 @@
         </header>
 
         <!-- MENU DE CATEGORIAS HORIZONTAL -->
-        <div class="menu-categorias">
-            <div class="categoria-item ativo" onclick="alternarCategoria(this, '')">🔥 Tudo</div>
-            <div class="categoria-item" onclick="alternarCategoria(this, 'Hamburgues')">🍔 Hamburgues</div>
-            <div class="categoria-item" onclick="alternarCategoria(this, 'Pizzas')">🍕 Pizzas</div>
-            <div class="categoria-item" onclick="alternarCategoria(this, 'Bebidas')">🍹 Bebidas</div>
-            <div class="categoria-item" onclick="alternarCategoria(this, 'Sobremesas')">🍰 Sobremesas</div>
-        </div>
+        <nav class="menu-categorias" aria-label="Categorias do cardápio">
+            <button type="button" class="categoria-item ativo" onclick="alternarCategoria(this, '')">
+                <span class="cat-icone" aria-hidden="true">🔥</span>
+                <span>Tudo</span>
+            </button>
+            <button type="button" class="categoria-item" onclick="alternarCategoria(this, 'Hamburgues')">
+                <span class="cat-icone" aria-hidden="true">🍔</span>
+                <span>Hambúrgueres</span>
+            </button>
+            <button type="button" class="categoria-item" onclick="alternarCategoria(this, 'Pizzas')">
+                <span class="cat-icone" aria-hidden="true">🍕</span>
+                <span>Pizzas</span>
+            </button>
+            <button type="button" class="categoria-item" onclick="alternarCategoria(this, 'Bebidas')">
+                <span class="cat-icone" aria-hidden="true">🍹</span>
+                <span>Bebidas</span>
+            </button>
+            <button type="button" class="categoria-item" onclick="alternarCategoria(this, 'Sobremesas')">
+                <span class="cat-icone" aria-hidden="true">🍰</span>
+                <span>Sobremesas</span>
+            </button>
+        </nav>
     </div>
 
     <!-- CONTAINER DA LISTA DINÂMICA -->

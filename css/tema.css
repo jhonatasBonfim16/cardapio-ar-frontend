@@ -49,32 +49,49 @@ body.dark #btn-tema.girando-tema #icone-sol {
 }
 
 
-/* Aura lunar no modo claro (quando a lua aparece) */
+/* Aura lunar refinada no modo claro */
+body:not(.dark) #btn-tema {
+    position: relative;
+}
+
+body:not(.dark) #btn-tema::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at 50% 45%,
+        rgba(122, 162, 247, 0.24) 0%,
+        rgba(122, 162, 247, 0.08) 55%,
+        transparent 75%
+    );
+    opacity: 0.85;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 body:not(.dark) #icone-lua {
-    color: #3b4963;
+    color: #2b3a55;
     filter:
-        drop-shadow(0 0 5px rgba(100, 149, 237, 0.45))
-        drop-shadow(0 0 12px rgba(186, 206, 255, 0.35));
+        drop-shadow(0 0 2px rgba(43, 58, 85, 0.35))
+        drop-shadow(0 0 7px rgba(96, 130, 210, 0.25));
 }
 
 @keyframes auraLuaPulso {
     0% {
-        filter:
-            drop-shadow(0 0 0px rgba(100, 149, 237, 0))
-            drop-shadow(0 0 0px rgba(186, 206, 255, 0));
+        transform: scale(0.92);
+        opacity: 0.35;
     }
-    60% {
-        filter:
-            drop-shadow(0 0 9px rgba(120, 165, 255, 0.7))
-            drop-shadow(0 0 18px rgba(210, 224, 255, 0.5));
+    55% {
+        transform: scale(1.14);
+        opacity: 1;
     }
     100% {
-        filter:
-            drop-shadow(0 0 5px rgba(100, 149, 237, 0.45))
-            drop-shadow(0 0 12px rgba(186, 206, 255, 0.35));
+        transform: scale(1);
+        opacity: 0.85;
     }
 }
 
-body:not(.dark) #btn-tema.girando-tema #icone-lua {
-    animation: auraLuaPulso 0.6s ease-out;
+body:not(.dark) #btn-tema.girando-tema::after {
+    animation: auraLuaPulso 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }

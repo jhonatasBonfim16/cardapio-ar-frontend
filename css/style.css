@@ -677,3 +677,43 @@ model-viewer::part(default-ar-button) {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+
+/* Barra lateral scrollbar */
+
+/* Tema Claro (padrão #fffaf6): tom quente quase invisível */
+:root {
+  --scroll-cor: rgba(44, 26, 17, 0.14);
+  --scroll-cor-hover: rgba(44, 26, 17, 0.35);
+}
+
+/* Tema Escuro (#0f0f11): branco quase invisível */
+html.dark {
+  --scroll-cor: rgba(255, 255, 255, 0.12);
+  --scroll-cor-hover: rgba(255, 255, 255, 0.3);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-cor) transparent;
+}
+
+/* Chrome, Edge, Safari e navegadores móveis */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-cor);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-cor-hover);
+}

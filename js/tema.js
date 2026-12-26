@@ -5,6 +5,7 @@ function aplicarTema(escuro) {
     const lua = document.getElementById('icone-lua');
 
     corpoElemento.classList.toggle('dark', escuro);   // força o estado, não inverte
+    document.documentElement.classList.toggle('dark', escuro);
 
     const modalContainers = document.querySelectorAll('.modal-container');
     const inputsDigitacao = document.querySelectorAll('.campo-input-container input');

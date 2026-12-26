@@ -67,13 +67,14 @@ function atualizarVisualBotaoSom() {
 
     if (somLigado) {
         btn.textContent = '🔔 Som ligado';
-        btn.style.setProperty('background-color', '#2e7d32', 'important');
+        btn.style.setProperty('background', '#2e7d32', 'important');
         btn.style.setProperty('border-color', '#2e7d32', 'important');
         btn.style.setProperty('color', '#ffffff', 'important');
         btn.style.setProperty('animation', 'none', 'important');
+        btn.style.setProperty('box-shadow', 'none', 'important');
     } else {
         btn.textContent = '🔇 Ativar som';
-        btn.style.setProperty('background-color', '#ff5722', 'important');
+        btn.style.setProperty('background', '#ff5722', 'important');
         btn.style.setProperty('border-color', '#ff5722', 'important');
         btn.style.setProperty('color', '#ffffff', 'important');
         btn.style.setProperty('animation', 'pulsar-alerta 1.8s infinite', 'important');
@@ -113,7 +114,7 @@ function ligarSom() {
     if (!audio && Ctx) audio = new Ctx();
     somLigado = true;
     $('faixa-som').hidden = true;
-    atualizarBotaoSom();
+    atualizarVisualBotaoSom();
     apitar();
 }
 
@@ -124,12 +125,12 @@ function alternarSom() {
     }
     somLigado = false;
     $('faixa-som').hidden = false;
-    atualizarBotaoSom();
+    atualizarVisualBotaoSom();
 }
 
 $('btn-som').addEventListener('click', alternarSom);
 $('faixa-som').addEventListener('click', ligarSom);
-atualizarBotaoSom();
+atualizarVisualBotaoSom();
 
 // ---------- quadro ----------
 function cartao(p) {

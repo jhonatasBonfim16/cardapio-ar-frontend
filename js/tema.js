@@ -117,7 +117,7 @@ async function alternarTemaManual(evento) {
                 ],
             },
             {
-                duration: 720,
+                duration: 820,
                 easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
                 pseudoElement: '::view-transition-new(root)',
             },

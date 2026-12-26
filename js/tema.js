@@ -67,12 +67,57 @@ function aplicarTema(escuro) {
 }
 
 // Chamada pelo botão do topo: inverte e SALVA a escolha
-function alternarTemaManual() {
+// Chamada pelo botão do topo: inverte, anima (se suportado) e SALVA a escolha
+async function alternarTemaManual(evento) {
     const vaiFicarEscuro = !document.body.classList.contains('dark');
-    aplicarTema(vaiFicarEscuro);
+
+    const salvar = () => {
+        try {
+            localStorage.setItem('tema_preferido', vaiFicarEscuro ? 'dark' : 'light');
+        } catch (e) {}
+    };
+
+    // Respeita preferência de redução de movimento ou falta de suporte à API
+    const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduzMovimento) {
+        aplicarTema(vaiFicarEscuro);
+        salvar();
+        return;
+    }
+
+    // Origem do círculo: clique/toque real ou centro do botão como fallback
+    const alvo = evento?.currentTarget;
+    const ret = alvo?.getBoundingClientRect?.();
+    const x = evento?.clientX || (ret ? ret.left + ret.width / 2 : window.innerWidth / 2);
+    const y = evento?.clientY || (ret ? ret.top + ret.height / 2 : window.innerHeight / 2);
+    const raioFinal = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+    );
+
+    const transition = document.startViewTransition(() => {
+        aplicarTema(vaiFicarEscuro);
+        salvar();
+    });
+
     try {
-        localStorage.setItem('tema_preferido', vaiFicarEscuro ? 'dark' : 'light');
-    } catch (e) {}
+        await transition.ready;
+        document.documentElement.animate(
+            {
+                clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${raioFinal}px at ${x}px ${y}px)`,
+                ],
+            },
+            {
+                duration: 420,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)',
+            },
+        );
+    } catch (e) {
+        // Se a transição for cancelada por um clique rápido, não quebra o fluxo
+    }
 }
 
 // Chamada ao abrir a página: só aplica, nunca inverte nem salva

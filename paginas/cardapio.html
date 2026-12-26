@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/skeleton.css">
     <link rel="stylesheet" href="/css/avisos.css">
     <link rel="stylesheet" href="/css/chamar.css">
+    <link rel="stylesheet" href="/css/tema.css">
 
     <title>Cardápio Digital AR</title>
 
@@ -26,7 +27,7 @@
             <div class="modal-icone-container">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                     stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round5"
+                    <path stroke-linecap="round" stroke-linejoin="round"
                         d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                 </svg>
             </div>
@@ -49,7 +50,7 @@
             <!-- Grupo de botões do Topo -->
             <div style="display: flex; gap: 10px; align-items: center;">
                 <!-- NOVO: Botão Alternador de Tema (Claro / Escuro) -->
-                <button class="carrinho-topo" id="btn-tema" onclick="alternarTemaManual()" aria-label="Alternar tema">
+                <button class="carrinho-topo" id="btn-tema" onclick="alternarTemaManual(event)" aria-label="Alternar tema">
                     <!-- Ícone do Sol (Com classe de animação) -->
                     <svg id="icone-sol" class="icone-tema" xmlns="http://www.w3.org/2000/svg" fill="none"
                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

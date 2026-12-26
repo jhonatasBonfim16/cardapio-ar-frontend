@@ -4,7 +4,7 @@
 // montar o <model-viewer> e cuidar da troca de pratos dentro do AR.
 // Não sabe nada de pedido, carrinho ou preço.
 
-const CACHE_MIDIA = 'cardapio-midia-v1';
+const CACHE_MIDIA_AR3D = 'cardapio-midia-v1';
 
 // ================== ESTADO ==================
 let ativo = null;          // card com o 3D ligado agora
@@ -113,7 +113,7 @@ async function preaquecerUrl(url) {
 
     try {
         if ('caches' in window) {
-            const cache = await caches.open(CACHE_MIDIA);
+            const cache = await caches.open(CACHE_MIDIA_AR3D);
             const jaTem = await cache.match(limpa, { ignoreVary: true });
             if (jaTem) return;
 

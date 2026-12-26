@@ -9,7 +9,7 @@ const DESTINO = {
     dono: '/paginas/dono.html',
     admin: '/paginas/admin.html',
     garcom: '/paginas/painel.html',
-    cozinha: '/paginas/painel.html',
+    cozinha: '/paginas/cozinha.html',
     caixa: '/paginas/painel.html',
     cliente: `/paginas/cardapio.html?r=${RESTAURANTE}`,
 };

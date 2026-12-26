@@ -134,7 +134,7 @@ function apitar() {
 function abrirPainel() {
     $('tela-login').hidden = true; $('tela-painel').hidden = false; $('acoes-topo').hidden = false;
     $('funcao').textContent = FUNCAO[sessao.papel] || 'Equipe';
-    $('anotar').hidden = !['garcom', 'admin', 'dono'].includes(sessao.papel);
+    $('anotar').hidden = !['garcom', 'admin', 'dono', 'cozinha'].includes(sessao.papel);
     if (!$('anotar').hidden) carregarPratos();
     carregar();
     clearInterval(timer);

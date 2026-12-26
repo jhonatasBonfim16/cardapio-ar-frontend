@@ -278,12 +278,29 @@
 }
 
 .indicador-ao-vivo {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #2e7d32;
-    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.2);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2e7d32;
+  box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7);
+  animation: pulsar 2s infinite;
 }
+
+@keyframes pulsar {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(46, 125, 50, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(46, 125, 50, 0);
+  }
+}
+
 
 /* Cartões de comanda renderizados dentro de #fila pelo painel.js */
 .grade-comandas {

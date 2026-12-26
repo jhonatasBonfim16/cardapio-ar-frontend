@@ -61,13 +61,24 @@ async function api(metodo, caminho, corpo) {
 }
 
 // ---------- som (o navegador só libera depois de um toque) ----------
-function atualizarBotaoSom() {
+function atualizarVisualBotaoSom() {
     const btn = $('btn-som');
     if (!btn) return;
-    btn.textContent = somLigado ? '🔊 Som ligado' : '🔇 Ativar som';
-    btn.classList.toggle('btn-primario', somLigado);
-    btn.classList.toggle('btn-contorno', !somLigado);
-    btn.classList.toggle('som-ativo', somLigado);
+
+    if (somLigado) {
+        btn.textContent = '🔔 Som ligado';
+        btn.style.setProperty('background-color', '#2e7d32', 'important');
+        btn.style.setProperty('border-color', '#2e7d32', 'important');
+        btn.style.setProperty('color', '#ffffff', 'important');
+        btn.style.setProperty('animation', 'none', 'important');
+    } else {
+        btn.textContent = '🔇 Ativar som';
+        btn.style.setProperty('background-color', '#ff5722', 'important');
+        btn.style.setProperty('border-color', '#ff5722', 'important');
+        btn.style.setProperty('color', '#ffffff', 'important');
+        btn.style.setProperty('animation', 'pulsar-alerta 1.8s infinite', 'important');
+    }
+
     btn.setAttribute('aria-pressed', String(somLigado));
 }
 

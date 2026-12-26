@@ -30,10 +30,12 @@ const MARCACAO_VIEWER = `
             exposure="1.2"
             loading="lazy">
             <button slot="ar-button" class="btn-ar">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke-currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18a2.25 2.25 0 01-2.25 2.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg> Ver em 3D
+                </svg>
+                Ver em 3D
             </button>
+
 
             <div class="ar-ui">
               <div class="ar-titulo"><span class="ar-nome"></span></div>

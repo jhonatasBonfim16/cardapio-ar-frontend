@@ -70,7 +70,7 @@ function atualizarVisualBotaoSom() {
         btn.style.setProperty('background', '#2e7d32', 'important');
         btn.style.setProperty('border-color', '#2e7d32', 'important');
         btn.style.setProperty('color', '#ffffff', 'important');
-        btn.style.setProperty('animation', 'none', 'important');
+        btn.style.setProperty('animation', 'pulsar-alerta 1.8s infinite', 'important');
         btn.style.setProperty('box-shadow', 'none', 'important');
     } else {
         btn.textContent = '🔇 Ativar som';

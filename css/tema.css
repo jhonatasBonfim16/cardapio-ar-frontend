@@ -15,3 +15,35 @@
 #btn-tema.girando-tema .icone-tema {
     transform: rotate(180deg) scale(0.92);
 }
+
+
+/* Aura do sol no modo escuro */
+body.dark #icone-sol {
+    color: #ffb74d;
+    filter:
+        drop-shadow(0 0 6px rgba(255, 183, 77, 0.75))
+        drop-shadow(0 0 14px rgba(255, 122, 69, 0.45));
+}
+
+/* Pulso suave na aura ao trocar para o modo escuro */
+@keyframes auraSolPulso {
+    0% {
+        filter:
+            drop-shadow(0 0 0px rgba(255, 183, 77, 0))
+            drop-shadow(0 0 0px rgba(255, 122, 69, 0));
+    }
+    60% {
+        filter:
+            drop-shadow(0 0 11px rgba(255, 204, 102, 0.95))
+            drop-shadow(0 0 22px rgba(255, 122, 69, 0.65));
+    }
+    100% {
+        filter:
+            drop-shadow(0 0 6px rgba(255, 183, 77, 0.75))
+            drop-shadow(0 0 14px rgba(255, 122, 69, 0.45));
+    }
+}
+
+body.dark #btn-tema.girando-tema #icone-sol {
+    animation: auraSolPulso 0.6s ease-out;
+}

@@ -82,37 +82,78 @@ function atualizarVisualBotaoSom() {
 
     btn.setAttribute('aria-pressed', String(somLigado));
 }
+const SOM_CONFIG = {
+    volume: 0.32,        // pico final do ganho (0.05 a 0.6)
+    cooldownMs: 900,
+    corteFiltroHz: 3200, // tira o "chiado" metálico excessivo
+    notas: [
+        { freq: 783.99, atraso: 0.0,  duracao: 0.28, brilho: 0.30 }, // G5
+        { freq: 1174.66, atraso: 0.13, duracao: 0.46, brilho: 0.22 }  // D6 (chime de chegada)
+    ]
+};
+
 const SOM_COZINHA_META = {
-    cooldownMs: 900, // evita chuva de apitos se chegarem vários pedidos colados
-    ataqueMaxSeg: 0.02
+    cooldownMs: SOM_CONFIG.cooldownMs,
+    ataqueSeg: 0.008
 };
 
 let ultimoApitoEm = 0;
 
 function agendarNotas(ctx, agora) {
-    const picoGanho = Math.max(0.001, Math.min(1, SOM_CONFIG.volume));
+    const pico = Math.max(0.001, Math.min(0.8, SOM_CONFIG.volume));
 
-    for (const { freq, atraso, duracao } of SOM_CONFIG.notas) {
-        const duracaoSegura = Math.max(0.05, Number(duracao) || 0.15);
-        const inicio = agora + Math.max(0, Number(atraso) || 0);
-        const fim = inicio + duracaoSegura;
-        const picoEm = Math.min(inicio + SOM_COZINHA_META.ataqueMaxSeg, inicio + duracaoSegura * 0.4);
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = 'lowpass';
+    filtro.frequency.setValueAtTime(SOM_CONFIG.corteFiltroHz, agora);
+    filtro.Q.setValueAtTime(0.7, agora);
 
-        const osc = ctx.createOscillator();
-        const ganho = ctx.createGain();
+    const mestre = ctx.createGain();
+    mestre.gain.setValueAtTime(1, agora);
 
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, inicio);
+    filtro.connect(mestre);
+    mestre.connect(ctx.destination);
 
-        ganho.gain.setValueAtTime(0.0001, inicio);
-        ganho.gain.exponentialRampToValueAtTime(picoGanho, picoEm);
-        ganho.gain.exponentialRampToValueAtTime(0.0001, fim);
+    for (const nota of SOM_CONFIG.notas) {
+        const inicio = agora + Math.max(0, Number(nota.atraso) || 0);
+        const duracao = Math.max(0.08, Number(nota.duracao) || 0.3);
+        const fim = inicio + duracao;
+        const ataqueFim = Math.min(inicio + SOM_COZINHA_META.ataqueSeg, inicio + duracao * 0.2);
 
-        osc.connect(ganho);
-        ganho.connect(ctx.destination);
+        // 1) Corpo do sino (limpo, sem aspereza)
+        const corpo = ctx.createOscillator();
+        const ganhoCorpo = ctx.createGain();
+        corpo.type = 'sine';
+        corpo.frequency.setValueAtTime(nota.freq, inicio);
+        corpo.frequency.exponentialRampToValueAtTime(nota.freq * 0.996, fim); // leve caimento natural
 
-        osc.start(inicio);
-        osc.stop(fim + 0.03);
+        ganhoCorpo.gain.setValueAtTime(0.0001, inicio);
+        ganhoCorpo.gain.exponentialRampToValueAtTime(pico, ataqueFim);
+        ganhoCorpo.gain.exponentialRampToValueAtTime(0.0001, fim);
+
+        corpo.connect(ganhoCorpo);
+        ganhoCorpo.connect(filtro);
+
+        // 2) Ataque de balcão (oitava acima bem curta)
+        const brilho = ctx.createOscillator();
+        const ganhoBrilho = ctx.createGain();
+        const fimBrilho = inicio + Math.min(duracao * 0.45, 0.16);
+        const nivelBrilho = Math.max(0.0001, pico * (nota.brilho ?? 0.25));
+
+        brilho.type = 'triangle';
+        brilho.frequency.setValueAtTime(nota.freq * 2, inicio);
+
+        ganhoBrilho.gain.setValueAtTime(0.0001, inicio);
+        ganhoBrilho.gain.exponentialRampToValueAtTime(nivelBrilho, ataqueFim);
+        ganhoBrilho.gain.exponentialRampToValueAtTime(0.0001, fimBrilho);
+
+        brilho.connect(ganhoBrilho);
+        ganhoBrilho.connect(filtro);
+
+        corpo.start(inicio);
+        corpo.stop(fim + 0.04);
+
+        brilho.start(inicio);
+        brilho.stop(fimBrilho + 0.03);
     }
 }
 
@@ -144,9 +185,7 @@ async function ligarSom() {
     if (audio && audio.state === 'suspended') {
         try {
             await audio.resume();
-        } catch {
-            // mantém o estado ligado; próxima chamada tenta retomar
-        }
+        } catch {}
     }
 
     apitar({ forcar: true });

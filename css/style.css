@@ -8,9 +8,7 @@
     --laranja: #ff5722;
 }
 
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -24,17 +22,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* ========== VIEW TRANSITIONS (TEMA) ========== */
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-    z-index: 9999;
-}
-
 /* ========== TOPO FIXO ========== */
 .topo-fixo {
     position: sticky;
@@ -44,11 +31,6 @@ body {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 2px solid #ffebe0;
-}
-
-body.dark .topo-fixo {
-    background-color: rgba(15, 15, 17, 0.88);
-    border-bottom-color: #26262e;
 }
 
 header {
@@ -69,19 +51,15 @@ header h1 span {
     color: #ffb300;
 }
 
-/* ========== CATEGORIAS (REFINADAS) ========== */
+/* ========== CATEGORIAS ========== */
 .menu-categorias {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 20px 14px;
+    gap: 12px;
+    padding: 0 24px 14px;
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
 }
 
 .menu-categorias::-webkit-scrollbar {
@@ -89,77 +67,22 @@ header h1 span {
 }
 
 .categoria-item {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background-color: var(--cor-fundo-caixas);
-    color: var(--cor-texto-secundario);
-    border: 1.5px solid var(--cor-bordas);
-    padding: 8px 15px;
-    border-radius: 999px;
-    font-family: inherit;
+    background-color: #fff;
+    color: #6d4c41;
+    border: 2px solid #ffebe0;
+    padding: 8px 16px;
+    border-radius: 20px;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(44, 26, 17, 0.04);
-    transition:
-        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.25s ease;
-}
-
-.categoria-item:hover:not(.ativo) {
-    background-color: #fff3ec;
-    color: var(--cor-texto-principal);
-    border-color: rgba(255, 87, 34, 0.35);
-    transform: translateY(-1px);
-}
-
-.categoria-item:active {
-    transform: scale(0.96);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .categoria-item.ativo {
-    background: linear-gradient(135deg, #ff6b35 0%, #e64a19 100%);
+    background-color: var(--laranja);
     color: #fff;
-    border-color: transparent;
-    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.32);
-}
-
-.categoria-item .cat-icone {
-    font-size: 14px;
-    line-height: 1;
-    transition: transform 0.25s ease;
-}
-
-.categoria-item.ativo .cat-icone {
-    transform: scale(1.1);
-}
-
-body.dark .categoria-item {
-    background-color: #18181d;
-    color: #d6d6dc;
-    border-color: rgba(255, 255, 255, 0.09);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-body.dark .categoria-item:hover:not(.ativo) {
-    background-color: #231c19;
-    color: #fff;
-    border-color: rgba(255, 122, 69, 0.42);
-}
-
-body.dark .categoria-item.ativo {
-    background: linear-gradient(135deg, #ff7a45 0%, #e64a19 100%);
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 6px 18px rgba(255, 122, 69, 0.34);
+    border-color: var(--laranja);
+    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.2);
 }
 
 /* ========== BOTÕES DO TOPO (CARRINHO E TEMA) ========== */
@@ -194,8 +117,7 @@ body.dark .categoria-item.ativo {
 }
 
 #btn-tema {
-    background: transparent;
-    overflow: visible;
+    overflow: hidden;
 }
 
 #btn-tema svg {
@@ -204,48 +126,44 @@ body.dark .categoria-item.ativo {
 }
 
 .icone-tema {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    transform-origin: center center;
+    transition: all 0.3s ease;
+    transform-origin: center;
 }
 
-#btn-tema.girando-tema .icone-tema {
-    transform: rotate(180deg) scale(0.92);
+#btn-tema #icone-lua {
+    animation: cairIcone 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-/* Aura do sol no modo escuro */
-body.dark #icone-sol {
-    color: #ffb74d;
-    filter:
-        drop-shadow(0 0 6px rgba(255, 183, 77, 0.75))
-        drop-shadow(0 0 14px rgba(255, 122, 69, 0.45));
+#btn-tema #icone-sol {
+    animation: girarBrilho 0.4s ease-out forwards;
 }
 
-@keyframes auraSolPulso {
+@keyframes cairIcone {
     0% {
-        filter:
-            drop-shadow(0 0 0px rgba(255, 183, 77, 0))
-            drop-shadow(0 0 0px rgba(255, 122, 69, 0));
+        transform: translateY(-40px) scale(0.5);
+        opacity: 0;
     }
-    60% {
-        filter:
-            drop-shadow(0 0 11px rgba(255, 204, 102, 0.95))
-            drop-shadow(0 0 22px rgba(255, 122, 69, 0.65));
+
+    70% {
+        transform: translateY(4px) scale(1.05);
+        opacity: 1;
     }
+
     100% {
-        filter:
-            drop-shadow(0 0 6px rgba(255, 183, 77, 0.75))
-            drop-shadow(0 0 14px rgba(255, 122, 69, 0.45));
+        transform: translateY(0) scale(1);
     }
 }
 
-body.dark #btn-tema.girando-tema #icone-sol {
-    animation: auraSolPulso 0.6s ease-out;
-}
+@keyframes girarBrilho {
+    0% {
+        transform: rotate(-90deg) scale(0.2);
+        opacity: 0;
+    }
 
-/* Lua no modo claro */
-body:not(.dark) #icone-lua {
-    color: #2b3a55;
-    filter: drop-shadow(0 0 2px rgba(43, 58, 85, 0.25));
+    100% {
+        transform: rotate(0) scale(1);
+        opacity: 1;
+    }
 }
 
 #contador-carrinho {
@@ -300,13 +218,14 @@ main {
 .viewport-ar {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 280px;
     background-color: var(--cor-fundo-card);
     overflow: hidden;
+    /* arredonda as quinas do viewer e da foto */
 }
 
-.viewport-ar > img,
-.viewport-ar .foto,
+/* Foto do prato: o que aparece por padrão */
+.viewport-ar>img,
 .foto-fallback {
     position: absolute;
     inset: 0;
@@ -315,43 +234,50 @@ main {
     object-fit: cover;
 }
 
-.viewport-ar model-viewer {
+/* Botão "Ver em 3D" sobre a foto */
+.btn-3d {
     position: absolute;
-    inset: 0;
+    bottom: 16px;
+    right: 16px;
+    z-index: 5;
+    background-color: var(--cor-fundo-caixas);
+    color: var(--laranja);
+    border: 2px solid var(--laranja);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.15);
+}
+
+/* Quando o 3D está ativo: esconde foto e botão */
+.viewport-ar.ativo>img,
+.viewport-ar.ativo>.btn-3d {
+    display: none;
+}
+
+/* Viewer 3D */
+model-viewer {
     display: block;
     width: 100%;
     height: 100%;
     background-color: var(--cor-fundo-card);
     --poster-color: transparent;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
 }
 
-.card.ativo model-viewer,
-.viewport-ar.ativo model-viewer {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.card.ativo .foto,
-.viewport-ar.ativo > img,
-.viewport-ar.ativo > .btn-3d {
-    opacity: 0;
-    pointer-events: none;
-}
-
+/* Esconde o botão de AR padrão do model-viewer */
 model-viewer::part(default-ar-button) {
     display: none;
 }
 
-.btn-3d,
+/* Botão de AR personalizado (slot="ar-button") */
 .btn-ar {
     position: absolute;
     bottom: 16px;
     right: 16px;
     z-index: 10;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
     background-color: var(--cor-fundo-caixas);
@@ -576,6 +502,7 @@ model-viewer::part(default-ar-button) {
     transition: all 0.3s;
 }
 
+/* Estado: Aberto (Verde) */
 .status-aberto {
     background-color: rgba(4, 211, 97, 0.1);
     color: #04d361;
@@ -583,6 +510,7 @@ model-viewer::part(default-ar-button) {
     box-shadow: 0 0 12px rgba(4, 211, 97, 0.15);
 }
 
+/* Estado: Fecha em Breve (Amarelo) */
 .status-breve {
     background-color: rgba(255, 204, 0, 0.1);
     color: #ffcc00;
@@ -590,11 +518,13 @@ model-viewer::part(default-ar-button) {
     box-shadow: 0 0 12px rgba(255, 204, 0, 0.15);
 }
 
+/* Estado: Fechado (Cinza/Vermelho suave) */
 .status-fechado {
     background-color: rgba(255, 71, 87, 0.1);
     color: #ff4757;
     border: 1px solid rgba(255, 71, 87, 0.3);
 }
+
 /* ALINHAMENTO MATEMÁTICO CENTRAL DO BOTÃO DE TEMA */
 #btn-tema {
     position: relative !important;
@@ -621,94 +551,6 @@ model-viewer::part(default-ar-button) {
     width: 22px !important;
     /* Garante o tamanho padrão do ícone */
     height: 22px !important;
-}
-
-/* ========== CATEGORIAS (LARGURA TOTAL + CINZA NO DARK) ========== */
-.menu-categorias {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 4px 20px 14px;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-}
-
-.menu-categorias::-webkit-scrollbar {
-    display: none;
-}
-
-.categoria-item {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background-color: var(--cor-fundo-caixas);
-    color: var(--cor-texto-secundario);
-    border: 1.5px solid var(--cor-bordas);
-    padding: 8px 15px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(44, 26, 17, 0.04);
-    transition:
-        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.25s ease;
-}
-
-.categoria-item:hover:not(.ativo) {
-    background-color: #fff3ec;
-    color: var(--cor-texto-principal);
-    border-color: rgba(255, 87, 34, 0.35);
-    transform: translateY(-1px);
-}
-
-.categoria-item:active {
-    transform: scale(0.96);
-}
-
-.categoria-item.ativo {
-    background: linear-gradient(135deg, #ff6b35 0%, #e64a19 100%);
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.32);
-}
-
-/* Topo e pílulas em cinza no modo escuro */
-body.dark .topo-fixo {
-    background-color: rgba(34, 34, 40, 0.92);
-    border-bottom-color: #3d3d47;
-}
-
-body.dark .categoria-item {
-    background-color: #2f2f37;
-    color: #e4e4ea;
-    border-color: #454550;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-
-body.dark .categoria-item:hover:not(.ativo) {
-    background-color: #3b3b45;
-    color: #ffffff;
-    border-color: rgba(255, 138, 92, 0.45);
-}
-
-body.dark .categoria-item.ativo {
-    background: linear-gradient(135deg, #ff7a45 0%, #e64a19 100%);
-    color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 6px 18px rgba(255, 122, 69, 0.32);
 }
 
 /* =========================================================================

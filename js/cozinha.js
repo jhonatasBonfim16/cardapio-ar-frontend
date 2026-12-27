@@ -74,13 +74,14 @@ function atualizarVisualBotaoSom() {
 
     btn.setAttribute('aria-pressed', String(somLigado));
 }
-const SOM_CONFIG = {
-    volume: 0.32,        // pico final do ganho (0.05 a 0.6)
+const SOM_CONFIG_COZINHA_ALTA = {
+    volume: 0.30,
     cooldownMs: 900,
-    corteFiltroHz: 3200, // tira o "chiado" metálico excessivo
+    corteFiltroHz: 3600,
     notas: [
-        { freq: 783.99, atraso: 0.0,  duracao: 0.28, brilho: 0.30 }, // G5
-        { freq: 1174.66, atraso: 0.13, duracao: 0.46, brilho: 0.22 }  // D6 (chime de chegada)
+        { freq: 880.0, atraso: 0.0, duracao: 0.14, brilho: 0.30 }, // A5
+        { freq: 1319, atraso: 0.13, duracao: 0.28, brilho: 0.25 }, // E6
+        { freq: 880.0, atraso: 0.30, duracao: 0.18, brilho: 0.20 }  // A5
     ]
 };
 
@@ -159,7 +160,7 @@ function apitar({ forcar = false } = {}) {
     if (audio.state === 'suspended') {
         audio.resume()
             .then(() => agendarNotas(audio, audio.currentTime + 0.02))
-            .catch(() => {});
+            .catch(() => { });
         return;
     }
 
@@ -177,7 +178,7 @@ async function ligarSom() {
     if (audio && audio.state === 'suspended') {
         try {
             await audio.resume();
-        } catch {}
+        } catch { }
     }
 
     apitar({ forcar: true });

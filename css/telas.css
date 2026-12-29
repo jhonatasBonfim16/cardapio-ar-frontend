@@ -695,7 +695,35 @@ tbody tr:hover {
     text-decoration: underline;
 }
 
-/* Responsivo */
+/* =========================================================
+   IMPRESSÃO DE QR CODES (admin.html)
+   ========================================================= */
+#impressao {
+    display: none;
+}
+
+.folha-qr {
+    text-align: center;
+    padding-top: 3rem;
+}
+
+@media print {
+    body > *:not(#impressao) {
+        display: none !important;
+    }
+
+    #impressao {
+        display: block;
+    }
+
+    .folha-qr {
+        page-break-after: always;
+    }
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
 @media (max-width: 820px) {
     .auth-grade {
         grid-template-columns: 1fr;

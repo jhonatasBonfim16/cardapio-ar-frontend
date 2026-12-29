@@ -19,7 +19,7 @@ const ACOES = {
     aguardando_pagamento: [['pago', 'Marcar como pago'], ['cancelado', 'Cancelar']],
 };
 const MOTIVOS = [['suspeito', 'Suspeito (ninguém na mesa)'], ['cliente_desistiu', 'Cliente desistiu'],
-    ['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
+['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
 const reais = (v) => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
 // monta elementos sem innerHTML: texto vindo da API nunca é lido como HTML
@@ -129,6 +129,12 @@ function apitar() {
 
 // ---------- fila ----------
 function abrirPainel() {
+    if (sessao.papel === 'cozinha') {
+        localStorage.setItem(CHAVE, JSON.stringify(sessao));
+        location.replace('/paginas/cozinha.html');
+        return;
+    }
+
     $('tela-login').hidden = true; $('tela-painel').hidden = false; $('acoes-topo').hidden = false;
     $('funcao').textContent = FUNCAO[sessao.papel] || 'Equipe';
     $('anotar').hidden = !['garcom', 'admin', 'dono'].includes(sessao.papel);
@@ -283,7 +289,7 @@ function cartaoChamado(c) {
 // e vai direto para a cozinha (a API faz isso para quem é garçom).
 let catalogo = [];
 const sacola = new Map();
-const semAcento = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const paraNumero = (preco) => parseFloat(String(preco).replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
 
 async function carregarPratos() {

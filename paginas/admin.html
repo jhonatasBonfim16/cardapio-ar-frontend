@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Administração — Cardápio AR</title>
     <link rel="stylesheet" href="/css/plataforma.css">
+    <link rel="stylesheet" href="/css/painel.css">
     <link rel="stylesheet" href="/css/telas.css">
     <script src="/js/config.js"></script>
     <script src="/js/guarda.js" data-papeis="admin"></script>
@@ -17,93 +18,86 @@
             <details class="menu">
                 <summary aria-label="Menu">☰</summary>
                 <nav><a href="/paginas/admin.html">Administração</a><a href="/paginas/painel.html">Painel da
-                        equipe</a><a href="/paginas/cardapio.html">Ver o cardápio</a><a
-                        href="/paginas/entrar.html?sair=1">Sair</a></nav>
+                        equipe</a><a href="/paginas/cozinha.html">Cozinha</a><a href="/paginas/cardapio.html">Ver o
+                        cardápio</a><a href="/paginas/entrar.html?sair=1">Sair</a></nav>
             </details>
         </div>
     </header>
     <main class="container secao">
         <h1>Administração</h1>
+        <p id="aviso" class="erro" role="alert"></p>
         <div class="abas">
             <input type="radio" name="aba" id="a1" checked><label for="a1">Mesas e QR</label>
-            <input type="radio" name="aba" id="a2"><label for="a2">Pedidos suspeitos</label>
-            <input type="radio" name="aba" id="a3"><label for="a3">Bloqueios</label>
+            <input type="radio" name="aba" id="a2"><label for="a2">Bloqueios</label>
 
             <section class="p p1 cartao">
                 <h2>Mesas e QR codes</h2>
+                <form id="form-mesas" class="opcoes">
+                    <div class="campo"><label for="qtd">Quantidade de mesas</label><input id="qtd" type="number" min="1"
+                            max="200" value="10" required></div><button class="btn btn-primario" type="submit">Criar
+                        mesas</button>
+                </form>
+                <p class="nota">Cria as mesas que faltam até esse número. As que já existem não mudam.</p>
                 <table>
-                    <tr>
-                        <th>Mesa</th>
-                        <th>Situação</th>
-                        <th></th>
-                    </tr>
-                    <tr>
-                        <td>7</td>
-                        <td>ativa</td>
-                        <td><button class="btn btn-contorno" type="button">Gerar novo QR</button></td>
-                    </tr>
-                    <tr>
-                        <td>8</td>
-                        <td>ativa</td>
-                        <td><button class="btn btn-contorno" type="button">Gerar novo QR</button></td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Mesa</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="mesas"></tbody>
                 </table>
-                <button class="btn btn-primario" type="button">Imprimir todos os QR</button> <button
-                    class="btn btn-contorno" type="button">Adicionar mesa</button>
-                <p class="nota">Trocar o QR de uma mesa invalida o código antigo na hora.</p>
+                <button class="btn btn-primario" id="btn-imprimir" type="button">Imprimir todos os QR</button>
+                <div id="qr-visto"></div>
             </section>
 
             <section class="p p2 cartao">
-                <h2>Pedidos cancelados como suspeitos</h2>
+                <h2>Pedidos suspeitos (últimos 7 dias)</h2>
                 <table>
-                    <tr>
-                        <th>Aparelho</th>
-                        <th>IP</th>
-                        <th>Cancelamentos</th>
-                        <th></th>
-                    </tr>
-                    <tr>
-                        <td>a1b2…c9</td>
-                        <td>203.0.113.5</td>
-                        <td>3</td>
-                        <td><button class="btn btn-primario" type="button">Bloquear aparelho</button> <button
-                                class="btn btn-contorno" type="button">Bloquear IP</button></td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Aparelho</th>
+                            <th>IP</th>
+                            <th>Cancelamentos</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="suspeitos"></tbody>
                 </table>
-                <p class="nota">O garçom só cancela. Quem decide o bloqueio é o administrador.</p>
-            </section>
-
-            <section class="p p3 cartao">
+                <p class="nota">O garçom e a cozinha só cancelam. Quem decide o bloqueio é o administrador.</p>
                 <h2>Bloqueios ativos</h2>
                 <table>
-                    <tr>
-                        <th>Tipo</th>
-                        <th>Valor</th>
-                        <th>Motivo</th>
-                        <th>Expira</th>
-                        <th></th>
-                    </tr>
-                    <tr>
-                        <td>aparelho</td>
-                        <td>a1b2…c9</td>
-                        <td>pedidos falsos</td>
-                        <td>nunca</td>
-                        <td><button class="btn btn-contorno" type="button">Remover</button></td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Motivo</th>
+                            <th>Expira</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="bloqueios"></tbody>
                 </table>
                 <h3>Novo bloqueio</h3>
-                <div class="campo"><label for="bt">Tipo</label><select id="bt">
-                        <option>Conta</option>
-                        <option>Telefone</option>
-                        <option>IP</option>
-                        <option>Aparelho</option>
-                    </select></div>
-                <div class="campo"><label for="bv">Valor</label><input id="bv"></div>
-                <div class="campo"><label for="bm">Motivo</label><input id="bm"></div>
-                <button class="btn btn-primario" type="button">Bloquear</button>
+                <form id="form-bloqueio">
+                    <div class="campo"><label for="bt">Tipo</label><select id="bt">
+                            <option value="conta">Conta (número)</option>
+                            <option value="telefone">Telefone</option>
+                            <option value="ip">IP</option>
+                            <option value="dispositivo">Aparelho</option>
+                        </select></div>
+                    <div class="campo"><label for="bv">Valor</label><input id="bv" required maxlength="64"></div>
+                    <div class="campo"><label for="bm">Motivo</label><input id="bm" maxlength="200"></div>
+                    <div class="campo"><label for="bh">Prazo em horas (vazio = permanente)</label><input id="bh"
+                            type="number" min="1" max="8760"></div>
+                    <button class="btn btn-primario" type="submit">Bloquear</button>
+                </form>
             </section>
         </div>
     </main>
+    <div id="impressao"></div>
+    <script src="/js/avisos.js"></script>
+    <script src="/js/admin.js"></script>
 </body>
 
 </html>

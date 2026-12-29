@@ -19,8 +19,8 @@
     }
 
     function limparEVoltar() {
-        try { sessionStorage.removeItem(CHAVE); } catch (e) {}
-        try { localStorage.removeItem(CHAVE); } catch (e) {}
+        try { sessionStorage.removeItem(CHAVE); } catch (e) { }
+        try { localStorage.removeItem(CHAVE); } catch (e) { }
         location.replace('/paginas/entrar.html');
     }
 
@@ -53,6 +53,7 @@
             document.documentElement.hidden = false;
         } catch (e) {
             // Falha de rede/CORS não deve apagar o token silenciosamente
+            document.body.innerHTML = '<p style="padding:2rem;text-align:center;">Erro de conexão ao verificar permissões. <button onclick="location.reload()">Tentar novamente</button></p>';
             document.documentElement.hidden = false;
         }
     }

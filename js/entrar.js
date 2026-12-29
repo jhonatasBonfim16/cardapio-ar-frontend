@@ -3,6 +3,7 @@
 // "Sair" dos menus leva para cá com ?sair=1: apaga a sessão da equipe e o login do cliente
 if (new URLSearchParams(location.search).get('sair')) {
     sessionStorage.removeItem('painel_sessao');
+    localStorage.removeItem('painel_sessao');
     document.cookie = 'token_cardapio=; path=/; max-age=0; SameSite=Lax; Secure';
 }
 const DESTINO = {
@@ -31,11 +32,11 @@ document.getElementById('form').addEventListener('submit', async (e) => {
         if (dados.usuario.papel === 'cliente') {
             document.cookie = `token_cardapio=${dados.token}; path=/; SameSite=Lax; Secure`;
         } else {
-            sessionStorage.setItem('painel_sessao', JSON.stringify({ token: dados.token, papel: dados.usuario.papel, nome: dados.usuario.nome }));
+            // a tela da cozinha precisa voltar sozinha se a página for fechada: sessão guardada no aparelho
+            (dados.usuario.papel === 'cozinha' ? localStorage : sessionStorage).setItem('painel_sessao', JSON.stringify({ token: dados.token, papel: dados.usuario.papel, nome: dados.usuario.nome }));
         }
         location.href = DESTINO[dados.usuario.papel] || '/';
     } catch (err) {
-        console.log(err)
         erro.textContent = 'Erro de conexão com o servidor.';
     }
 });

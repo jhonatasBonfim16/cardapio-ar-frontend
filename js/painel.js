@@ -19,7 +19,7 @@ const ACOES = {
     aguardando_pagamento: [['pago', 'Marcar como pago'], ['cancelado', 'Cancelar']],
 };
 const MOTIVOS = [['suspeito', 'Suspeito (ninguém na mesa)'], ['cliente_desistiu', 'Cliente desistiu'],
-['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
+    ['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
 const reais = (v) => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
 // monta elementos sem innerHTML: texto vindo da API nunca é lido como HTML
@@ -57,6 +57,7 @@ $('form-login').addEventListener('submit', async (e) => {
 
 function sair() {
     sessionStorage.removeItem(CHAVE);
+    localStorage.removeItem(CHAVE);
     sessao = null; conhecidos = null;
     clearInterval(timer);
     $('tela-login').hidden = false; $('tela-painel').hidden = true; $('acoes-topo').hidden = true;
@@ -64,7 +65,6 @@ function sair() {
 }
 $('btn-sair').addEventListener('click', sair);
 
-// ---------- som (o navegador só libera depois de um toque) ----------
 // ---------- som (o navegador só libera depois de um toque) ----------
 function atualizarVisualBotaoSom() {
     const btn = $('btn-som');
@@ -93,8 +93,6 @@ $('btn-som').addEventListener('click', () => {
     atualizarVisualBotaoSom();
     if (somLigado) apitar();
 });
-
-
 
 function apitar() {
     if (!somLigado || !audio) return;
@@ -129,12 +127,13 @@ function apitar() {
     });
 }
 
-
 // ---------- fila ----------
 function abrirPainel() {
     $('tela-login').hidden = true; $('tela-painel').hidden = false; $('acoes-topo').hidden = false;
     $('funcao').textContent = FUNCAO[sessao.papel] || 'Equipe';
-    $('anotar').hidden = !['garcom', 'admin', 'dono', 'cozinha'].includes(sessao.papel);
+    $('anotar').hidden = !['garcom', 'admin', 'dono'].includes(sessao.papel);
+    $('chamados').hidden = $('anotar').hidden;
+    $('contas').hidden = !['caixa', 'admin', 'dono'].includes(sessao.papel);
     if (!$('anotar').hidden) carregarPratos();
     carregar();
     clearInterval(timer);
@@ -142,6 +141,8 @@ function abrirPainel() {
 }
 
 async function carregar() {
+    carregarChamados();
+    carregarContas();
     const r = await api('GET', '/api/painel/pedidos');
     if (r.status === 401) { sair(); return; }
     if (!r.ok) { $('aviso').textContent = r.dados.message || 'Não foi possível atualizar a fila.'; return; }
@@ -199,12 +200,90 @@ async function mudar(id, status) {
     carregar();
 }
 
+// ---------- caixa: contas das mesas ----------
+async function carregarContas() {
+    if ($('contas').hidden) return;
+    const r = await api('GET', '/api/painel/contas');
+    if (!r.ok) return;
+    $('lista-contas').replaceChildren(...r.dados.map(cartaoConta));
+    if (r.dados.length === 0) $('lista-contas').append(el('p', { className: 'sub', textContent: 'Nenhuma conta aberta.' }));
+}
+
+// Botão em dois toques: o primeiro pede confirmação, o segundo executa
+function botaoConta(id, motivo, rotulo, classe, desligado = false) {
+    const b = el('button', { className: classe, type: 'button', textContent: rotulo, disabled: desligado });
+    let armado = false;
+    b.onclick = async () => {
+        if (!armado) { armado = true; b.textContent = 'Confirmar?'; setTimeout(() => { armado = false; b.textContent = rotulo; }, 3000); return; }
+        const r = await api('POST', `/api/painel/contas/${id}/encerrar`, { motivo });
+        $('aviso').textContent = r.ok ? '' : (r.dados.message || 'Não foi possível encerrar a conta.');
+        carregarContas();
+        carregar();
+    };
+    return b;
+}
+
+function cartaoConta(c) {
+    const minutos = Math.max(0, Math.round((Date.now() - new Date(c.abertaEm)) / 60000));
+    const situacao = { pago: 'pago', aguardando_pagamento: 'pronto' };
+    const caixa = el('article', { className: 'cartao' },
+        el('h3', { textContent: `Mesa ${c.mesa}` }), el('small', { textContent: `aberta há ${minutos} min` }),
+        el('ul', {}, ...c.pedidos.map(p => el('li', { textContent: `#${p.numero} · ${reais(p.total)} · ${situacao[p.status] || 'em preparo'}` }))),
+        el('strong', { textContent: `Total: ${reais(c.total)}` }));
+    if (c.emPreparo > 0) caixa.append(el('p', { className: 'erro', textContent: `${c.emPreparo} pedido(s) ainda em preparo` }));
+    caixa.append(el('div', { className: 'botoes' },
+        botaoConta(c.id, 'paga', 'Receber tudo', 'btn btn-primario', c.emPreparo > 0),
+        botaoConta(c.id, 'nao_pagou', 'Não pagou', 'btn btn-contorno'),
+        botaoConta(c.id, 'cortesia', 'Cortesia', 'btn btn-contorno')));
+    return caixa;
+}
+
+// ---------- garçom: fila de chamados das mesas ----------
+// Quem assume um chamado o trava para os outros garçons (a API garante).
+let chamadosConhecidos = null;
+async function carregarChamados() {
+    if ($('chamados').hidden) return;
+    const r = await api('GET', '/api/painel/chamados');
+    if (!r.ok) return;
+    const ids = r.dados.map(c => c.id);
+    if (chamadosConhecidos && ids.some(id => !chamadosConhecidos.includes(id))) apitar(); // chamado novo
+    chamadosConhecidos = ids;
+    $('lista-chamados').replaceChildren(...r.dados.map(cartaoChamado));
+    if (r.dados.length === 0) $('lista-chamados').append(el('p', { className: 'sub', textContent: 'Nenhum chamado.' }));
+}
+
+function botaoChamado(id, acao, rotulo, classe) {
+    return el('button', {
+        className: classe, type: 'button', textContent: rotulo, onclick: async () => {
+            const r = await api('PATCH', `/api/painel/chamados/${id}`, { acao });
+            $('aviso').textContent = r.ok ? '' : (r.dados.message || 'Não foi possível.');
+            carregarChamados();
+        }
+    });
+}
+
+function cartaoChamado(c) {
+    const minutos = Math.max(0, Math.round((Date.now() - new Date(c.criadoEm)) / 60000));
+    const caixa = el('article', { className: 'cartao' }, el('h3', { textContent: `Mesa ${c.mesa}` }), el('small', { textContent: `chamando há ${minutos} min` }));
+    const botoes = el('div', { className: 'botoes' });
+    if (c.status === 'aberto') {
+        botoes.append(botaoChamado(c.id, 'assumir', 'Assumir', 'btn btn-primario'), botaoChamado(c.id, 'descartar', 'Descartar', 'btn btn-contorno'));
+    } else if (c.meu || ['admin', 'dono'].includes(sessao.papel)) {
+        caixa.append(el('p', { textContent: c.meu ? 'Você está atendendo' : `Atendendo: ${c.assumidoPorNome}` }));
+        botoes.append(botaoChamado(c.id, 'concluir', 'Concluir', 'btn btn-primario'), botaoChamado(c.id, 'descartar', 'Descartar', 'btn btn-contorno'));
+    } else {
+        caixa.append(el('p', { textContent: `Atendendo: ${c.assumidoPorNome}` }));
+    }
+    caixa.append(botoes);
+    return caixa;
+}
+
 // ---------- garçom: anotar pedido para uma mesa ----------
 // A "sacola" do garçom: id do prato -> quantidade. Ao enviar, o pedido já nasce confirmado
 // e vai direto para a cozinha (a API faz isso para quem é garçom).
 let catalogo = [];
 const sacola = new Map();
-const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const semAcento = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const paraNumero = (preco) => parseFloat(String(preco).replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
 
 async function carregarPratos() {

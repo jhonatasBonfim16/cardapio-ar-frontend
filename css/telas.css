@@ -72,13 +72,13 @@
 }
 
 /* --- Navegação por abas (dono e admin) --- */
-.abas > input[type="radio"] {
+.abas>input[type="radio"] {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
-.abas > label {
+.abas>label {
     display: inline-block;
     padding: .75rem 1.15rem;
     cursor: pointer;
@@ -90,35 +90,35 @@
     transition: color .18s ease, border-color .18s ease;
 }
 
-.abas > label:hover {
+.abas>label:hover {
     color: var(--cor-texto);
 }
 
-.abas > .p {
+.abas>.p {
     display: none;
     margin-top: 1.5rem;
     border-top: 1px solid var(--cor-borda);
     padding-top: 1.75rem;
 }
 
-#a1:checked ~ .p1,
-#a2:checked ~ .p2,
-#a3:checked ~ .p3,
-#a4:checked ~ .p4,
-#a5:checked ~ .p5 {
+#a1:checked~.p1,
+#a2:checked~.p2,
+#a3:checked~.p3,
+#a4:checked~.p4,
+#a5:checked~.p5 {
     display: block;
 }
 
-#a1:checked ~ label[for="a1"],
-#a2:checked ~ label[for="a2"],
-#a3:checked ~ label[for="a3"],
-#a4:checked ~ label[for="a4"],
-#a5:checked ~ label[for="a5"] {
+#a1:checked~label[for="a1"],
+#a2:checked~label[for="a2"],
+#a3:checked~label[for="a3"],
+#a4:checked~label[for="a4"],
+#a5:checked~label[for="a5"] {
     border-bottom-color: var(--cor-primaria);
     color: var(--cor-primaria);
 }
 
-.abas > input:focus-visible + label {
+.abas>input:focus-visible+label {
     outline: 2px solid var(--cor-primaria);
     outline-offset: 2px;
     border-radius: 8px;
@@ -708,7 +708,7 @@ tbody tr:hover {
 }
 
 @media print {
-    body > *:not(#impressao) {
+    body>*:not(#impressao) {
         display: none !important;
     }
 

@@ -5,13 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Entrar — Cardápio AR</title>
-    <meta name="description" content="Acesse o painel do seu restaurante no Cardápio AR: área do dono, administração, cozinha, garçom ou caixa.">
+    <meta name="description"
+        content="Acesse o painel do seu restaurante no Cardápio AR: área do dono, administração, cozinha, garçom ou caixa.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/plataforma.css">
     <link rel="stylesheet" href="/css/painel.css">
     <link rel="stylesheet" href="/css/telas.css">
+    <link rel="stylesheet" href="/css/entrar.css">
 </head>
 
 <body>
@@ -19,8 +22,8 @@
         <div class="container">
             <a class="marca" href="/">Cardápio <span>AR</span></a>
             <nav class="nav-acoes">
-                <a class="link-nav" href="/paginas/planos.html">Planos</a>
-                <a class="btn btn-primario btn-sm" href="/paginas/criar-conta.html">Criar conta</a>
+                <a class="link-nav" href="/paginas/planos">Planos</a>
+                <a class="btn btn-primario btn-sm" href="/paginas/criar-conta">Criar conta</a>
             </nav>
         </div>
     </header>
@@ -31,19 +34,29 @@
             <aside class="auth-lateral">
                 <span class="tag-editorial">Acesso único da plataforma</span>
                 <h1>Bem-vindo de volta ao <span>Cardápio AR</span></h1>
-                <p class="auth-desc">Entre com seu e-mail e senha cadastrados. O sistema identifica automaticamente a sua função e abre a tela certa.</p>
+                <p class="auth-desc">Entre com seu e-mail e senha cadastrados. O sistema identifica automaticamente a
+                    sua função e abre a tela certa.</p>
 
                 <ul class="auth-lista">
                     <li>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
                         <span><strong>Dono e Admin:</strong> gestão do cardápio, QR codes e equipe</span>
                     </li>
                     <li>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
                         <span><strong>Cozinha e Garçom:</strong> fila de pedidos em tempo real</span>
                     </li>
                     <li>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
                         <span><strong>Caixa:</strong> fechamento rápido da conta por mesa</span>
                     </li>
                 </ul>
@@ -59,19 +72,33 @@
                 <form id="form">
                     <div class="campo">
                         <label for="email">E-mail</label>
-                        <input id="email" type="email" autocomplete="username" placeholder="voce@restaurante.com" required>
+                        <input id="email" type="email" autocomplete="username" placeholder="voce@restaurante.com"
+                            required>
                     </div>
 
                     <div class="campo">
                         <label for="senha">Senha</label>
-                        <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                        <div class="campo-senha">
+                            <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••"
+                                required>
+                            <button type="button" id="btn-olho" class="btn-olho" aria-label="Mostrar senha">
+                                <svg id="icone-olho" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
+
 
                     <p id="erro" class="erro" role="alert"></p>
 
                     <button class="btn btn-primario btn-bloco" type="submit">Entrar →</button>
 
-                    <p class="auth-rodape">Ainda não tem restaurante cadastrado? <a href="/paginas/criar-conta.html">Criar conta grátis</a></p>
+                    <p class="auth-rodape">Ainda não tem restaurante cadastrado? <a href="/paginas/criar-conta">Criar
+                            conta grátis</a></p>
                 </form>
             </section>
         </div>

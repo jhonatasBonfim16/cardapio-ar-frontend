@@ -1,0 +1,28 @@
+.campo-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding-right: 42px;
+}
+
+.btn-olho {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-olho:hover {
+    color: #f97316;
+}

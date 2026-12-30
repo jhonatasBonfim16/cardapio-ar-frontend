@@ -67,6 +67,38 @@
     width: 100%;
 }
 
+.campo-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding-right: 42px;
+}
+
+.btn-olho {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--cor-texto-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .18s ease;
+}
+
+.btn-olho:hover {
+    color: var(--cor-primaria);
+}
+
+
+
 .erro {
     color: #c62828;
     font-weight: 600;

@@ -14,7 +14,7 @@
         <div class="container">
             <span class="marca">Cardápio <span>AR</span> · <span id="funcao">Equipe</span></span>
             <div id="acoes-topo" hidden>
-                <a class="btn btn-contorno" href="/paginas/cardapio.html">Ver o cardápio</a>
+                <!--<a class="btn btn-contorno" href="/paginas/cardapio">Ver o cardápio</a>-->
                 <button class="btn btn-contorno" id="btn-som" type="button">Ativar som</button>
                 <button class="btn btn-contorno" id="btn-sair" type="button">Sair</button>
             </div>
@@ -25,13 +25,28 @@
         <section id="tela-login" class="cartao login">
             <h2>Entrar</h2>
             <form id="form-login">
-                <div class="campo"><label for="email">E-mail</label><input id="email" type="email"
-                        autocomplete="username" required></div>
-                <div class="campo"><label for="senha">Senha</label><input id="senha" type="password"
-                        autocomplete="current-password" required></div>
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input id="email" type="email" autocomplete="username" required>
+                </div>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <div class="campo-senha">
+                        <input id="senha" type="password" autocomplete="current-password" required>
+                        <button type="button" id="btn-olho" class="btn-olho" aria-label="Mostrar senha">
+                            <svg id="icone-olho" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
                 <p id="erro-login" class="erro" role="alert"></p>
                 <button class="btn btn-primario" type="submit">Entrar</button>
             </form>
+
+
         </section>
 
         <section id="tela-painel" hidden>

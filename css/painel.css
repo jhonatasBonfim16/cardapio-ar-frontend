@@ -451,3 +451,23 @@
         font-size: .84rem;
     }
 }
+
+
+/* Espaçamento entre seções de chamados, contas e pedidos */
+.bloco-secao {
+    margin-bottom: 2rem;
+}
+
+/* Padroniza os cartões de contas e chamados com os da fila */
+#lista-contas .cartao,
+#lista-chamados .cartao {
+    border-top: 4px solid var(--cor-primaria);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+#lista-chamados .cartao {
+    border-top-color: #f59e0b; /* Destaque âmbar para diferenciar chamados de pedidos */
+}

@@ -13,7 +13,10 @@
 <body>
     <header class="topo">
         <div class="container">
-            <span class="marca">Cardápio <span>AR</span> · <span id="funcao">Equipe</span></span>
+            <div class="marca-grupo">
+                <span class="marca">Cardápio <span>AR</span></span>
+                <span id="funcao" class="badge-funcao">Equipe</span>
+            </div>
             <div id="acoes-topo" hidden>
                 <!--<a class="btn btn-contorno" href="/paginas/cardapio">Ver o cardápio</a>-->
                 <button class="btn btn-contorno" id="btn-som" type="button">Ativar som</button>
@@ -22,9 +25,12 @@
         </div>
     </header>
 
-    <main class="container secao">
+    <main class="container secao painel-operacao">
         <section id="tela-login" class="cartao login">
-            <h2>Entrar</h2>
+            <div class="login-topo">
+                <h2>Entrar</h2>
+                <p class="sub">Acesso restrito à equipe do restaurante.</p>
+            </div>
             <form id="form-login">
                 <div class="campo">
                     <label for="email">E-mail</label>
@@ -44,45 +50,88 @@
                     </div>
                 </div>
                 <p id="erro-login" class="erro" role="alert"></p>
-                <button class="btn btn-primario" type="submit">Entrar</button>
+                <button class="btn btn-primario btn-bloco" type="submit">Entrar</button>
             </form>
-
-
         </section>
 
         <section id="tela-painel" hidden>
-            <details id="anotar" class="cartao" hidden>
-                <summary>Anotar pedido para uma mesa</summary>
-                <form id="form-anotar">
-                    <div class="campo"><label for="mesa">Número da mesa</label><input id="mesa" type="number" min="1"
-                            max="999" required></div>
-                    <div class="campo"><label for="busca">Buscar prato</label><input id="busca" type="search"
-                            placeholder="Digite o nome do prato" autocomplete="off"></div>
+            <details id="anotar" class="cartao card-anotar" hidden>
+                <summary class="anotar-cabecalho">
+                    <div class="anotar-titulo">
+                        <span class="icone-anotar" aria-hidden="true">+</span>
+                        <div>
+                            <strong>Anotar pedido para uma mesa</strong>
+                            <small>Lançar itens manualmente direto para a cozinha</small>
+                        </div>
+                    </div>
+                    <span class="seta-accordion" aria-hidden="true">▾</span>
+                </summary>
+
+                <form id="form-anotar" class="form-anotar-corpo">
+                    <div class="anotar-grid-topo">
+                        <div class="campo">
+                            <label for="mesa">Número da mesa</label>
+                            <input id="mesa" type="number" min="1" max="999" required>
+                        </div>
+                        <div class="campo">
+                            <label for="busca">Buscar prato</label>
+                            <input id="busca" type="search" placeholder="Digite o nome do prato" autocomplete="off">
+                        </div>
+                    </div>
+
                     <div id="pratos"></div>
-                    <h3>Pedido da mesa</h3>
-                    <ul id="resumo" class="resumo"></ul>
-                    <p id="total-anotar" class="sub">Nenhum item ainda.</p>
-                    <div class="campo"><label for="obs">Observação</label><input id="obs" maxlength="300"></div>
-                    <p id="erro-anotar" class="erro" role="alert"></p>
-                    <button class="btn btn-primario" type="submit">Enviar para a cozinha</button>
+
+                    <div class="resumo-box">
+                        <div class="resumo-header">
+                            <h3>Pedido da mesa</h3>
+                            <p id="total-anotar" class="total-destaque">Nenhum item ainda.</p>
+                        </div>
+                        <ul id="resumo" class="resumo"></ul>
+                        <div class="campo campo-obs">
+                            <label for="obs">Observação</label>
+                            <input id="obs" maxlength="300" placeholder="Ex.: sem cebola, ponto da carne...">
+                        </div>
+                        <p id="erro-anotar" class="erro" role="alert"></p>
+                        <button class="btn btn-primario btn-bloco" type="submit">Enviar para a cozinha</button>
+                    </div>
                 </form>
             </details>
-            <section id="contas" hidden>
-                <h2>Contas das mesas</h2>
-                <div id="lista-contas" class="grade"></div>
+
+            <section id="chamados" class="bloco-secao" hidden>
+                <div class="fila-barra">
+                    <div class="fila-titulo">
+                        <h2>Chamados das mesas</h2>
+                    </div>
+                </div>
+                <div id="lista-chamados" class="grade-comandas"></div>
             </section>
-            <section id="chamados" hidden>
-                <h2>Chamados das mesas</h2>
-                <div id="lista-chamados" class="grade"></div>
+
+            <section id="contas" class="bloco-secao" hidden>
+                <div class="fila-barra">
+                    <div class="fila-titulo">
+                        <h2>Contas das mesas</h2>
+                    </div>
+                </div>
+                <div id="lista-contas" class="grade-comandas"></div>
             </section>
-            <p id="aviso" class="erro" role="alert"></p>
-            <div id="fila" class="grade"></div>
+
+            <section aria-labelledby="titulo-fila">
+                <div class="fila-barra">
+                    <div class="fila-titulo">
+                        <span class="indicador-ao-vivo" aria-hidden="true"></span>
+                        <h2 id="titulo-fila">Pedidos ao vivo</h2>
+                    </div>
+                </div>
+                <p id="aviso" class="erro" role="alert"></p>
+                <div id="fila" class="grade-comandas"></div>
+            </section>
         </section>
     </main>
 
-    <dialog id="dlg-cancelar">
+    <dialog id="dlg-cancelar" class="modal-cancelar">
         <form method="dialog">
             <h3>Motivo do cancelamento</h3>
+            <p class="sub">Selecione o motivo para registrar no histórico.</p>
             <select id="motivo"></select>
             <div class="botoes">
                 <button class="btn btn-contorno" value="nao">Voltar</button>

@@ -1,97 +1,165 @@
-// guarda.js — só deixa a tela abrir para quem está logado com a função certa (modo estrito).
-(() => {
-    const scriptAtual = document.currentScript;
-    const permitidos = (scriptAtual?.dataset.papeis || '')
+// guarda.js — guarda de sessão baseado em cookie HttpOnly (sem token em storage).
+const API = window.API_PRODUCAO ?? '';
+const CABECALHOS = window.CABECALHOS_API ?? {};
+const TIMEOUT_MS = 8000;
+const SCRIPT_ATUAL = document.currentScript;
+
+function limparStorageLegado() {
+    for (const chave of ['painel_sessao', 'token', 'auth_token']) {
+        try { sessionStorage.removeItem(chave); } catch {}
+        try { localStorage.removeItem(chave); } catch {}
+    }
+}
+
+function cabecalhosLogout() {
+    const slug = String(window.RESTAURANTE_SLUG ?? CABECALHOS['X-Restaurante'] ?? '').trim();
+    return {
+        ...CABECALHOS,
+        ...(slug ? { 'X-Restaurante': slug } : {}),
+    };
+}
+
+function redirecionarLogin() {
+    limparStorageLegado();
+    const voltar = encodeURIComponent(location.pathname + location.search);
+    location.replace(`/paginas/entrar?voltar=${voltar}`);
+}
+
+function exibirAviso(titulo, texto, mostrarTentar = false) {
+    document.documentElement.style.visibility = 'visible';
+    const alvo = document.body ?? document.documentElement;
+    alvo.replaceChildren();
+
+    const caixa = document.createElement('main');
+    caixa.style.cssText = 'max-width:460px;margin:12vh auto;padding:2rem;text-align:center;font-family:system-ui,sans-serif';
+
+    const h1 = document.createElement('h1');
+    h1.textContent = titulo;
+    h1.style.marginBottom = '.5rem';
+
+    const p = document.createElement('p');
+    p.textContent = texto;
+    p.style.color = '#666';
+
+    caixa.append(h1, p);
+
+    if (mostrarTentar) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Tentar novamente';
+        btn.style.cssText = 'margin-top:1rem;padding:.65rem 1.2rem;cursor:pointer';
+        btn.addEventListener('click', () => location.reload());
+        caixa.append(btn);
+    }
+
+    alvo.append(caixa);
+}
+
+async function sairNoServidor() {
+    const controlador = new AbortController();
+    const timer = setTimeout(() => controlador.abort(), TIMEOUT_MS);
+    try {
+        await fetch(`${API}/api/usuario/logout`, {
+            method: 'POST',
+            credentials: 'include',
+            cache: 'no-store',
+            headers: cabecalhosLogout(),
+            signal: controlador.signal,
+        });
+    } catch {}
+    finally {
+        clearTimeout(timer);
+    }
+}
+
+function papelAutorizado(papel, permitidos, donoPassaTudo) {
+    if (!papel) return false;
+    if (permitidos.length === 0) return true;
+    if (donoPassaTudo && papel === 'dono') return true;
+    return permitidos.includes(papel);
+}
+
+window.sessaoPronta = (async () => {
+    limparStorageLegado();
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('sair') === '1') {
+        await sairNoServidor();
+        location.replace('/paginas/entrar');
+        return null;
+    }
+
+    const permitidos = (SCRIPT_ATUAL?.dataset.papeis ?? '')
         .split(',')
-        .map((p) => p.trim().toLowerCase())
+        .map((s) => s.trim().toLowerCase())
         .filter(Boolean);
+    const donoPassaTudo = SCRIPT_ATUAL?.dataset.donoLivre === 'true';
 
-    // Bloqueia a renderização desde o primeiro milissegundo
-    document.documentElement.hidden = true;
-    document.documentElement.style.visibility = 'hidden';
+    const controlador = new AbortController();
+    const timer = setTimeout(() => controlador.abort(), TIMEOUT_MS);
 
-    const CHAVE = 'painel_sessao';
-    const URL_LOGIN = '/paginas/entrar';
+    let resp;
+    try {
+        resp = await fetch(`${API}/api/eu`, {
+            method: 'GET',
+            credentials: 'include',
+            cache: 'no-store',
+            headers: { ...CABECALHOS },
+            signal: controlador.signal,
+        });
+    } catch {
+        exibirAviso(
+            'Servidor indisponível',
+            'Não foi possível verificar sua sessão agora. Tente novamente em instantes.',
+            true
+        );
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
 
-    function lerSessao() {
-        try {
-            return JSON.parse(sessionStorage.getItem(CHAVE) || localStorage.getItem(CHAVE) || 'null');
-        } catch (e) {
+    if (resp.status === 401) {
+        redirecionarLogin();
+        return null;
+    }
+
+    let dados = null;
+    try {
+        dados = await resp.json();
+    } catch {
+        if (resp.ok) {
+            exibirAviso('Resposta inválida', 'Falha ao ler os dados da sessão.', true);
             return null;
         }
     }
 
-    function bloquearESair(limparSessao = true) {
-        if (limparSessao) {
-            try { sessionStorage.removeItem(CHAVE); } catch (e) { }
-            try { localStorage.removeItem(CHAVE); } catch (e) { }
-        }
-        // Garante que o conteúdo da página nunca fique acessível mesmo se o redirect atrasar
-        if (document.body) document.body.replaceChildren();
-        location.replace(URL_LOGIN);
+    if (resp.status === 403) {
+        exibirAviso(
+            'Acesso negado',
+            dados?.message || 'Sua conta está bloqueada ou sem permissão para esta área.',
+            false
+        );
+        return null;
     }
 
-    function bloquearPorIndisponibilidade() {
-        // Não apaga o token (falha temporária do servidor/rede), mas destrói o HTML da página protegida
-        const exibirAviso = () => {
-            const p = document.createElement('p');
-            p.style.cssText = 'padding:2rem;text-align:center;font-family:sans-serif;';
-            p.textContent = 'Servidor indisponível no momento. Não foi possível validar seu acesso. ';
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = 'Tentar novamente';
-            btn.onclick = () => location.reload();
-
-            p.append(btn);
-            document.body.replaceChildren(p);
-            document.documentElement.hidden = false;
-            document.documentElement.style.visibility = '';
-        };
-
-        if (document.body) exibirAviso();
-        else document.addEventListener('DOMContentLoaded', exibirAviso, { once: true });
+    if (!resp.ok) {
+        exibirAviso(
+            'Falha na sessão',
+            dados?.message || 'Não foi possível validar sua sessão.',
+            true
+        );
+        return null;
     }
 
-    async function conferir() {
-        const sessao = lerSessao();
-        if (!sessao || !sessao.token) return bloquearESair(true);
+    const usuario = dados?.usuario ?? dados;
+    const papel = typeof usuario?.papel === 'string' ? usuario.papel.trim().toLowerCase() : '';
 
-        try {
-            const r = await fetch(`${API_PRODUCAO}/api/eu`, {
-                headers: {
-                    Authorization: `Bearer ${sessao.token}`,
-                    ...CABECALHOS_API,
-                },
-            });
-
-            // Token inválido, expirado ou sem permissão: limpa e expulsa
-            if (r.status === 401 || r.status === 403) return bloquearESair(true);
-
-            // Qualquer outro erro do servidor (500, 502, 503, 404): nunca abre a página
-            if (!r.ok) return bloquearPorIndisponibilidade();
-
-            const dados = await r.json().catch(() => null);
-            const papel = String(dados?.usuario?.papel || '').trim().toLowerCase();
-
-            // Só entra se houver papel válido e autorizado
-            if (!papel || (papel !== 'dono' && !permitidos.includes(papel))) {
-                return bloquearESair(false);
-            }
-
-            // Acesso confirmado: libera a página
-            document.documentElement.hidden = false;
-            document.documentElement.style.visibility = '';
-        } catch (e) {
-            // Queda de rede ou timeout: nunca abre a página
-            bloquearPorIndisponibilidade();
-        }
+    if (!papelAutorizado(papel, permitidos, donoPassaTudo)) {
+        exibirAviso('Sem permissão', 'Seu perfil não tem acesso a esta área.', false);
+        return null;
     }
 
-    conferir();
-
-    // Evita mostrar página em cache ao apertar "Voltar" no navegador após sair
-    window.addEventListener('pageshow', (e) => {
-        if (e.persisted) location.reload();
-    });
+    document.documentElement.style.visibility = 'visible';
+    window.dispatchEvent(new CustomEvent('guarda:ok', { detail: usuario }));
+    return usuario;
 })();

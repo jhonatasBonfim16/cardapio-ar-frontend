@@ -15,18 +15,25 @@
 
 <body>
     <header class="topo">
-        <div class="container"><a class="marca" href="/">Cardápio <span>AR</span></a>
+        <div class="container">
+            <a class="marca" href="/">Cardápio <span>AR</span></a>
             <details class="menu">
                 <summary aria-label="Menu">☰</summary>
-                <nav><a href="/paginas/dono">Área do dono</a><a href="/paginas/admin">Administração</a><a
-                        href="/paginas/painel">Painel da equipe</a><a href="/paginas/cozinha">Cozinha</a><a
-                        href="/paginas/cardapio">Ver o cardápio</a><a href="/paginas/entrar.html?sair=1">Sair</a>
+                <nav>
+                    <a href="/paginas/dono">Área do dono</a>
+                    <a href="/paginas/admin">Administração</a>
+                    <a href="/paginas/painel">Painel da equipe</a>
+                    <a href="/paginas/cozinha">Cozinha</a>
+                    <a href="/paginas/cardapio">Ver o cardápio</a>
+                    <a href="/paginas/entrar?sair=1">Sair</a>
                 </nav>
             </details>
         </div>
     </header>
-    <p class="aviso-mock">Só a aba <strong>Equipe</strong> já funciona. Restaurante, Visual, Pratos e Plano ainda são
-        demonstração.</p>
+
+    <p class="aviso-mock">As abas <strong>Pratos</strong> e <strong>Equipe</strong> já funcionam. Restaurante, Visual e
+        Plano ainda são demonstração.</p>
+
     <main class="container secao">
         <h1>Meu restaurante</h1>
         <div class="abas">
@@ -65,9 +72,11 @@
                     </div>
                 </div>
                 <h3>Modelo dos cards</h3>
-                <div class="opcoes"><label><input type="radio" name="m" checked> Padrão</label><label><input
-                            type="radio" name="m"> Lista</label><label><input type="radio" name="m"> Fotos
-                        grandes</label></div>
+                <div class="opcoes">
+                    <label><input type="radio" name="m" checked> Padrão</label>
+                    <label><input type="radio" name="m"> Lista</label>
+                    <label><input type="radio" name="m"> Fotos grandes</label>
+                </div>
                 <p class="nota"><span class="etiqueta">Plano completo</span> Layout e CSS personalizados (enviados para
                     revisão antes de valer).</p>
                 <div class="previa"><strong>Pré-visualização</strong>
@@ -79,11 +88,47 @@
 
             <section class="p p3 cartao">
                 <h2>Pratos</h2>
+                <p id="uso-plano" class="nota"></p>
                 <table>
-
+                    <thead>
+                        <tr>
+                            <th>Prato</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>3D</th>
+                            <th>Ativo</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pratos"></tbody>
                 </table>
-                <p class="nota">Foto, modelo 3D e USDZ são enviados com cache de 1 ano. 3D e AR são do plano completo.
-                </p><button class="btn btn-primario" type="button">Novo prato</button>
+                <h3 id="titulo-prato">Novo prato</h3>
+                <form id="form-prato">
+                    <div class="campo"><label for="pn">Nome</label><input id="pn" required maxlength="80"></div>
+                    <div class="campo"><label for="pp">Preço (R$)</label><input id="pp" inputmode="decimal"
+                            placeholder="49,90" required></div>
+                    <div class="campo"><label for="pc">Categoria</label><input id="pc" required maxlength="30"
+                            placeholder="pizzas"></div>
+                    <div class="campo"><label for="pd">Descrição</label><input id="pd" maxlength="400"></div>
+                    <div class="campo"><label for="pf">Foto (JPEG, PNG ou WebP, até 3 MB)</label><input id="pf"
+                            type="file" accept="image/jpeg,image/png,image/webp"><span class="nota">Ela vira WebP de até
+                            1200 px, sem dados de localização.</span></div>
+                    <div id="area-3d" class="cartao">
+                        <h4>Modelo 3D <span class="etiqueta">Plano completo</span></h4>
+                        <p class="nota">Envie um arquivo <strong>GLB</strong> (um só arquivo, com o modelo e as texturas
+                            dentro) de até 10 MB. Para carregar rápido no celular, use texturas de 1024 px e menos de 50
+                            mil triângulos. O <strong>USDZ</strong> é opcional e serve para o AR no iPhone (até 15 MB):
+                            sem ele, o iPhone converte o GLB sozinho. Cada arquivo é verificado antes de ser aceito, e o
+                            que não for um modelo de verdade é recusado.</p>
+                        <div class="campo"><label for="pg">Modelo GLB</label><input id="pg" type="file" accept=".glb">
+                        </div>
+                        <div class="campo"><label for="pu">Modelo USDZ (iPhone)</label><input id="pu" type="file"
+                                accept=".usdz"></div>
+                    </div>
+                    <p id="erro-prato" class="erro" role="alert"></p>
+                    <button class="btn btn-primario" type="submit" id="salvar-prato">Salvar prato</button>
+                    <button class="btn btn-contorno" type="button" id="cancelar-prato" hidden>Cancelar edição</button>
+                </form>
             </section>
 
             <section class="p p4 cartao">
@@ -110,8 +155,8 @@
                             <option value="caixa">Caixa</option>
                             <option value="admin">Administrador</option>
                         </select></div>
-                    <p id="erro-equipe" class="erro" role="alert"></p><button class="btn btn-primario"
-                        type="submit">Criar conta</button>
+                    <p id="erro-equipe" class="erro" role="alert"></p>
+                    <button class="btn btn-primario" type="submit">Criar conta</button>
                 </form>
             </section>
 
@@ -119,11 +164,12 @@
                 <h2>Plano e cobrança</h2>
                 <p>Plano atual: <strong>Básico</strong> <span class="etiqueta">aguardando pagamento</span></p>
                 <p class="nota">Responsável pelo pagamento: o dono. Próxima cobrança: —</p>
-                <button class="btn btn-primario" type="button">Mudar para o completo</button> <button
-                    class="btn btn-contorno" type="button">Forma de pagamento</button>
+                <button class="btn btn-primario" type="button">Mudar para o completo</button>
+                <button class="btn btn-contorno" type="button">Forma de pagamento</button>
             </section>
         </div>
     </main>
+
     <script src="/js/avisos.js"></script>
     <script src="/js/dono.js"></script>
 </body>

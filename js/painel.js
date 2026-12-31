@@ -3,7 +3,8 @@
 const $ = (id) => document.getElementById(id);
 const CHAVE = 'painel_sessao';
 let sessao = JSON.parse(sessionStorage.getItem(CHAVE) || 'null');
-let conhecidos = null, somLigado = false, audio = null, timer = null;
+let conhecidos = null, chamadosConhecidos = null, ciclosChamadoPendente = 0;
+let somLigado = false, audio = null, timer = null;
 
 const FUNCAO = { garcom: 'Garçom', cozinha: 'Cozinha', caixa: 'Caixa', admin: 'Administração', dono: 'Dono' };
 const PODE = {
@@ -58,7 +59,7 @@ $('form-login').addEventListener('submit', async (e) => {
 function sair() {
     sessionStorage.removeItem(CHAVE);
     localStorage.removeItem(CHAVE);
-    sessao = null; conhecidos = null;
+    sessao = null; conhecidos = null; chamadosConhecidos = null; ciclosChamadoPendente = 0;
     clearInterval(timer);
     $('tela-login').hidden = false; $('tela-painel').hidden = true; $('acoes-topo').hidden = true;
     $('funcao').textContent = 'Equipe';
@@ -99,7 +100,7 @@ function apitar() {
     if (audio.state === 'suspended') audio.resume();
 
     const agora = audio.currentTime;
-    // Acorde agradável (Dó5 -> Mi5 -> Sol5 -> Dó6) estilo sino de recepção/balcão
+    // Acorde agradável (Dó5 -> Mi5 -> Sol5 -> Dó6) estilo sino de recepção/balcão para PEDIDOS
     const notas = [
         { freq: 523.25, inicio: 0.00, duracao: 0.9 },
         { freq: 659.25, inicio: 0.18, duracao: 1.0 },
@@ -117,6 +118,37 @@ function apitar() {
         // Ataque rápido e suavização longa (evita o estalo irritante)
         ganho.gain.setValueAtTime(0.001, agora + inicio);
         ganho.gain.linearRampToValueAtTime(0.18, agora + inicio + 0.03);
+        ganho.gain.exponentialRampToValueAtTime(0.0001, agora + inicio + duracao);
+
+        osc.connect(ganho);
+        ganho.connect(audio.destination);
+
+        osc.start(agora + inicio);
+        osc.stop(agora + inicio + duracao);
+    });
+}
+
+function apitarChamado() {
+    if (navigator.vibrate) navigator.vibrate([180, 90, 240]);
+    if (!somLigado || !audio) return;
+    if (audio.state === 'suspended') audio.resume();
+
+    const agora = audio.currentTime;
+    // Bipe duplo agudo (Lá5 -> Dó#6) estilo campainha para CHAMADO DE GARÇOM
+    const notas = [
+        { freq: 880.00, inicio: 0.00, duracao: 0.28 },
+        { freq: 1108.73, inicio: 0.22, duracao: 0.45 }
+    ];
+
+    notas.forEach(({ freq, inicio, duracao }) => {
+        const osc = audio.createOscillator();
+        const ganho = audio.createGain();
+
+        osc.type = 'triangle'; // Timbre mais brilhante que diferencia do som de pedido
+        osc.frequency.setValueAtTime(freq, agora + inicio);
+
+        ganho.gain.setValueAtTime(0.001, agora + inicio);
+        ganho.gain.linearRampToValueAtTime(0.22, agora + inicio + 0.02);
         ganho.gain.exponentialRampToValueAtTime(0.0001, agora + inicio + duracao);
 
         osc.connect(ganho);
@@ -246,13 +278,29 @@ function cartaoConta(c) {
 
 // ---------- garçom: fila de chamados das mesas ----------
 // Quem assume um chamado o trava para os outros garçons (a API garante).
-let chamadosConhecidos = null;
 async function carregarChamados() {
     if ($('chamados').hidden) return;
     const r = await api('GET', '/api/painel/chamados');
     if (!r.ok) return;
+
     const ids = r.dados.map(c => c.id);
-    if (chamadosConhecidos && ids.some(id => !chamadosConhecidos.includes(id))) apitar(); // chamado novo
+    const chegouNovo = chamadosConhecidos && ids.some(id => !chamadosConhecidos.includes(id));
+    const temPendente = r.dados.some(c => c.status === 'aberto');
+
+    if (chegouNovo) {
+        apitarChamado();
+        ciclosChamadoPendente = 0;
+    } else if (temPendente) {
+        ciclosChamadoPendente += 1;
+        // Repete o alerta a cada 15s (3 ciclos de 5s) enquanto houver chamado sem ninguém assumir
+        if (ciclosChamadoPendente >= 3) {
+            apitarChamado();
+            ciclosChamadoPendente = 0;
+        }
+    } else {
+        ciclosChamadoPendente = 0;
+    }
+
     chamadosConhecidos = ids;
     $('lista-chamados').replaceChildren(...r.dados.map(cartaoChamado));
     if (r.dados.length === 0) $('lista-chamados').append(el('p', { className: 'sub', textContent: 'Nenhum chamado.' }));
@@ -372,4 +420,3 @@ if (inputSenha && btnOlho && iconeOlho) {
         iconeOlho.innerHTML = estaOculta ? svgOlhoFechado : svgOlhoAberto;
     });
 }
-

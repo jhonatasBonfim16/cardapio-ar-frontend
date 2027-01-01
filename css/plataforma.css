@@ -34,9 +34,7 @@
     }
 }
 
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
 }
 
@@ -663,6 +661,7 @@ svg {
 .hero-conteudo h1 span {
     display: inline-block;
     color: var(--cor-primaria);
+    /* Extrusão 3D sólida + sombra distante que eleva o texto acima da página */
     text-shadow:
         0 1px 0 #d84315,
         0 2px 0 #bf360c,
@@ -670,6 +669,7 @@ svg {
         0 4px 0 #8a1d00,
         0 5px 0 #6e1400,
         0 14px 24px rgba(44, 26, 17, 0.35);
+    /* Executa 1 única vez (0.85s) e trava no estado final (forwards) */
     animation: emergir-3d 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
     opacity: 0;
 }

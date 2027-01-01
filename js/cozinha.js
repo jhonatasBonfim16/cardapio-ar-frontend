@@ -1,8 +1,9 @@
 // cozinha.js — painel da cozinha: pedidos em colunas, aviso sonoro e lista guardada para quando a rede cair.
-// Depende de config.js. Sessão via cookie HttpOnly (credentials: 'include'). A regra de verdade está na API.
+// Depende de config.js. Só entra quem tem login de cozinha (ou admin/dono). A regra de verdade está na API.
 const $ = (id) => document.getElementById(id);
 const CHAVE_SESSAO = 'painel_sessao';
 const CHAVE_CACHE = `cozinha_cache_${RESTAURANTE}`;
+const sessao = JSON.parse(sessionStorage.getItem(CHAVE_SESSAO) || localStorage.getItem(CHAVE_SESSAO) || 'null');
 const ACOES = {
     enviado: [['recebido', 'Receber']],
     recebido: [['em_preparo', 'Iniciar preparo']],
@@ -16,27 +17,12 @@ const MOTIVOS = [
     ['outro', 'Outro'],
 ];
 
+
 let conhecidos = null;
 let somLigado = false;
 let audio = null;
-let timerFila = null;
-let iniciado = false;
 
-function limparStorageLegado() {
-    for (const chave of [CHAVE_SESSAO, 'token', 'auth_token']) {
-        try { sessionStorage.removeItem(chave); } catch {}
-        try { localStorage.removeItem(chave); } catch {}
-    }
-}
-
-function cabecalhosApi(incluirSlug = false) {
-    const base = typeof CABECALHOS_API === 'object' && CABECALHOS_API ? CABECALHOS_API : {};
-    const slug = String(window.RESTAURANTE_SLUG ?? (typeof RESTAURANTE !== 'undefined' ? RESTAURANTE : '') ?? base['X-Restaurante'] ?? '').trim();
-    return {
-        ...base,
-        ...(incluirSlug && slug ? { 'X-Restaurante': slug } : {}),
-    };
-}
+if (!sessao) location.replace('/paginas/entrar.html');
 
 function el(tag, props = {}, ...filhos) {
     const e = Object.assign(document.createElement(tag), props);
@@ -49,35 +35,21 @@ function faixa(texto) {
     $('faixa-rede').hidden = !texto;
 }
 
-async function api(metodo, caminho, corpo, { incluirSlug = false } = {}) {
+async function api(metodo, caminho, corpo) {
     const resposta = await fetch(API_PRODUCAO + caminho, {
         method: metodo,
-        credentials: 'include',
-        cache: 'no-store',
         headers: {
-            ...(corpo !== undefined ? { 'Content-Type': 'application/json' } : {}),
-            ...cabecalhosApi(incluirSlug),
+            'Content-Type': 'application/json',
+            ...CABECALHOS_API,
+            Authorization: `Bearer ${sessao.token}`,
         },
-        body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
+        body: corpo ? JSON.stringify(corpo) : undefined,
     });
     let dados = {};
     try {
         dados = await resposta.json();
-    } catch {}
+    } catch (e) { /* sem corpo */ }
     return { ok: resposta.ok, status: resposta.status, dados };
-}
-
-async function encerrarSessaoRedirecionando(status) {
-    clearInterval(timerFila);
-    try { localStorage.removeItem(CHAVE_CACHE); } catch {}
-    limparStorageLegado();
-    if (status === 403) {
-        try { await api('POST', '/api/usuario/logout', undefined, { incluirSlug: true }); } catch {}
-        location.replace('/paginas/entrar');
-        return;
-    }
-    const voltar = encodeURIComponent(location.pathname + location.search);
-    location.replace(`/paginas/entrar?voltar=${voltar}`);
 }
 
 // ---------- som (o navegador só libera depois de um toque) ----------
@@ -102,21 +74,20 @@ function atualizarVisualBotaoSom() {
 
     btn.setAttribute('aria-pressed', String(somLigado));
 }
-
 const SOM_CONFIG = {
-    volume: 0.30,
+volume: 0.30,
     cooldownMs: 900,
     corteFiltroHz: 3600,
     notas: [
         { freq: 880.0, atraso: 0.0,  duracao: 0.14, brilho: 0.30 }, // A5
         { freq: 1319,  atraso: 0.13, duracao: 0.28, brilho: 0.25 }, // E6
-        { freq: 880.0, atraso: 0.30, duracao: 0.18, brilho: 0.20 }, // A5
-    ],
+        { freq: 880.0, atraso: 0.30, duracao: 0.18, brilho: 0.20 }  // A5
+    ]
 };
 
 const SOM_COZINHA_META = {
     cooldownMs: SOM_CONFIG.cooldownMs,
-    ataqueSeg: 0.008,
+    ataqueSeg: 0.008
 };
 
 let ultimoApitoEm = 0;
@@ -141,11 +112,12 @@ function agendarNotas(ctx, agora) {
         const fim = inicio + duracao;
         const ataqueFim = Math.min(inicio + SOM_COZINHA_META.ataqueSeg, inicio + duracao * 0.2);
 
+        // 1) Corpo do sino (limpo, sem aspereza)
         const corpo = ctx.createOscillator();
         const ganhoCorpo = ctx.createGain();
         corpo.type = 'sine';
         corpo.frequency.setValueAtTime(nota.freq, inicio);
-        corpo.frequency.exponentialRampToValueAtTime(nota.freq * 0.996, fim);
+        corpo.frequency.exponentialRampToValueAtTime(nota.freq * 0.996, fim); // leve caimento natural
 
         ganhoCorpo.gain.setValueAtTime(0.0001, inicio);
         ganhoCorpo.gain.exponentialRampToValueAtTime(pico, ataqueFim);
@@ -154,6 +126,7 @@ function agendarNotas(ctx, agora) {
         corpo.connect(ganhoCorpo);
         ganhoCorpo.connect(filtro);
 
+        // 2) Ataque de balcão (oitava acima bem curta)
         const brilho = ctx.createOscillator();
         const ganhoBrilho = ctx.createGain();
         const fimBrilho = inicio + Math.min(duracao * 0.45, 0.16);
@@ -224,7 +197,6 @@ function alternarSom() {
 $('btn-som').addEventListener('click', alternarSom);
 $('faixa-som').addEventListener('click', ligarSom);
 atualizarVisualBotaoSom();
-
 // ---------- quadro ----------
 function cartao(p) {
     const minutos = Math.max(0, Math.round((Date.now() - new Date(p.criadoEm)) / 60000));
@@ -266,7 +238,7 @@ async function carregar() {
     let r = null;
     try {
         r = await api('GET', '/api/painel/pedidos');
-    } catch {}
+    } catch (e) { /* sem rede */ }
 
     if (!r) {
         $('conexao').textContent = 'Sem conexão';
@@ -274,7 +246,9 @@ async function carregar() {
         return;
     }
     if (r.status === 401 || r.status === 403) {
-        await encerrarSessaoRedirecionando(r.status);
+        sessionStorage.removeItem(CHAVE_SESSAO);
+        localStorage.removeItem(CHAVE_SESSAO);
+        location.replace('/paginas/entrar.html');
         return;
     }
     if (!r.ok) {
@@ -285,11 +259,11 @@ async function carregar() {
     faixa('');
     $('conexao').textContent = 'Ao vivo';
     const ids = r.dados.map((p) => p.numero);
-    if (conhecidos && ids.some((id) => !conhecidos.includes(id))) apitar();
+    if (conhecidos && ids.some((id) => !conhecidos.includes(id))) apitar(); // chegou pedido novo
     conhecidos = ids;
     try {
         localStorage.setItem(CHAVE_CACHE, JSON.stringify({ em: Date.now(), pedidos: r.dados }));
-    } catch {}
+    } catch (e) { /* sem armazenamento */ }
     mostrarLista(r.dados);
 }
 
@@ -304,7 +278,7 @@ function pedirMotivo() {
         );
         try {
             dialogo.showModal();
-        } catch {
+        } catch (e) {
             dialogo.setAttribute('open', '');
         }
     });
@@ -320,12 +294,9 @@ async function mudar(id, status, botao) {
     let r = null;
     try {
         r = await api('PATCH', `/api/painel/pedidos/${id}/status`, { status, motivo });
-    } catch {}
+    } catch (e) { /* sem rede */ }
     if (!r) faixa('Sem conexão: a mudança NÃO foi feita. Tente de novo quando a rede voltar.');
-    else if (r.status === 401 || r.status === 403) {
-        await encerrarSessaoRedirecionando(r.status);
-        return;
-    } else if (!r.ok) faixa(r.dados.message || 'Não foi possível mudar o pedido.');
+    else if (!r.ok) faixa(r.dados.message || 'Não foi possível mudar o pedido.');
     await carregar();
 }
 
@@ -336,34 +307,10 @@ try {
         conhecidos = salvo.pedidos.map((p) => p.numero);
         mostrarLista(salvo.pedidos);
     }
-} catch {}
+} catch (e) { /* lista salva ilegível: ignora */ }
 
-async function iniciarCozinha() {
-    if (iniciado) return;
-    iniciado = true;
-    limparStorageLegado();
-
-    if (window.sessaoPronta) {
-        const usuario = await window.sessaoPronta;
-        if (!usuario) return;
-    } else {
-        const eu = await api('GET', '/api/eu');
-        if (eu.status === 401 || eu.status === 403) {
-            await encerrarSessaoRedirecionando(eu.status);
-            return;
-        }
-        const papel = eu.dados?.usuario?.papel ?? eu.dados?.papel;
-        if (!eu.ok || !['cozinha', 'admin', 'dono'].includes(papel)) {
-            await encerrarSessaoRedirecionando(403);
-            return;
-        }
-    }
-
-    await carregar();
-    clearInterval(timerFila);
-    timerFila = setInterval(carregar, 4000);
+if (sessao) {
+    carregar();
+    setInterval(carregar, 4000);
     window.addEventListener('online', carregar);
 }
-
-window.addEventListener('guarda:ok', iniciarCozinha, { once: true });
-iniciarCozinha();

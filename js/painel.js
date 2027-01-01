@@ -1,8 +1,8 @@
 // painel.js — tela da equipe (garçom, cozinha, caixa, admin e dono). Depende de config.js.
-// Sessão via cookie HttpOnly (credentials: 'include'); toda regra de verdade está na API.
+// Toda regra de verdade está na API; aqui só se mostram os botões da função de cada pessoa.
 const $ = (id) => document.getElementById(id);
 const CHAVE = 'painel_sessao';
-let usuarioAtual = null;
+let sessao = JSON.parse(sessionStorage.getItem(CHAVE) || 'null');
 let conhecidos = null, chamadosConhecidos = null, ciclosChamadoPendente = 0;
 let somLigado = false, audio = null, timer = null;
 
@@ -23,44 +23,23 @@ const MOTIVOS = [['suspeito', 'Suspeito (ninguém na mesa)'], ['cliente_desistiu
 ['sem_ingrediente', 'Sem ingrediente'], ['erro_no_pedido', 'Erro no pedido'], ['outro', 'Outro']];
 const reais = (v) => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
-function limparStoragesLegados() {
-    for (const chave of [CHAVE, 'token', 'auth_token']) {
-        try { sessionStorage.removeItem(chave); } catch {}
-        try { localStorage.removeItem(chave); } catch {}
-    }
-}
-
-function cabecalhosApi(incluirSlug = false) {
-    const base = typeof CABECALHOS_API === 'object' && CABECALHOS_API ? CABECALHOS_API : {};
-    const slug = String(window.RESTAURANTE_SLUG ?? (typeof RESTAURANTE !== 'undefined' ? RESTAURANTE : '') ?? base['X-Restaurante'] ?? '').trim();
-    return {
-        ...base,
-        ...(incluirSlug && slug ? { 'X-Restaurante': slug } : {}),
-    };
-}
-
 // monta elementos sem innerHTML: texto vindo da API nunca é lido como HTML
 function el(tag, props = {}, ...filhos) {
-    const { dataset, ...resto } = props;
+    const { dataset, ...resto } = props; // dataset não pode ser atribuído direto
     const e = Object.assign(document.createElement(tag), resto);
     if (dataset) Object.assign(e.dataset, dataset);
     e.append(...filhos);
     return e;
 }
 
-async function api(metodo, caminho, corpo, { incluirSlug = false } = {}) {
+async function api(metodo, caminho, corpo) {
     const resposta = await fetch(API_PRODUCAO + caminho, {
         method: metodo,
-        credentials: 'include',
-        cache: 'no-store',
-        headers: {
-            ...(corpo !== undefined ? { 'Content-Type': 'application/json' } : {}),
-            ...cabecalhosApi(incluirSlug),
-        },
-        body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
+        headers: { 'Content-Type': 'application/json', ...CABECALHOS_API, ...(sessao ? { Authorization: `Bearer ${sessao.token}` } : {}) },
+        body: corpo ? JSON.stringify(corpo) : undefined,
     });
     let dados = {};
-    try { dados = await resposta.json(); } catch {}
+    try { dados = await resposta.json(); } catch (e) { /* sem corpo */ }
     return { ok: resposta.ok, status: resposta.status, dados };
 }
 
@@ -68,35 +47,21 @@ async function api(metodo, caminho, corpo, { incluirSlug = false } = {}) {
 $('form-login').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('erro-login').textContent = '';
-    const r = await api('POST', '/api/usuario/login', {
-        email: $('email').value.trim(),
-        password: $('senha').value,
-    }, { incluirSlug: true });
+    const r = await api('POST', '/api/usuario/login', { email: $('email').value.trim(), password: $('senha').value });
     if (!r.ok) { $('erro-login').textContent = r.dados.message || 'Não foi possível entrar.'; return; }
-    if (r.dados.usuario?.papel === 'cliente') {
-        $('erro-login').textContent = 'Esta área é só para a equipe.';
-        await api('POST', '/api/usuario/logout', undefined, { incluirSlug: true });
-        return;
-    }
-    limparStoragesLegados();
-    usuarioAtual = r.dados.usuario;
+    if (r.dados.usuario.papel === 'cliente') { $('erro-login').textContent = 'Esta área é só para a equipe.'; return; }
+    sessao = { token: r.dados.token, papel: r.dados.usuario.papel, nome: r.dados.usuario.nome };
+    sessionStorage.setItem(CHAVE, JSON.stringify(sessao));
     $('senha').value = '';
     abrirPainel();
 });
 
-async function sair() {
-    try {
-        await api('POST', '/api/usuario/logout', undefined, { incluirSlug: true });
-    } catch {}
-    limparStoragesLegados();
-    usuarioAtual = null;
-    conhecidos = null;
-    chamadosConhecidos = null;
-    ciclosChamadoPendente = 0;
+function sair() {
+    sessionStorage.removeItem(CHAVE);
+    localStorage.removeItem(CHAVE);
+    sessao = null; conhecidos = null; chamadosConhecidos = null; ciclosChamadoPendente = 0;
     clearInterval(timer);
-    $('tela-login').hidden = false;
-    $('tela-painel').hidden = true;
-    $('acoes-topo').hidden = true;
+    $('tela-login').hidden = false; $('tela-painel').hidden = true; $('acoes-topo').hidden = true;
     $('funcao').textContent = 'Equipe';
 }
 $('btn-sair').addEventListener('click', sair);
@@ -107,19 +72,20 @@ function atualizarVisualBotaoSom() {
     if (!btn) return;
     if (somLigado) {
         btn.textContent = '🔔 Som ligado';
-        btn.style.backgroundColor = '#2e7d32';
+        btn.style.backgroundColor = '#2e7d32'; // Verde
         btn.style.borderColor = '#2e7d32';
         btn.style.color = '#ffffff';
         btn.style.animation = 'none';
     } else {
         btn.textContent = '🔇 Ativar som';
-        btn.style.backgroundColor = '#ff5722';
+        btn.style.backgroundColor = '#ff5722'; // Laranja alerta
         btn.style.borderColor = '#ff5722';
         btn.style.color = '#ffffff';
         btn.style.animation = 'pulsar-alerta 1.8s infinite';
     }
 }
 
+// Aplica o visual inicial assim que a página abre
 atualizarVisualBotaoSom();
 
 $('btn-som').addEventListener('click', () => {
@@ -134,23 +100,29 @@ function apitar() {
     if (audio.state === 'suspended') audio.resume();
 
     const agora = audio.currentTime;
+    // Acorde agradável (Dó5 -> Mi5 -> Sol5 -> Dó6) estilo sino de recepção/balcão para PEDIDOS
     const notas = [
         { freq: 523.25, inicio: 0.00, duracao: 0.9 },
         { freq: 659.25, inicio: 0.18, duracao: 1.0 },
         { freq: 783.99, inicio: 0.36, duracao: 1.2 },
-        { freq: 1046.50, inicio: 0.54, duracao: 1.5 },
+        { freq: 1046.50, inicio: 0.54, duracao: 1.5 }
     ];
 
     notas.forEach(({ freq, inicio, duracao }) => {
         const osc = audio.createOscillator();
         const ganho = audio.createGain();
-        osc.type = 'sine';
+
+        osc.type = 'sine'; // Onda senoidal pura (suave, sem chiado)
         osc.frequency.setValueAtTime(freq, agora + inicio);
+
+        // Ataque rápido e suavização longa (evita o estalo irritante)
         ganho.gain.setValueAtTime(0.001, agora + inicio);
         ganho.gain.linearRampToValueAtTime(0.18, agora + inicio + 0.03);
         ganho.gain.exponentialRampToValueAtTime(0.0001, agora + inicio + duracao);
+
         osc.connect(ganho);
         ganho.connect(audio.destination);
+
         osc.start(agora + inicio);
         osc.stop(agora + inicio + duracao);
     });
@@ -162,21 +134,26 @@ function apitarChamado() {
     if (audio.state === 'suspended') audio.resume();
 
     const agora = audio.currentTime;
+    // Bipe duplo agudo (Lá5 -> Dó#6) estilo campainha para CHAMADO DE GARÇOM
     const notas = [
         { freq: 880.00, inicio: 0.00, duracao: 0.28 },
-        { freq: 1108.73, inicio: 0.22, duracao: 0.45 },
+        { freq: 1108.73, inicio: 0.22, duracao: 0.45 }
     ];
 
     notas.forEach(({ freq, inicio, duracao }) => {
         const osc = audio.createOscillator();
         const ganho = audio.createGain();
-        osc.type = 'triangle';
+
+        osc.type = 'triangle'; // Timbre mais brilhante que diferencia do som de pedido
         osc.frequency.setValueAtTime(freq, agora + inicio);
+
         ganho.gain.setValueAtTime(0.001, agora + inicio);
         ganho.gain.linearRampToValueAtTime(0.22, agora + inicio + 0.02);
         ganho.gain.exponentialRampToValueAtTime(0.0001, agora + inicio + duracao);
+
         osc.connect(ganho);
         ganho.connect(audio.destination);
+
         osc.start(agora + inicio);
         osc.stop(agora + inicio + duracao);
     });
@@ -184,19 +161,17 @@ function apitarChamado() {
 
 // ---------- fila ----------
 function abrirPainel() {
-    const papel = usuarioAtual?.papel;
-    if (papel === 'cozinha') {
+    if (sessao.papel === 'cozinha') {
+        localStorage.setItem(CHAVE, JSON.stringify(sessao));
         location.replace('/paginas/cozinha.html');
         return;
     }
 
-    $('tela-login').hidden = true;
-    $('tela-painel').hidden = false;
-    $('acoes-topo').hidden = false;
-    $('funcao').textContent = FUNCAO[papel] || 'Equipe';
-    $('anotar').hidden = !['garcom', 'admin', 'dono'].includes(papel);
+    $('tela-login').hidden = true; $('tela-painel').hidden = false; $('acoes-topo').hidden = false;
+    $('funcao').textContent = FUNCAO[sessao.papel] || 'Equipe';
+    $('anotar').hidden = !['garcom', 'admin', 'dono'].includes(sessao.papel);
     $('chamados').hidden = $('anotar').hidden;
-    $('contas').hidden = !['caixa', 'admin', 'dono'].includes(papel);
+    $('contas').hidden = !['caixa', 'admin', 'dono'].includes(sessao.papel);
     if (!$('anotar').hidden) carregarPratos();
     carregar();
     clearInterval(timer);
@@ -207,20 +182,12 @@ async function carregar() {
     carregarChamados();
     carregarContas();
     const r = await api('GET', '/api/painel/pedidos');
-    if (r.status === 401) {
-        limparStoragesLegados();
-        usuarioAtual = null;
-        clearInterval(timer);
-        $('tela-login').hidden = false;
-        $('tela-painel').hidden = true;
-        $('acoes-topo').hidden = true;
-        return;
-    }
+    if (r.status === 401) { sair(); return; }
     if (!r.ok) { $('aviso').textContent = r.dados.message || 'Não foi possível atualizar a fila.'; return; }
     $('aviso').textContent = '';
 
     const ids = r.dados.map(p => p.numero);
-    if (conhecidos && ids.some(id => !conhecidos.includes(id))) apitar();
+    if (conhecidos && ids.some(id => !conhecidos.includes(id))) apitar(); // chegou pedido novo
     conhecidos = ids;
 
     const fila = $('fila');
@@ -241,14 +208,12 @@ function cartao(p) {
     if (p.tipo === 'delivery') c.append(el('p', { textContent: `${p.endereco} · ${p.telefone} · paga com ${p.formaPagamento}` }));
     c.append(el('strong', { textContent: reais(p.total) }));
 
-    const permitidas = PODE[usuarioAtual?.papel];
+    const permitidas = PODE[sessao.papel];
     const botoes = el('div', { className: 'botoes' });
     for (const [novo, rotulo] of ACOES[p.status] || []) {
         if (permitidas && !permitidas.includes(novo)) continue;
         botoes.append(el('button', {
-            className: novo === 'cancelado' ? 'btn btn-contorno' : 'btn btn-primario',
-            type: 'button',
-            textContent: rotulo,
+            className: novo === 'cancelado' ? 'btn btn-contorno' : 'btn btn-primario', type: 'button', textContent: rotulo,
             onclick: () => mudar(p.numero, novo),
         }));
     }
@@ -282,6 +247,7 @@ async function carregarContas() {
     if (r.dados.length === 0) $('lista-contas').append(el('p', { className: 'sub', textContent: 'Nenhuma conta aberta.' }));
 }
 
+// Botão em dois toques: o primeiro pede confirmação, o segundo executa
 function botaoConta(id, motivo, rotulo, classe, desligado = false) {
     const b = el('button', { className: classe, type: 'button', textContent: rotulo, disabled: desligado });
     let armado = false;
@@ -311,6 +277,7 @@ function cartaoConta(c) {
 }
 
 // ---------- garçom: fila de chamados das mesas ----------
+// Quem assume um chamado o trava para os outros garçons (a API garante).
 async function carregarChamados() {
     if ($('chamados').hidden) return;
     const r = await api('GET', '/api/painel/chamados');
@@ -325,6 +292,7 @@ async function carregarChamados() {
         ciclosChamadoPendente = 0;
     } else if (temPendente) {
         ciclosChamadoPendente += 1;
+        // Repete o alerta a cada 15s (3 ciclos de 5s) enquanto houver chamado sem ninguém assumir
         if (ciclosChamadoPendente >= 3) {
             apitarChamado();
             ciclosChamadoPendente = 0;
@@ -344,7 +312,7 @@ function botaoChamado(id, acao, rotulo, classe) {
             const r = await api('PATCH', `/api/painel/chamados/${id}`, { acao });
             $('aviso').textContent = r.ok ? '' : (r.dados.message || 'Não foi possível.');
             carregarChamados();
-        },
+        }
     });
 }
 
@@ -354,7 +322,7 @@ function cartaoChamado(c) {
     const botoes = el('div', { className: 'botoes' });
     if (c.status === 'aberto') {
         botoes.append(botaoChamado(c.id, 'assumir', 'Assumir', 'btn btn-primario'), botaoChamado(c.id, 'descartar', 'Descartar', 'btn btn-contorno'));
-    } else if (c.meu || ['admin', 'dono'].includes(usuarioAtual?.papel)) {
+    } else if (c.meu || ['admin', 'dono'].includes(sessao.papel)) {
         caixa.append(el('p', { textContent: c.meu ? 'Você está atendendo' : `Atendendo: ${c.assumidoPorNome}` }));
         botoes.append(botaoChamado(c.id, 'concluir', 'Concluir', 'btn btn-primario'), botaoChamado(c.id, 'descartar', 'Descartar', 'btn btn-contorno'));
     } else {
@@ -365,13 +333,15 @@ function cartaoChamado(c) {
 }
 
 // ---------- garçom: anotar pedido para uma mesa ----------
+// A "sacola" do garçom: id do prato -> quantidade. Ao enviar, o pedido já nasce confirmado
+// e vai direto para a cozinha (a API faz isso para quem é garçom).
 let catalogo = [];
 const sacola = new Map();
 const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const paraNumero = (preco) => parseFloat(String(preco).replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
 
 async function carregarPratos() {
-    const r = await api('GET', '/api/cardapio', undefined, { incluirSlug: true });
+    const r = await api('GET', '/api/cardapio');
     catalogo = r.ok ? r.dados.map(p => ({ id: p.id, nome: p.nome, preco: paraNumero(p.preco) })) : [];
     desenharPratos();
 }
@@ -425,15 +395,8 @@ $('form-anotar').addEventListener('submit', async (e) => {
     carregar();
 });
 
-// Restaura sessão via cookie HttpOnly se já estiver autenticado
-(async () => {
-    limparStoragesLegados();
-    const r = await api('GET', '/api/eu');
-    if (r.ok && r.dados?.usuario && r.dados.usuario.papel !== 'cliente') {
-        usuarioAtual = r.dados.usuario;
-        abrirPainel();
-    }
-})();
+if (sessao) abrirPainel();
+
 
 // Olhos do password
 const inputSenha = document.getElementById('senha');
